@@ -128,23 +128,40 @@ h3 {
     border-radius: 10px; /* Bordes redondeados */
     margin-top: 50px;
 }
-.fecha-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    margin-bottom: 20px;
-  }
-  
-  .fecha-container label {
-    font-size: 1.2rem;
-    color: #333;
-    margin-right: 10px;
-  }
-  
-  #fecha {
-    width: 30%;
-    padding: 5px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-  }
+.header-container {
+  display: flex;
+  justify-content: center; /* Centra el contenido dentro */
+  align-items: center;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.contenido-central {
+  display: flex;
+  align-items: center;
+  gap: 20em; /* Espacio entre el título y la fecha */
+}
+
+.contenido-central h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.fecha-subcontainer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fecha-subcontainer label {
+  font-size: 1.2rem;
+  color: #333;
+}
+
+#fecha {
+  width: 150px;
+  padding: 5px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
