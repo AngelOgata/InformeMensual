@@ -6,7 +6,6 @@
 <link rel="stylesheet" type="text/css" href="./css/Nutricion.css">
 </head>
 <body>
-
 <div class="header-images">
        <div class="logo-left">
            <img src="./fotos/facultad_medicina.jpeg" alt="FACULTAD MEDICINA">
@@ -20,9 +19,13 @@
           <img src="./fotos/Preventiva.png" alt="PREVENTIVA">
        </div>
 </div>
-
-
-<h1>Área de Salud Nutricional - Registro Mensual</h1>
+<div class ="container">
+<h1>Informe Mensual</h1>
+<h3>Área: Salud Nutricional</h3>
+    <div class="fechaizquierda">
+      <label for="fecha">Fecha:</label>
+      <input type="date" id="fecha" required>
+    </div>
 
 <form action="guardar_nutricion.php" method="post">
   <h2>Atención Individual (Virtual o presencial)</h2>
@@ -38,7 +41,7 @@
     </tr>
     <tr>
       <td>
-        <label for="expedientes">Numero de expedientes realizados de estudiantes de primera vez en el mes. </label>
+        <label for="expedientes">Número de expedientes realizados de estudiantes de primera vez en el mes. </label>
 
       </td>
       <td>
@@ -47,7 +50,7 @@
     </tr>
     <tr>
       <td>
-       <label for="subs_estudiantes">Numero de estudiantes atendidos de manera subsecuente. </label>
+       <label for="subs_estudiantes">Número de estudiantes atendidos de manera subsecuente. </label>
       </td>
       <td>
 <input type="number" name="subs_estudiantes" id="subs_estudiantes">
@@ -55,7 +58,7 @@
     </tr>
     <tr>
         <td>
-             <label for="subs_atenciones">Numero de atenciones subsecuentes. </label>
+             <label for="subs_atenciones">Número de atenciones subsecuentes. </label>
         </td>
         <td>
           <input type="number" name="subs_atenciones" id="subs_atenciones">
@@ -202,6 +205,7 @@
 </tr>
 
 </table>
+</div>
 
 
   <button type="submit">Guardar</button>
