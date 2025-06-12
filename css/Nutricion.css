@@ -124,7 +124,7 @@ h3 {
     margin: 0 auto; /* Centra el contenedor */
     padding: 20px; /* Espacio interno */
     box-shadow: 0 2px 4px rgb(0, 0, 0); /* Sombra para dar profundidad */
-    background-color: rgba(166, 178, 148, 0.8); /* Fondo blanco con opacidad */
+    background-color: rgb(255, 255, 255); /* Fondo blanco con opacidad */
     border-radius: 10px; /* Bordes redondeados */
     margin-top: 50px;
 }
@@ -160,8 +160,24 @@ h3 {
 }
 
 #fecha {
-  width: 150px;
+  width: 100%;
   padding: 5px;
   border: 1px solid #ddd;
   border-radius: 4px;
+}
+
+input[type="month"] {
+  padding: 8px 12px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #f9f9f9;
+  color: #333;
+  width: 200px;
+  cursor: pointer;
+}
+
+input[type="month"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.5);
+  cursor: pointer;
 }
