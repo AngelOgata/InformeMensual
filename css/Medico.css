@@ -97,7 +97,7 @@ button {
 }
 
 button:hover {
-  background-color: #45a049;   /* Color más oscuro al pasar el mouse */
+  background-color: #2eb6d8;   /* Color más oscuro al pasar el mouse */
   transform: translateY(-2px); /* Ligeramente elevado al hacer hover */
 }
 
