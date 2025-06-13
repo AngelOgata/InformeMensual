@@ -4,6 +4,31 @@
       padding: 20px;
       background-color: #f9f9f9;
     }
+     .header-images {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .header-images img {
+            height: 80px; /* Ajusta esta altura según necesites */
+            width: auto;
+            object-fit: contain;
+        }
+        
+        .logo-center {
+            flex-grow: 1;
+            text-align: center;
+            width: 1%;
+        }
+        
+        .logo-left, .logo-right {
+            flex-basis: 200px; /* Ancho aproximado para los logos laterales */
+            text-align: center;
+        }
     .container {
       background: white;
       padding: 25px;
