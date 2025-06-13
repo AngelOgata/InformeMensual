@@ -4,7 +4,8 @@ body {
     background: 
         linear-gradient(135deg, rgba(250, 250, 249, 0.9) 100%, rgba(186, 211, 187, 0.5) 100%),
         url('../fotos/fondomedico.jpg');
-    background-blend-mode: overlay;
+    background-blend-mode: soft-light; /* Cambiado de overlay a soft-light */
+    background-blend-mode: normal; /* Cambiado a 'normal' para efecto más suave */
     position: relative;
     font-family: 'Arial', sans-serif;
 }
@@ -83,7 +84,7 @@ button {
   display: block;              /* Centra el botón en el contenedor */
   margin: 2em auto 0 auto;     /* Espaciado arriba (2em), centrado horizontalmente */
   padding: 12px 25px;          /* Aumenté un poco el padding para un mejor toque */
-  background-color: #4CAF50;
+  background-color: #2eb6d8;
   color: #fff;
   border: none;
   border-radius: 8px;          /* Esquinas más redondeadas */

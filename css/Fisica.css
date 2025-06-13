@@ -2,10 +2,8 @@ body {
     height: 100vh;
     margin: 0;
     background: 
-        linear-gradient(135deg, rgba(250, 250, 249, 0.9) 100%, rgba(186, 211, 187, 0.9) 100%),
-        url('../fotos/fondosaludfisica.jpg');
-    background-size: cover; /* Mejor opción si quieres que se adapte a la pantalla */
-    background-blend-mode: overlay;
+        linear-gradient(135deg, rgba(250, 250, 249, 0.7) 100%, rgba(186, 211, 187, 0.7) 100%),
+        url('../fotos/fondosaludfisica.png');
     position: relative;
     font-family: 'Arial', sans-serif;
 }
@@ -84,7 +82,7 @@ button {
   display: block;              /* Centra el botón en el contenedor */
   margin: 2em auto 0 auto;     /* Espaciado arriba (2em), centrado horizontalmente */
   padding: 12px 25px;          /* Aumenté un poco el padding para un mejor toque */
-  background-color: #4CAF50;
+  background-color: #d77f4b;
   color: #fff;
   border: none;
   border-radius: 8px;          /* Esquinas más redondeadas */
