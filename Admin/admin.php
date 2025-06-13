@@ -20,22 +20,24 @@
        </div>
 </div>
 
-<form action="./php/select_nutri.php" method="GET">
+
 <div class ="container">
 <h1>Informe Mensual</h1>
 <div class="header-container">
   <div class="contenido-central">
     <h3>Área: Salud Nutricional</h3>
     <h2>Consultar informes anteriores</h2>
-<form method="GET">
+
+
   <label for="inicio">Desde:</label>
-  <input type="month" name="inicio" required>
+  <input type="month" name="inicio" id="fechainicio" required>
 
   <label for="fin">Hasta:</label>
-  <input type="month" name="fin" required>
+  <input type="month" name="fin" id="fechafin" required>
 
-  <button type="submit">Buscar</button>
-</form>
+  <button id="btnBuscar">Buscar</button>
+ 
+
 
   </div>
 </div>
@@ -218,10 +220,8 @@
 </table>
 </div>
 
-
   <button type="submit">Guardar</button>
-</form>
 
-<script src="scripts/nutricion.js"></script>
+<script src="../Admin/js/admin-nutricion.js"></script>
 </body>
 </html>
