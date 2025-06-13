@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Registro de Área Atención Médico-Preventiva</title>
-<link rel="stylesheet" type="text/css" href="./css/Nutricion.css">
+<link rel="stylesheet" type="text/css" href="./css/Medico.css">
 </head>
 <body>
 <div class="header-images">
@@ -31,16 +31,12 @@
   </div>
 </div>
 
-
-
-
-
 <form action="guardar_medico.php" method="post">
   <h2>Atención Individual (Virtual o presencial)</h2>
   <table>
     <tr>
       <td>
-        <label for="primera_vez">Numero de estudiantes atendidos por primera vez en el mes. </label>
+        <label for="primera_vez">Número de estudiantes atendidos por primera vez en el mes. </label>
         
       </td>
       <td>
@@ -49,7 +45,7 @@
     </tr>
     <tr>
       <td>
-        <label for="expedientes">Número de expedientes realizados de estudiantes de primera vez en el mes. </label>
+        <label for="expedientes">Número de estudiantes atendidos de manera subsecuente. </label>
 
       </td>
       <td>
@@ -58,7 +54,7 @@
     </tr>
     <tr>
       <td>
-       <label for="subs_estudiantes">Número de estudiantes atendidos de manera subsecuente. </label>
+       <label for="subs_estudiantes">Total de estudiantes atendidos.</label>
       </td>
       <td>
 <input type="number" name="subs_estudiantes" id="subs_estudiantes">
@@ -66,34 +62,33 @@
     </tr>
     <tr>
         <td>
-             <label for="subs_atenciones">Número de atenciones subsecuentes. </label>
+             <label for="subs_exito">Número de estudiantes con éxito (cumplimiento de recomendaciones y mejoria de salud asi como de objetivos)</label>
         </td>
         <td>
-          <input type="number" name="subs_atenciones" id="subs_atenciones">
+          <input type="text" name= "subs_exito "id="subs_exito" placeholder="Ej: 75 Neurología, 1 M. Fam, 1 M. Prev.">
         </td>
     </tr>
     <tr>
         <td>
-        <label for="total_est">Total de estudiantes atendidos. </label>
+        <label for="total_ref">Número de estudiantes referidos con contrarreferencia de diagnóstico.</label>
         </td>
         <td>
-          <input type="number" name="total_est" id="total_est">
+          <input type="number" name="total_ref" id="total_ref">
         </td>
     </tr>
-    <tr>
-        <td>
-          <label for="total_atenciones">Total de atenciones:</label>
-        </td>
 
-        <td>
-        <input type="number" name="total_atenciones" id="total_atenciones">
-        </td>
-
-    </tr>
   </table>
 
   <h2>Atención Grupal(Virtual o presencial)</h2>
   <table>
+      <tr>
+    <td>
+      <label for="reg_sgrupal">Número de sesiones grupales:</label>
+    </td>
+    <td>
+      <input type="number" name="reg_sgrupal" id="reg_sgrupal">
+    </td>
+  </tr>
   <tr>
     <td>
       <label for="reg_grupal">Número de estudiantes registrados a sesiones grupales:</label>
@@ -118,7 +113,127 @@
       <input type="number" name="afi_calificados" id="afi_calificados">
     </td>
   </tr>
+      <tr>
+        <td>
+             <label for="subs_temas">Temas de las sesiones grupales que abordaron durante el mes:</label>
+        </td>
+        <td>
+          <input type="text" name= "subs_temas "id="subs_temas" placeholder="Ej: Drogas, Sexualidad, Salud Mental, etc.">
+        </td>
+    </tr>
 </table>
+
+  <h2>COVID + INFLUENZA</h2>
+<table>
+  <tr>
+    <td>
+      <label for="atendidos_covid">Número de estudiantes atendidos:</label>
+    </td>
+    <td>
+      <input type="number" name="atendidos_covid" id="atendidos_covid">
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align: left; font-weight: bold; padding-left: 10px;">COVID</td>
+  </tr>
+  <tr>
+    <td style="padding-left: 30px;">
+      <label for="covid_confirmados">Número de casos confirmados:</label>
+    </td>
+    <td>
+      <input type="number" name="covid_confirmados" id="covid_confirmados">
+    </td>
+  </tr>
+  <tr>
+    <td style="padding-left: 30px;">
+      <label for="covid_sospechosos">Número de casos sospechosos:</label>
+    </td>
+    <td>
+      <input type="number" name="covid_sospechosos" id="covid_sospechosos">
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align: left; font-weight: bold; padding-left: 10px;">INFLUENZA</td>
+  </tr>
+  <tr>
+    <td style="padding-left: 30px;">
+      <label for="influenza_confirmados">Número de casos confirmados:</label>
+    </td>
+    <td>
+      <input type="number" name="influenza_confirmados" id="influenza_confirmados">
+    </td>
+  </tr>
+  <tr>
+    <td style="padding-left: 30px;">
+      <label for="influenza_sospechosos">Número de casos sospechosos:</label>
+    </td>
+    <td>
+      <input type="number" name="influenza_sospechosos" id="influenza_sospechosos">
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <label for="casos_descartados">Número de casos descartados:</label>
+    </td>
+    <td>
+      <input type="number" name="casos_descartados" id="casos_descartados">
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <label for="casos_sin_criterios">Número de casos que no cumplieron criterios:</label>
+    </td>
+    <td>
+      <input type="number" name="casos_sin_criterios" id="casos_sin_criterios">
+    </td>
+  </tr>
+</table>
+<h2>PROGRAMA ENTREGA INFORMADA DE PRESERVATIVOS</h2>
+  <table>
+    <tr>
+      <td>
+        <label for="primera_vez">Número de estudiantes atendidos por primera vez en el mes. </label>
+        
+      </td>
+      <td>
+       <input type="number" name="primera_vez" id="primera_vez">
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <label for="expedientes">Número de estudiantes atendidos de manera subsecuente. </label>
+
+      </td>
+      <td>
+         <input type="number" name="expedientes" id="expedientes">
+      </td>
+    </tr>
+    <tr>
+      <td>
+       <label for="subs_estudiantes">Total de estudiantes atendidos.</label>
+      </td>
+      <td>
+<input type="number" name="subs_estudiantes" id="subs_estudiantes">
+      </td>
+    </tr>
+    <tr>
+        <td>
+             <label for="subs_exito">Número de estudiantes con éxito (cumplimiento de recomendaciones y mejoria de salud asi como de objetivos)</label>
+        </td>
+        <td>
+          <input type="text" name= "subs_exito "id="subs_exito" placeholder="Ej: 75 Neurología, 1 M. Fam, 1 M. Prev.">
+        </td>
+    </tr>
+    <tr>
+        <td>
+        <label for="total_ref">Número de estudiantes referidos con contrarreferencia de diagnóstico.</label>
+        </td>
+        <td>
+          <input type="number" name="total_ref" id="total_ref">
+        </td>
+    </tr>
+
+  </table>
 
 <h2>Registra tus AFIS</h2>
 <table>
@@ -136,7 +251,7 @@
       <input type="text" name="afi_nombre" id="afi_nombre">
     </td>
       <td>
-      <label for ="registrado">Cuantos se registraro</label>
+      <label for ="registrado">Cuantos se registraron</label>
     </td>
     <td>
       <input type="number" name="registrado" id="registrado">
@@ -164,7 +279,7 @@
       <input type="text" name="afi_nombre" id="afi_nombre">
     </td>
       <td>
-      <label for ="registrado">Cuantos se registraro</label>
+      <label for ="registrado">Cuantos se registraron</label>
     </td>
     <td>
       <input type="number" name="registrado" id="registrado">
@@ -193,7 +308,7 @@
       <input type="text" name="afi_nombre" id="afi_nombre">
     </td>
     <td>
-      <label for ="registrado">Cuantos se registraro</label>
+      <label for ="registrado">Cuantos se registraron</label>
     </td>
     <td>
       <input type="number" name="registrado" id="registrado">
