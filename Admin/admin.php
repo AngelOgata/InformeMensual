@@ -3,44 +3,54 @@
 <head>
 <meta charset="UTF-8">
 <title>Registro de Área Nutriciona</title>
-<link rel="stylesheet" type="text/css" href="./css/Nutricion.css">
+<link rel="stylesheet" type="text/css" href="../Admin/admin-css/admin-nutricion.css">
 </head>
 <body>
 <div class="header-images">
        <div class="logo-left">
-           <img src="./fotos/facultad_medicina.jpeg" alt="FACULTAD MEDICINA">
+           <img src="../fotos/facultad_medicina.jpeg" alt="FACULTAD MEDICINA">
        </div>
         
        <div class="logo-center">
-          <img src="./fotos/password.jpeg" alt="PASSWORD">
+          <img src="../fotos/password.jpeg" alt="PASSWORD">
       </div>
       
       <div class="logo-right">
-          <img src="./fotos/Preventiva.png" alt="PREVENTIVA">
+          <img src="../fotos/Preventiva.png" alt="PREVENTIVA">
        </div>
 </div>
 
 
-<div class ="container">
+<div class="container">
 <h1>Informe Mensual</h1>
+   <h2>Consultar informes anteriores</h2>
 <div class="header-container">
   <div class="contenido-central">
     <h3>Área: Salud Nutricional</h3>
-    <h2>Consultar informes anteriores</h2>
-
-
-  <label for="inicio">Desde:</label>
-  <input type="month" name="inicio" id="fechainicio" required>
-
-  <label for="fin">Hasta:</label>
-  <input type="month" name="fin" id="fechafin" required>
-
-  <button id="btnBuscar">Buscar</button>
- 
-
+    <h3>Fecha: <span id="fechaActual"></span></h3>
 
   </div>
+  
 </div>
+
+<div class="elec-fechas">
+  <div class="fecha-col">
+    <label for="fechainicio">Desde:</label>
+    <input type="month" name="inicio" id="fechainicio" required>
+  </div>
+
+  <div class="fecha-col">
+    <label for="fechafin">Hasta:</label>
+    <input type="month" name="fin" id="fechafin" required>
+  </div>
+
+  <div class="fecha-col">
+    <button id="btnBuscar">Buscar</button>
+  </div>
+</div>
+
+
+
   <h2>Atención Individual (Virtual o presencial)</h2>
   <table>
     <tr>
@@ -49,7 +59,7 @@
         
       </td>
       <td>
-       <input type="number" name="primera_vez" id="primera_vez">
+       <input type="number" name="total_primera_vez" id="primera_vez">
       </td>
     </tr>
     <tr>
@@ -58,7 +68,7 @@
 
       </td>
       <td>
-         <input type="number" name="expedientes" id="expedientes">
+         <input type="number" name="total_expedientes" id="expedientes">
       </td>
     </tr>
     <tr>
@@ -66,7 +76,7 @@
        <label for="subs_estudiantes">Número de estudiantes atendidos de manera subsecuente. </label>
       </td>
       <td>
-<input type="number" name="subs_estudiantes" id="subs_estudiantes">
+<input type="number" name="total_subs_estudiantes" id="subs_estudiantes">
       </td>
     </tr>
     <tr>
@@ -74,7 +84,7 @@
              <label for="subs_atenciones">Número de atenciones subsecuentes. </label>
         </td>
         <td>
-          <input type="number" name="subs_atenciones" id="subs_atenciones">
+          <input type="number" name="total_subs_atenciones" id="subs_atenciones">
         </td>
     </tr>
     <tr>
@@ -82,7 +92,7 @@
         <label for="total_est">Total de estudiantes atendidos. </label>
         </td>
         <td>
-          <input type="number" name="total_est" id="total_est">
+          <input type="number" name="total_total_est" id="total_est">
         </td>
     </tr>
     <tr>
@@ -91,7 +101,7 @@
         </td>
 
         <td>
-        <input type="number" name="total_atenciones" id="total_atenciones">
+        <input type="number" name="total_total_atenciones" id="total_atenciones">
         </td>
 
     </tr>
@@ -104,7 +114,7 @@
       <label for="reg_grupal">Número de estudiantes registrados a sesiones grupales:</label>
     </td>
     <td>
-      <input type="number" name="reg_grupal" id="reg_grupal">
+      <input type="number" name="total_reg_grupal" id="reg_grupal">
     </td>
   </tr>
   <tr>
@@ -112,7 +122,7 @@
       <label for="asist_grupal">Número de estudiantes asistentes a sesiones grupales:</label>
     </td>
     <td>
-      <input type="number" name="asist_grupal" id="asist_grupal">
+      <input type="number" name="total_asist_grupal" id="asist_grupal">
     </td>
   </tr>
   <tr>
@@ -120,107 +130,29 @@
       <label for="afi_calificados">Número de estudiantes que calificaron para AFI:</label>
     </td>
     <td>
-      <input type="number" name="afi_calificados" id="afi_calificados">
+      <input type="number" name="total_afi_calificados" id="afi_calificados">
     </td>
   </tr>
 </table>
 
-<h2>Registra tus AFIS</h2>
+<h2>Recuento total de estudiantes (AFIS)</h2>
 <table>
   <tr>
-    <td>
-      <label for="afi_fecha">Fecha:</label>
-    </td>
-    <td>
-      <input type="date" name="afi_fecha[]" id="afi_fecha">
-    </td>
-    <td>
-      <label for="afi_nombre">Nombre AFI:</label>
-    </td>
-    <td>
-      <input type="text" name="afi_nombre[]" id="afi_nombre">
-    </td>
       <td>
       <label for ="registrado">Cuantos se registraron</label>
     </td>
     <td>
-      <input type="number" name="registrado[]" id="registrado">
+      <input type="number" name="total_registrados" id="registrado">
     </td>
     <td>
       <label for="afi_asist">Asistentes:</label>
     </td>
     <td>
-      <input type="number" name="afi_asist[]" id="afi_asist">
-    </td>
-  </tr>
-
-  <!-- AFIS 2 -->
-<tr>
-    <td>
-      <label for="afi_fecha">Fecha:</label>
-    </td>
-    <td>
-      <input type="date" name="afi_fecha[]" id="afi_fecha">
-    </td>
-    <td>
-      <label for="afi_nombre">Nombre AFI:</label>
-    </td>
-    <td>
-      <input type="text" name="afi_nombre[]" id="afi_nombre">
-    </td>
-      <td>
-      <label for ="registrado">Cuantos se registraron</label>
-    </td>
-    <td>
-      <input type="number" name="registrado[]" id="registrado">
-    </td>
-    <td>
-      <label for="afi_asist">Asistentes:</label>
-    </td>
-    <td>
-      <input type="number" name="afi_asist[]" id="afi_asist">
-    </td>
-  </tr>
-
-    <!-- AFIS 3 -->
-
-    <tr>
-    <td>
-      <label for="afi_fecha">Fecha:</label>
-    </td>
-    <td>
-      <input type="date" name="afi_fecha[]" id="afi_fecha">
-    </td>
-    <td>
-      <label for="afi_nombre">Nombre AFI:</label>
-    </td>
-    <td>
-      <input type="text" name="afi_nombre[]" id="afi_nombre">
-    </td>
-    <td>
-      <label for ="registrado">Cuantos se registraron</label>
-    </td>
-    <td>
-      <input type="number" name="registrado[]" id="registrado">
-    </td>
-    <td>
-      <label for="afi_asist">Asistentes:</label>
-    </td>
-    <td>
-      <input type="number" name="afi_asist[]" id="afi_asist">
-    </td>
-  </tr>
-  <tr>
-  <td colspan="8"> 
-    <label for="afi_notas">Comentarios:</label><br>
-    <textarea name="afi_notas" id="afi_notas" rows="4" style="width: 100%;"></textarea>
-  </td>
-</tr>
-
+      <input type="number" name="total_asistencia" id="afi_asist">
+</td>
 </table>
 </div>
 
-  <button type="submit">Guardar</button>
 
 <script src="../Admin/js/admin-nutricion.js"></script>
 </body>

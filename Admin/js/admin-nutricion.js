@@ -30,6 +30,9 @@ class FormEditor {
 }
 
 editors['nutricion'] = new FormEditor('.container'); // Usa el selector correcto del contenedor
+editors['afis'] = new FormEditor('.container'); 
+
+
 
 const btnInicio = document.getElementById("fechainicio").value;
 const btnFin = document.getElementById("fechafin").value;
@@ -49,22 +52,19 @@ async function cargarInformeNutricion(fechain, fechafin) {
         }
 
         if (data.nutricion) {
-            editors['nutricion'].loadData(data.nutricion);
-            editors['nutricion'].setupForExistingRecord();
-        }
+    editors['nutricion'].loadData(data.nutricion); // ✅ aquí ya es un objeto con claves
+    editors['nutricion'].setupForExistingRecord();
+}
+if (data.afis){
+    console.log("AFIs recibidos:", data.afis);
+    editors['afis'].loadData(data.afis); // ✅ aquí ya es un objeto con claves
+    editors['afis'].setupForExistingRecord();
+}
 
-        if (data.afis && Array.isArray(data.afis)) {
-            cargarAFIs(data.afis);
-        }
     } catch (error) {
         console.error("Error al parsear JSON:", error);
         alert("Respuesta inválida del servidor.");
     }
-}
-function cargarAFIs(afis) {
-    afis.forEach(afi => {
-        console.log("AFI:", afi);
-    });
 }
 
 btnBuscar.addEventListener("click", async (event) => {
@@ -80,3 +80,11 @@ btnBuscar.addEventListener("click", async (event) => {
 
     await cargarInformeNutricion(fechain, fechafin);
 });
+
+
+const campoFechas = document.getElementById('fechaActual');
+
+if (campoFechas) {
+    
+
+}
