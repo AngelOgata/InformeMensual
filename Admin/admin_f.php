@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Registro de Área Nutriciona</title>
+<title>Consulta de Área Salud Fisica</title>
 <link rel="stylesheet" type="text/css" href="../Admin/admin-css/admin-nutricion.css">
 </head>
 <body>
@@ -154,6 +154,6 @@
 </div>
 
 
-<script src="../Admin/js/admin-nutricion.js"></script>
+<script src="../Admin/"></script>
 </body>
 </html>
