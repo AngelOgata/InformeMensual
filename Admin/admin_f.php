@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Consulta de Área Salud Fisica</title>
-<link rel="stylesheet" type="text/css" href="../Admin/admin-css/admin-nutricion.css">
+<link rel="stylesheet" type="text/css" href="../Admin/admin-css/admin-fisica.css">
 </head>
 <body>
 <div class="header-images">
@@ -19,14 +19,16 @@
           <img src="../fotos/Preventiva.png" alt="PREVENTIVA">
        </div>
 </div>
-
+<div class="home-button-container">
+    <a href="../Admin/admin.html" class="home-button">Menú Principal</a>
+</div>
 
 <div class="container">
 <h1>Informe Mensual</h1>
    <h2>Consultar informes anteriores</h2>
 <div class="header-container">
   <div class="contenido-central">
-    <h3>Área: Salud Nutricional</h3>
+    <h3>Área: Salud Fisica</h3>
     <h3>Fecha: <span id="fechaActual"></span></h3>
 
   </div>

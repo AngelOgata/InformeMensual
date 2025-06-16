@@ -44,18 +44,24 @@
       <input type="month" id="fechaMes">
     </div>
     
-    <div class="export-buttons">
-      <button class="export-btn preview-btn" onclick="verPrevia('medica')">Vista Previa Área Médica</button>
-      <button class="export-btn preview-btn" onclick="verPrevia('nutricion')">Vista Previa Área Nutrición</button>
-      <button class="export-btn preview-btn" onclick="verPrevia('fisica')">Vista Previa Área Física</button>
-      
-      <button class="export-btn export-medica" onclick="exportarArea('medica')">Exportar Área Médica</button>
-      <button class="export-btn export-nutricion" onclick="exportarArea('nutricion')">Exportar Área Nutrición</button>
-      <button class="export-btn export-fisica" onclick="exportarArea('fisica')">Exportar Área Física</button>
-      
-      <button class="export-btn export-all" onclick="exportarTodo()">Exportar Todas las Áreas</button>
-    </div>
-  </div>
+ <div class="export-buttons">
+    <button class="export-btn preview-btn" onclick="window.location.href='http://localhost/Informemensual/admin/admin_m.php'">
+        Ir Área  Médica
+    </button>    
+    <!-- Botón modificado para Área Nutrición -->
+    <button class="export-btn preview-btn" onclick="window.location.href='http://localhost/Informemensual/admin/admin_n.php'">
+        Ir Área Nutrición
+    </button>
+    
+    <button class="export-btn preview-btn" onclick="window.location.href='http://localhost/Informemensual/admin/admin_f.php'">
+        Ir Área  Física
+    </button>    
+    <button class="export-btn export-medica" onclick="exportarArea('medica')">Exportar el mes seleccionado de Área Médica</button>
+    <button class="export-btn export-nutricion" onclick="exportarArea('nutricion')">Exportar el mes seleccionado de Área Nutrición</button>
+    <button class="export-btn export-fisica" onclick="exportarArea('fisica')">Exportar el mes seleccionado de Área Física</button>
+    
+    <button class="export-btn export-all" onclick="exportarTodo()">Exportar Todas las Áreas</button>
+</div>
 
   <script>
     function verPrevia(area) {

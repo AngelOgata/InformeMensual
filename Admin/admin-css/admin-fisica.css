@@ -9,7 +9,25 @@ body {
     position: relative;
     font-family: 'Arial', sans-serif;
 }
- 
+ /* Estilo para el botón Home */
+.home-button-container {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.home-button {
+    background-color: #4CAF50; /* Verde */
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.home-button:hover {
+    background-color: #45a049; /* Verde oscuro al pasar el mouse */
+}
 .header-images {
   display: flex;
   justify-content: space-between;

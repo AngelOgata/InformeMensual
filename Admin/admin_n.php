@@ -19,7 +19,9 @@
           <img src="../fotos/Preventiva.png" alt="PREVENTIVA">
        </div>
 </div>
-
+<div class="home-button-container">
+    <a href="../Admin/admin.html" class="home-button">Menú Principal</a>
+</div>
 
 <div class="container">
 <h1>Informe Mensual</h1>
