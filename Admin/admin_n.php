@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <title>Consulta de Área Nutriciona</title>
 <link rel="stylesheet" type="text/css" href="../Admin/admin-css/admin-nutricion.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+
 </head>
 <body>
 <div class="header-images">
@@ -155,6 +158,7 @@
 </table>
 </div>
 
+<button id="descargar">Descargar reporte</button>
 
 <script src="../Admin/js/admin-nutricion.js"></script>
 </body>

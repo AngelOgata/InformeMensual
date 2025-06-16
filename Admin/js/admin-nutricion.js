@@ -88,3 +88,52 @@ if (campoFechas) {
     
 
 }
+
+const botonSiguiente = document.getElementById("descargar");
+
+if (botonSiguiente) {
+    botonSiguiente.addEventListener("click", function generarPDF() {
+        const matricula = "123456"; // o toma el valor dinámicamente si es necesario
+
+        // Obtener los valores en el momento del click
+        const jspdf_fecha_inicio  = document.getElementById('fechainicio').value; 
+        const jspdf_fecha_fin     = document.getElementById('fechafin').value; 
+        const jspdf_primera_vez   = document.getElementById('primera_vez').value; 
+        const jspdf_expedientes   = document.getElementById('expedientes').value;
+        const jspdf_subs_estudiantes = document.getElementById('subs_estudiantes').value;
+
+        if (!matricula) {
+            alert("Primero contesta el formulario");
+            return;
+        }
+
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+
+        doc.text(`Matrícula: ${matricula}`, 10, 10);
+        doc.text(`Fecha de inicio: ${jspdf_fecha_inicio}`, 10, 20);
+        doc.text(`Fecha de fin: ${jspdf_fecha_fin}`, 10, 30);
+
+        const encabezados = [["Pregunta", "Cantidad"]];
+        const datos = [
+            ["¿Es la primera vez?", jspdf_primera_vez],
+            ["¿Cuántos expedientes?", jspdf_expedientes],
+            ["¿Cuántos estudiantes subsanaron?", jspdf_subs_estudiantes],
+        ];
+
+        doc.autoTable({
+            head: encabezados,
+            body: datos,
+            startY: 40,
+            theme: 'grid'
+        });
+
+        doc.save(`informe_${matricula}.pdf`);
+    });
+}
+
+
+
+//Para lo de jspdf
+
+
