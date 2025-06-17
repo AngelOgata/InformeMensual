@@ -36,10 +36,7 @@
     
 <img src="./admin_n.php" alt="" srcset="">
     
-    <div class="form-group">
-      <label>Seleccionar mes a consultar:</label>
-      <input type="month" id="fechaMes">
-    </div>
+
     
  <div class="export-buttons">
     <button class="export-btn preview-btn" onclick="window.location.href='./admin_m.php'">
@@ -52,10 +49,17 @@
     
     <button class="export-btn preview-btn" onclick="window.location.href='./admin_f.php'">
         Ir Área  Física
+    </button> 
+        <button class="export-btn export-medica" onclick="window.location.href='./admin_editar_m.php'">
+        Editar mes Área Médica
     </button>    
-    <button class="export-btn export-medica" onclick="exportarArea('medica')">Exportar el mes seleccionado de Área Médica</button>
-    <button class="export-btn export-nutricion" onclick="exportarArea('nutricion')">Exportar el mes seleccionado de Área Nutrición</button>
-    <button class="export-btn export-fisica" onclick="exportarArea('fisica')">Exportar el mes seleccionado de Área Física</button>
+            <button class="export-btn export-nutricion" onclick="window.location.href='./admin_editar_n.php'">
+        Editar mes Área Nutricion
+    </button> 
+       </button>    
+            <button class="export-btn export-fisica" onclick="window.location.href='./admin_editar_f.php'">
+        Editar mes Área Salud Fisica
+    </button> 
     
     <button class="export-btn export-all" onclick="exportarTodo()">Exportar Todas las Áreas</button>
 </div>

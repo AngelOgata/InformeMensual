@@ -119,3 +119,44 @@
       color: white;
       margin-bottom: 15px;
     }
+.area-btn {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.3s;
+      color: white;
+      margin: 5px 0;
+      text-align: center;
+      display: block;
+      width: 100%;
+    }
+    
+    .area-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+    
+    /* Área Médica - Azul */
+    .medica-btn {
+      background-color: #3498db;
+    }
+    
+    /* Área Nutrición - Naranja */
+    .nutricion-btn {
+      background-color: #f39c12;
+    }
+    
+    /* Área Física - Rojo */
+    .fisica-btn {
+      background-color: #e74c3c;
+    }
+    
+    /* Botón Exportar Todas las Áreas - Verde */
+    .export-all-btn {
+      background-color: #27ae60;
+      font-weight: bold;
+      padding: 12px;
+      margin-top: 20px;
+    }

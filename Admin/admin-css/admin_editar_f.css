@@ -1,0 +1,212 @@
+body {
+    height: 100vh;
+    margin: 0;
+    background: 
+        linear-gradient(135deg, rgba(250, 250, 249, 0.7) 100%, rgba(186, 211, 187, 0.7) 100%),
+        url('../fotos/fondosaludfisica.png');
+    position: relative;
+    font-family: 'Arial', sans-serif;
+}
+ /* Estilo para el botón Home */
+.home-button-container {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.home-button {
+    background-color: #ba5820; /* Verde */
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.home-button:hover {
+    background-color: #ba5820; /* Verde oscuro al pasar el mouse */
+}
+.header-images {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #ddd;
+  gap: 1rem;
+  flex-wrap: wrap; /* mejora en pantallas pequeñas */
+}
+
+.header-images img {
+  max-height: 80px;
+  width: auto;
+  object-fit: contain;
+}
+
+.logo-left,
+.logo-right {
+  flex: 0 0 180px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo-center {
+  flex: 1;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;;
+}
+
+
+table { 
+  border-collapse: collapse;
+  margin: 20px auto;
+  width: 100%;
+  font-size: 1.1rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+td { 
+  vertical-align: top; 
+  border: 1px solid #ccc;
+  padding: 0.5em;
+  background-color: #f9f9f9;
+}
+
+label { 
+  display: block;
+  margin-bottom: 0.3em;
+  font-weight: 600;
+  color: #333;
+}
+
+input[type="number"],
+input[type="text"],
+input[type="date"] {
+  width: 100%;
+  box-sizing: border-box; /* Importante para que el padding no expanda el input más allá del td */
+  border: none;
+  background-color: transparent; /* Se ve como parte de la celda */
+  font-size: 1rem;
+  padding: 0.4em;
+  border-bottom: 1px solid #ccc;
+  transition: border-color 0.3s, background-color 0.3s;
+}
+
+
+
+input[type="number"]:focus,
+input[type="text"]:focus,
+input[type="date"]:focus {
+  outline: none;
+  border-bottom: 2px solid #4CAF50;
+  background-color: #f0f0f0;
+}
+
+button {
+  display: block;              /* Centra el botón en el contenedor */
+  margin: 2em auto 0 auto;     /* Espaciado arriba (2em), centrado horizontalmente */
+  padding: 12px 25px;          /* Aumenté un poco el padding para un mejor toque */
+  background-color: #ba5820;
+  color: #fff;
+  border: none;
+  border-radius: 8px;          /* Esquinas más redondeadas */
+  cursor: pointer;
+  font-size: 1.2rem;
+  font-weight: bold;           /* Texto más legible */
+  transition: background-color 0.3s, transform 0.2s; /* Efecto suave */
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Sombra para dar profundidad */
+}
+
+button:hover {
+  background-color: #ba5820;   /* Color más oscuro al pasar el mouse */
+  transform: translateY(-2px); /* Ligeramente elevado al hacer hover */
+}
+
+h1{
+         text-align: center;
+         color: #333;
+         font-size: 2rem;
+         margin-bottom: 20px;
+     }
+h2 {
+         text-align: center;
+         color: #555;
+         font-size: 1.5rem;
+         margin-bottom: 15px;
+     }
+h3 {
+          text-align: left;
+          color: #333;
+          font-size: rem;
+          margin-bottom: 20px;
+      }
+.container {
+    max-width: 60%; /* Ancho máximo del contenedor */
+    margin: 0 auto; /* Centra el contenedor */
+    padding: 20px; /* Espacio interno */
+    box-shadow: 0 2px 4px rgb(0, 0, 0); /* Sombra para dar profundidad */
+    background-color: rgb(255, 255, 255); /* Fondo blanco con opacidad */
+    border-radius: 10px; /* Bordes redondeados */
+    margin-top: 50px;
+}
+.header-container {
+  display: flex;
+  justify-content: center; /* Centra el contenido dentro */
+  align-items: center;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.contenido-central {
+  display: flex;
+  align-items: center;
+  gap: 0.6em; /* Espacio entre el título y la fecha */
+}
+
+.contenido-central h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+#fecha {
+  width: 100%;
+  padding: 5px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+input[type="month"] {
+  padding: 8px 12px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #f9f9f9;
+  color: #333;
+  width: 200px;
+  cursor: pointer;
+}
+
+input[type="month"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.5);
+  cursor: pointer;
+}
+
+
+.elec-fechas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+}
+
+.fecha-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
