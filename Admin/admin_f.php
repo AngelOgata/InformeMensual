@@ -154,6 +154,7 @@
 </td>
 </table>
 </div>
+<button id="descargar">Descargar reporte</button>
 
 
 <script src="../Admin/"></script>
