@@ -2,33 +2,19 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Consulta de Área Salud Fisica</title>
-<link rel="stylesheet" type="text/css" href="../Admin/admin-css/admin-fisica.css">
+<title>Consulta de Área Nutriciona</title>
+<link rel="stylesheet" type="text/css" href="../admin-css/admin-nutricion.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+
 </head>
 <body>
-<div class="header-images">
-       <div class="logo-left">
-           <img src="../fotos/facultad_medicina.jpeg" alt="FACULTAD MEDICINA">
-       </div>
-        
-       <div class="logo-center">
-          <img src="../fotos/password.jpeg" alt="PASSWORD">
-      </div>
-      
-      <div class="logo-right">
-          <img src="../fotos/Preventiva.png" alt="PREVENTIVA">
-       </div>
-</div>
-<div class="home-button-container">
-    <a href="../Admin/admin.html" class="home-button">Menú Principal</a>
-</div>
 
-<div class="container">
 <h1>Informe Mensual</h1>
    <h2>Consultar informes anteriores</h2>
 <div class="header-container">
   <div class="contenido-central">
-    <h3>Área: Salud Fisica</h3>
+    <h3>Área: Salud Nutricional</h3>
     <h3>Fecha: <span id="fechaActual"></span></h3>
 
   </div>
@@ -154,9 +140,10 @@
 </td>
 </table>
 </div>
+
 <button id="descargar">Descargar reporte</button>
 
+<script src="../js/admin-nutricion.js"></script>
 
-<script src="../Admin/"></script>
 </body>
 </html>

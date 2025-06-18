@@ -1,29 +1,4 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<title>Consulta de Área Atención Medico-Preventivo</title>
-<link rel="stylesheet" type="text/css" href="../Admin/admin-css/admin-medico.css">
-</head>
-<body>
-<div class="header-images">
-       <div class="logo-left">
-           <img src="../fotos/facultad_medicina.jpeg" alt="FACULTAD MEDICINA">
-       </div>
-        
-       <div class="logo-center">
-          <img src="../fotos/password.jpeg" alt="PASSWORD">
-      </div>
-      
-      <div class="logo-right">
-          <img src="../fotos/Preventiva.png" alt="PREVENTIVA">
-       </div>
-</div>
-<div class="home-button-container">
-    <a href="../Admin/admin.html" class="home-button">Menú Principal</a>
-</div>
 
-<div class="container">
 <h1>Informe Mensual</h1>
    <h2>Consultar informes anteriores</h2>
 <div class="header-container">
@@ -155,8 +130,3 @@
 </table>
 </div>
 <button id="descargar">Descargar reporte</button>
-
-
-<script src="../Admin/"></script>
-</body>
-</html>

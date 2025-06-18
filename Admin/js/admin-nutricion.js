@@ -1,3 +1,9 @@
+document.addEventListener("DOMContentLoaded", () => {
+    inicializarNutricion();
+});
+
+function inicializarNutricion(){
+    console.log('Inicializando el js de nutri')
 const editors = {};
 
 class FormEditor {
@@ -136,4 +142,4 @@ if (botonSiguiente) {
 
 //Para lo de jspdf
 
-
+}

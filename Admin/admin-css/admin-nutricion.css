@@ -11,20 +11,18 @@ body {
 }
 /* Estilo para el botón Home */
 .home-button-container {
-    text-align: center;
-    margin: 15px 0;
+    width: 60%;
+    margin: 15px auto;
+    display: flex;
+    justify-content: center; /* todos juntos al centro */
+    flex-wrap: wrap;         /* se ajustan si no caben */
+    gap: 20px;
 }
-
-.home-button {
-    background-color: #4CAF50; /* Verde */
-    color: white;
-    padding: 10px 20px;
-    text-decoration: none;
-    border-radius: 5px;
-    font-weight: bold;
-    transition: background-color 0.3s;
+.home-button-container button {
+    margin: 0;       /* sin espacio entre ellos */
+    padding: 10px 15px;
+    border: none;
 }
-
 .home-button:hover {
     background-color: #45a049; /* Verde oscuro al pasar el mouse */
 }
@@ -95,7 +93,6 @@ input[type="date"] {
   font-size: 1rem;
   padding: 0.4em;
   border-bottom: 1px solid #ccc;
-  transition: border-color 0.3s, background-color 0.3s;
 }
 
 
@@ -112,22 +109,16 @@ button {
   display: block;              /* Centra el botón en el contenedor */
   margin: 2em auto 0 auto;     /* Espaciado arriba (2em), centrado horizontalmente */
   padding: 12px 25px;          /* Aumenté un poco el padding para un mejor toque */
-  background-color: #4CAF50;
   color: #fff;
   border: none;
   border-radius: 8px;          /* Esquinas más redondeadas */
   cursor: pointer;
   font-size: 1.2rem;
   font-weight: bold;           /* Texto más legible */
-  transition: background-color 0.3s, transform 0.2s; /* Efecto suave */
   text-align: center;
   box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Sombra para dar profundidad */
 }
 
-button:hover {
-  background-color: #45a049;   /* Color más oscuro al pasar el mouse */
-  transform: translateY(-2px); /* Ligeramente elevado al hacer hover */
-}
 
 h1{
          text-align: center;
@@ -212,4 +203,28 @@ input[type="month"]::-webkit-calendar-picker-indicator {
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
+}
+
+
+/* Clases para buttons */
+
+.btn-nutri{
+background-color: #45a049;
+}
+.btn-fisica{
+background-color: #f5883e;
+}
+.btn-medica{
+background-color: #149a9a;
+}
+.btn-todas{
+background-color: #d32222;
+}
+
+#btnBuscar{
+  background-color: #45a049;
+}
+
+#descargar{
+  background-color: #94228a;
 }
