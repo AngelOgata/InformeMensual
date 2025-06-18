@@ -39,17 +39,9 @@
 
     
  <div class="export-buttons">
-    <button class="export-btn preview-btn" onclick="window.location.href='./admin_m.php'">
-        Ir Área  Médica
+    <button class="preview-btn" onclick="window.location.href='./admin-general.php'">
+        Consultar registros por pedido
     </button>    
-    <!-- Botón modificado para Área Nutrición -->
-    <button class="export-btn preview-btn" onclick="window.location.href='./admin_n.php'">
-        Ir Área Nutrición
-    </button>
-    
-    <button class="export-btn preview-btn" onclick="window.location.href='./admin_f.php'">
-        Ir Área  Física
-    </button> 
         <button class="export-btn export-medica" onclick="window.location.href='./admin_editar_m.php'">
         Editar mes Área Médica
     </button>    
@@ -61,52 +53,8 @@
         Editar mes Área Salud Fisica
     </button> 
     
-    <button class="export-btn export-all" onclick="exportarTodo()">Exportar Todas las Áreas</button>
 </div>
 
-  <script>
-    function verPrevia(area) {
-      const mes = document.getElementById('fechaMes').value;
-      if (!mes) {
-        alert("Por favor seleccione un mes primero");
-        return;
-      }
-      
-      // Aquí iría la lógica para cargar y mostrar los datos de previa
-      alert(`Mostrando vista previa del área ${area} para el mes ${mes}`);
-      
-      // Ejemplo de cómo podrías mostrar los datos:
-      // window.open(`previa.php?area=${area}&mes=${mes}`, '_blank');
-    }
-    
-    function exportarArea(area) {
-      const mes = document.getElementById('fechaMes').value;
-      if (!mes) {
-        alert("Por favor seleccione un mes primero");
-        return;
-      }
-      
-      // Lógica para exportar el área específica
-      alert(`Exportando datos del área ${area} para el mes ${mes}`);
-      
-      // Ejemplo de cómo podrías hacer la exportación:
-      // window.location.href = `exportar.php?area=${area}&mes=${mes}`;
-    }
-    
-    function exportarTodo() {
-      const mes = document.getElementById('fechaMes').value;
-      if (!mes) {
-        alert("Por favor seleccione un mes primero");
-        return;
-      }
-      
-      // Lógica para exportar todo
-      alert(`Exportando TODOS los datos para el mes ${mes}`);
-      
-      // Ejemplo:
-      // window.location.href = `exportar.php?area=todas&mes=${mes}`;
-    }
-  </script>
   <script src="../Admin/js/admin-nutricion.js"></script>
  
 </body>

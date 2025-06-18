@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Consulta de Área Nutriciona</title>
-<link rel="stylesheet" type="text/css" href="../Admin/admin-css/admin-nutricion.css">
+<link rel="stylesheet" type="text/css" href="../Admin/admin-css/admin-general.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
 
@@ -23,7 +23,9 @@
        </div>
 </div>
 <div class="home-button-container">
-    <a href="../Admin/admin.html" class="home-button">Menú Principal</a>
+        <button class="preview-btn" onclick="window.location.href='../Admin/admin.html'">
+        Menu Principal
+    </button> 
     <button id="nutri" class="btn-nutri" onclick="cargarReporte('admin-layouts/admin_n.html')">Nutricion</button>
     <button id="fisica" class="btn-fisica" onclick="cargarReporte('admin-layouts/admin_f.php')">Fisica</button>
     <button id="medica" class="btn-medica" onclick="cargarReporte('admin-layouts/admin_m.php')">Medica</button>
