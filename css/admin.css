@@ -4,14 +4,9 @@ body {
     margin: 0;
     background:
         linear-gradient(135deg, rgba(250, 250, 249, 0.1) 100%, rgba(186, 211, 187, 0.1) 100%),
-<<<<<<< HEAD
-        url('')
-        no-repeat center center fixed;
-=======
         url('../fotos/fondoadmin.png') no-repeat fixed;
     background-size: cover; /* 🔹 Esto hace que la imagen se escale para cubrir toda el área */
     background-position: center center;
->>>>>>> d73f506f1aa7ba84b29fcebf5fc11bafc0ba1093
     position: relative;
     font-family: 'Arial', sans-serif;
 }
