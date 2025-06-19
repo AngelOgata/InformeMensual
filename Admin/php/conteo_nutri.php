@@ -52,6 +52,44 @@ $stmt->execute();
 $resultado = $stmt->get_result();
 $totales = $resultado->fetch_assoc();
 
+
+//Query para medica
+
+
+// Consulta preparada para la tabla médica
+$query = "
+    SELECT
+        SUM(medica_primera_vez) AS total_medica_primera_vez,
+        SUM(medica_expedientes_pvez) AS total_medica_expedientes_pvez,
+        SUM(medica_subsecuentes) AS total_medica_subsecuentes,
+        SUM(medica_total_estudiantes) AS total_medica_total_estudiantes,
+        SUM(medica_estudiantes_exito) AS total_medica_estudiantes_exito,
+        SUM(medica_referidos_cantidad) AS total_medica_referidos_cantidad,
+        SUM(medica_referidos_contrarreferencia) AS total_medica_referidos_contrarreferencia,
+        SUM(medica_registro_grupales) AS total_medica_registro_grupales,
+        SUM(medica_asistencia_grupales) AS total_medica_asistencia_grupales,
+        SUM(medica_estudiantes_atendidos) AS total_medica_estudiantes_atendidos,
+        SUM(medica_covid_confirmados) AS total_medica_covid_confirmados,
+        SUM(medica_covid_sospechosos) AS total_medica_covid_sospechosos,
+        SUM(medica_influenza_confirmados) AS total_medica_influenza_confirmados,
+        SUM(medica_influenza_sospechosos) AS total_medica_influenza_sospechosos,
+        SUM(medica_estudiantes_descartados) AS total_medica_estudiantes_descartados,
+        SUM(medica_no_criterios) AS total_medica_no_criterios,
+        SUM(medica_ep_inscritos) AS total_medica_ep_inscritos,
+        SUM(medica_ep_inscritos_pvez) AS total_medica_ep_inscritos_pvez,
+        SUM(medica_ep_subsecuentes) AS total_medica_ep_subsecuentes
+    FROM informes_medica
+    WHERE fecha BETWEEN ? AND ?
+";
+
+$stmt = $conexion->prepare($query);
+$stmt->bind_param("ss", $inicio, $fin);
+$stmt->execute();
+$resultado = $stmt->get_result();
+$totales_medica = $resultado->fetch_assoc();
+
+
+
 //Query para obtener las AFIS
 $query = "
    SELECT 
@@ -72,12 +110,37 @@ $stmt->execute();
 $resultado = $stmt->get_result();
 $total_afis = $resultado->fetch_assoc();
 
+//Query para AFIS de area medica
+
+//Query para obtener las AFIS
+$query = "
+   SELECT 
+  MIN(infmed.fecha) AS medica_fecha_inicio,
+  MAX(infmed.fecha) AS medica_fecha_fin,
+  SUM(armed.registrado) AS medica_total_registrados,
+  SUM(armed.afi_asist) AS medica_total_asistencia
+FROM afi_registros_medica armed
+LEFT JOIN informes_medica infmed
+  ON armed.id_informe_afi = infmed.id
+WHERE infmed.fecha BETWEEN ? AND ?;
+
+";
+
+$stmt = $conexion->prepare($query);
+$stmt->bind_param("ss", $inicio, $fin);
+$stmt->execute();
+$resultado = $stmt->get_result();
+$afis_medica = $resultado->fetch_assoc();
+
+
 
 
 echo json_encode([
     "existe" => true,
     "nutricion" => $totales,
-    "afis" => $total_afis
+    "afi_nutricion" => $total_afis,
+    "medica" => $totales_medica,
+    "afis_medica" => $afis_medica
 ]);
 
 

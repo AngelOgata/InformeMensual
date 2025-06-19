@@ -1,74 +1,96 @@
 <?php
-// Conexión
-$conn = new mysqli("localhost", "root", "", "informe_mensual");
-if ($conn->connect_error) {
-    die("Conexión fallida: " . $conn->connect_error);
+// Conexión con PDO
+try {
+    $pdo = new PDO("mysql:host=localhost;dbname=informe_mensual;charset=utf8mb4", "root", "");
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch (PDOException $e) {
+    die("Error de conexión: " . $e->getMessage());
 }
+
+    if (empty($_POST['fecha'])) {
+            die("Error: La fecha es obligatoria.");
+        }
 
 // Recibe datos del formulario
-$fecha = $_POST['fecha'] . '-01'; // convertir YYYY-MM a YYYY-MM-01
-$primera_vez = $_POST['primera_vez'];
-$expedientes = $_POST['expedientes'];
-$subs_estudiantes = $_POST['subs_estudiantes'];
-$subs_exito = $_POST['subs_exito'];
-$total_ref = $_POST['total_ref'];
-$reg_sgrupal = $_POST['reg_sgrupal'];
-$reg_grupal = $_POST['reg_grupal'];
-$asist_grupal = $_POST['asist_grupal'];
-$afi_calificados = $_POST['afi_calificados'];
-$subs_temas = $_POST['subs_temas'];
-$atendidos_covid = $_POST['atendidos_covid'];
-$covid_confirmados = $_POST['covid_confirmados'];
-$covid_sospechosos = $_POST['covid_sospechosos'];
-$influenza_confirmados = $_POST['influenza_confirmados'];
-$influenza_sospechosos = $_POST['influenza_sospechosos'];
-$casos_descartados = $_POST['casos_descartados'];
-$casos_sin_criterios = $_POST['casos_sin_criterios'];
-$num_insc = $_POST['num_insc'];
-$insc_primeravez = $_POST['insc_primeravez'];
-$estudiantes_subs = $_POST['estudiantes_subs'];
-$afi_notas = $_POST['afi_notas'];
+$campos = [
+    'fecha',
+    'medica_primera_vez',
+    'medica_expedientes_pvez',
+    'medica_subsecuentes',
+    'medica_total_estudiantes',
+    'medica_estudiantes_exito',
+    'medica_referidos_cantidad',
+    'medica_referidos_area',
+    'medica_referidos_contrarreferencia',
+    'medica_registro_grupales',
+    'medica_asistencia_grupales',
+    'medica_estudiantes_atendidos',
+    'medica_covid_sospechosos',
+    'medica_influenza_confirmados',
+    'medica_influenza_sospechosos',
+    'medica_estudiantes_descartados',
+    'medica_no_criterios',
+    'medica_ep_inscritos',
+    'medica_ep_inscritos_pvez',
+    'medica_ep_subsecuentes',
+    'medica_notas'
+];
 
-// Insertar en la tabla principal
-$stmt = $conn->prepare("INSERT INTO informes_medico (
-    fecha, primera_vez, expedientes, subs_estudiantes, subs_exito, total_ref,
-    reg_sgrupal, reg_grupal, asist_grupal, afi_calificados, subs_temas,
-    atendidos_covid, covid_confirmados, covid_sospechosos, influenza_confirmados,
-    influenza_sospechosos, casos_descartados, casos_sin_criterios, num_insc,
-    insc_primeravez, estudiantes_subs, afi_notas
-) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+$valores = [];
 
-$stmt->bind_param(
-    "siiisiiiiisiiiiiiiiiss", 
-    $fecha, $primera_vez, $expedientes, $subs_estudiantes, $subs_exito, $total_ref,
-    $reg_sgrupal, $reg_grupal, $asist_grupal, $afi_calificados, $subs_temas,
-    $atendidos_covid, $covid_confirmados, $covid_sospechosos, $influenza_confirmados,
-    $influenza_sospechosos, $casos_descartados, $casos_sin_criterios, $num_insc,
-    $insc_primeravez, $estudiantes_subs, $afi_notas
-);
-
-$stmt->execute();
-
-// Obtener ID del informe insertado
-$informe_id = $stmt->insert_id;
-$stmt->close();
-
-// Insertar los AFIs
-$afi_fechas = $_POST['afi_fecha'];
-$afi_nombres = $_POST['afi_nombre'];
-$registrados = $_POST['registrado'];
-$asistentes = $_POST['afi_asist'];
-
-$afi_stmt = $conn->prepare("INSERT INTO afi_registros_medico (afi_medico_id, afi_fecha, afi_nombre, registrado, afi_asist) VALUES (?, ?, ?, ?, ?)");
-
-for ($i = 0; $i < count($afi_fechas); $i++) {
-    if (!empty($afi_fechas[$i]) && !empty($afi_nombres[$i])) {
-        $afi_stmt->bind_param("issii", $informe_id, $afi_fechas[$i], $afi_nombres[$i], $registrados[$i], $asistentes[$i]);
-        $afi_stmt->execute();
+foreach ($campos as $campo) {
+    if ($campo === 'fecha') {
+        $valores['fecha'] = isset($_POST['fecha']) ? $_POST['fecha'] . '-01' : date('Y-m-01');
+    } else {
+        $valores[$campo] = $_POST[$campo] ?? null;
     }
 }
-$afi_stmt->close();
 
-echo "Informe y AFIs guardados correctamente.";
-$conn->close();
+// Construcción dinámica
+$columnas_sql = implode(', ', array_map(fn($c) => "`$c`", array_keys($valores)));
+$placeholders = ':' . implode(', :', array_keys($valores));
+
+$sql = "INSERT INTO informes_medica ($columnas_sql) VALUES ($placeholders)";
+$stmt = $pdo->prepare($sql);
+
+//Mostrar error de fecha ya existente.
+try {
+    $stmt->execute($valores);
+    echo "✅ Informe guardado correctamente.";
+} catch (PDOException $e) {
+    if ($e->getCode() == 23000) {
+        echo "Error: Ya existe un informe con esa fecha, habla con sistemas para editarlo.";
+    } else {
+        echo "Ocurrió un error al guardar el informe.";
+    }
+}
+
+try {
+    $informe_id = $pdo->lastInsertId();
+
+    // Insertar los AFIs
+    $afi_fechas = $_POST['afi_fecha'] ?? [];
+    $afi_nombres = $_POST['afi_nombre'] ?? [];
+    $registrados = $_POST['registrado'] ?? [];
+    $asistentes = $_POST['afi_asist'] ?? [];
+
+    $afi_sql = "INSERT INTO afi_registros_medica (id_informe_afi, afi_fecha, afi_nombre, registrado, afi_asist) VALUES (?, ?, ?, ?, ?)";
+    $afi_stmt = $pdo->prepare($afi_sql);
+
+    for ($i = 0; $i < count($afi_fechas); $i++) {
+        if (!empty($afi_fechas[$i]) && !empty($afi_nombres[$i])) {
+            $afi_stmt->execute([
+                $informe_id,
+                $afi_fechas[$i],
+                $afi_nombres[$i],
+                $registrados[$i] ?? 0,
+                $asistentes[$i] ?? 0
+            ]);
+        }
+    }
+} catch (PDOException $e) {
+    // Mensaje personalizado para errores en la parte de AFIs
+    echo "Error al guardar los registros AFI: " . $e->getMessage();
+    exit;
+}
 ?>

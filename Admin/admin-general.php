@@ -35,6 +35,6 @@
 <div id="container" class="container">
 </div>
 <script src="../Admin/js/admin-nutricion.js"></script>
-<script src="../Admin/js/admin-nutricion2.js"></script>
+<script src="../Admin/js/cargar_reporte.js"></script>
 </body>
 </html>

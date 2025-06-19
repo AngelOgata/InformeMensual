@@ -37,6 +37,8 @@ class FormEditor {
 
 editors['nutricion'] = new FormEditor('.container'); // Usa el selector correcto del contenedor
 editors['afis'] = new FormEditor('.container'); 
+editors['medica'] = new FormEditor('container');
+editors['afis_medica'] = new FormEditor('.container'); 
 
 
 
@@ -66,6 +68,18 @@ if (data.afis){
     editors['afis'].loadData(data.afis); // ✅ aquí ya es un objeto con claves
     editors['afis'].setupForExistingRecord();
 }
+
+
+   if (data.medica) {
+    editors['nutricion'].loadData(data.medica); // ✅ aquí ya es un objeto con claves
+    editors['nutricion'].setupForExistingRecord();
+}
+if (data.afis_medica){
+    console.log("AFIs recibidos:", data.afis_medica);
+    editors['afis_medica'].loadData(data.afis_medica_medica); // ✅ aquí ya es un objeto con claves
+    editors['afis_medica'].setupForExistingRecord();
+}
+
 
     } catch (error) {
         console.error("Error al parsear JSON:", error);

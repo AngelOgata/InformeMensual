@@ -21,6 +21,8 @@
       <img src="./fotos/Preventiva.png" alt="PREVENTIVA">
     </div>
   </div>
+  
+    <form id="form-medica" action="php-inserts/guardar_medica.php" method="POST">
   <div class="container">
     <h1>Informe Mensual</h1>
     <div class="header-container">
@@ -33,7 +35,6 @@
       </div>
     </div>
 
-    <form action="guardar_medico.php" method="post">
       <h2>Atención Individual (Virtual o presencial)</h2>
       <table>
         <tr>
@@ -109,10 +110,10 @@
        
         <tr>
           <td>
-            <label for="medica_registro_estudiantes_grupales">Número de estudiantes registrados a sesiones grupales:</label>
+            <label for="medica_registro_grupales">Número de estudiantes registrados a sesiones grupales:</label>
           </td>
           <td>
-            <input type="number" name="medica_registro_estudiantes_grupales" id="medica_registro_estudiantes_grupales">
+            <input type="number" name="medica_registro_grupales" id="medica_registro_grupales">
           </td>
         </tr>
         <tr>
@@ -215,10 +216,10 @@
         </tr>
         <tr>
           <td>
-            <label for="medica_ep_inscritos_pvez">Número de estudiantes subsecuentes:</label>
+            <label for="medica_ep_subsecuentes">Número de estudiantes subsecuentes:</label>
           </td>
           <td>
-            <input type="number" name="medica_ep_inscritos_pvez" id="medica_ep_inscritos_pvez">
+            <input type="number" name="medica_ep_subsecuentes" id="medica_ep_subsecuentes">
           </td>
         </tr>
 
@@ -324,6 +325,7 @@
   </form>
 
   <script src="scripts/medico.js"></script>
+
 </body>
 
 </html>

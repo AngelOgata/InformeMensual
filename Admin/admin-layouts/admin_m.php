@@ -32,20 +32,20 @@
       <table>
         <tr>
           <td>
-            <label for="medica_primera_vez">Número de estudiantes atendidos por primera vez en el mes. </label>
+            <label for="total_medica_primera_vez">Número de estudiantes atendidos por primera vez en el mes. </label>
 
           </td>
           <td>
-            <input type="number" name="medica_primera_vez" id="medica_primera_vez">
+            <input type="number" name="total_medica_primera_vez" id="total_medica_primera_vez">
           </td>
         </tr>
         <tr>
           <td>
-            <label for="medica_expedientes_pvez">Número de expedientes realizados de estudiantes de primera vez en el
+            <label for="total_medica_expedientes_pvez">Número de expedientes realizados de estudiantes de primera vez en el
               mes.</label>
           </td>
           <td>
-            <input type="number" name="medica_expedientes_pvez" id="medica_expedientes_pvez" </td>
+            <input type="number" name="total_medica_expedientes_pvez" id="total_medica_expedientes_pvez" </td>
         </tr>
         <tr>
           <td>
