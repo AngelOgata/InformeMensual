@@ -21,7 +21,7 @@
        </div>
 </div>
 <div class="home-button-container">
-    <a href="../Admin/admin.html" class="home-button">Menú Principal</a>
+    <a href="" class="home-button">Menú Principal</a>
 </div>
 
 <div class="container">
