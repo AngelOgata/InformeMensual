@@ -26,6 +26,10 @@ SET time_zone = "+00:00";
 --
 -- Estructura de tabla para la tabla `afi_registros_nutricion`
 --
+DROP TABLE IF EXISTS afi_registros_nutricion;
+DROP TABLE IF EXISTS informes_nutricion;
+
+
 
 CREATE TABLE `afi_registros_nutricion` (
   `id` int(11) NOT NULL,
