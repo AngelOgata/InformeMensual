@@ -58,7 +58,7 @@
         
       </td>
       <td>
-       <input type="number" name="total_primera_vez" id="primera_vez">
+       <input type="number" name="primera_vez" id="primera_vez">
       </td>
     </tr>
     <tr>
@@ -67,7 +67,7 @@
 
       </td>
       <td>
-         <input type="number" name="total_expedientes" id="expedientes">
+         <input type="number" name="expedientes" id="expedientes">
       </td>
     </tr>
     <tr>
@@ -75,32 +75,65 @@
        <label for="subs_estudiantes">Número de estudiantes atendidos de manera subsecuente. </label>
       </td>
       <td>
-<input type="number" name="total_subs_estudiantes" id="subs_estudiantes">
+<input type="number" name="subs_estudiantes" id="subs_estudiantes">
       </td>
     </tr>
     <tr>
         <td>
-             <label for="subs_atenciones">Número de atenciones subsecuentes. </label>
+             <label for="subs_pruebas">Número de estudiantes que realizaron Pruebas Fisicas este mes. </label>
         </td>
         <td>
-          <input type="number" name="total_subs_atenciones" id="subs_atenciones">
-        </td>
-    </tr>
-    <tr>
-        <td>
-        <label for="total_est">Total de estudiantes atendidos. </label>
-        </td>
-        <td>
-          <input type="number" name="total_total_est" id="total_est">
+          <input type="number" name="subs_pruebas" id="subs_pruebas">
         </td>
     </tr>
     <tr>
         <td>
-          <label for="total_atenciones">Total de atenciones:</label>
+        <label for="total_flex">Número de estudiantes que realizaron Prueba de Flexibilidad.</label>
+        </td>
+        <td>
+          <input type="number" name="total_flex" id="total_flex">
+        </td>
+    </tr>
+    <tr>
+        <td>
+          <label for="total_musc">Número de estudiantes que realizaron Prueba de Fuerza Muscular.</label>
         </td>
 
         <td>
-        <input type="number" name="total_total_atenciones" id="total_atenciones">
+        <input type="number" name="total_musc" id="total_musc">
+        </td>
+
+    </tr>
+        <tr>
+        <td>
+          <label for="total_resis">Número de estudiantes que realizaron Prueba de Resistencia Fisica.</label>
+        </td>
+
+        <td>
+        <input type="number" name="total_resis" id="total_resis">
+        </td>
+
+    </tr>
+
+        </tr>
+        <tr>
+        <td>
+          <label for="total_atendidos">Total de estudiantes atendidos.</label>
+        </td>
+
+        <td>
+        <input type="number" name="total_atendidos" id="total_atendidos">
+        </td>
+
+    </tr>
+        </tr>
+        <tr>
+        <td>
+          <label for="total_cum">Estudiantes con éxito en cumplimiento de objetivos.</label>
+        </td>
+
+        <td>
+        <input type="number" name="total_cum" id="total_cum">
         </td>
 
     </tr>
@@ -113,7 +146,7 @@
       <label for="reg_grupal">Número de estudiantes registrados a sesiones grupales:</label>
     </td>
     <td>
-      <input type="number" name="total_reg_grupal" id="reg_grupal">
+      <input type="number" name="reg_grupal" id="reg_grupal">
     </td>
   </tr>
   <tr>
@@ -121,7 +154,7 @@
       <label for="asist_grupal">Número de estudiantes asistentes a sesiones grupales:</label>
     </td>
     <td>
-      <input type="number" name="total_asist_grupal" id="asist_grupal">
+      <input type="number" name="asist_grupal" id="asist_grupal">
     </td>
   </tr>
   <tr>
@@ -129,7 +162,7 @@
       <label for="afi_calificados">Número de estudiantes que calificaron para AFI:</label>
     </td>
     <td>
-      <input type="number" name="total_afi_calificados" id="afi_calificados">
+      <input type="number" name="afi_calificados" id="afi_calificados">
     </td>
   </tr>
 </table>

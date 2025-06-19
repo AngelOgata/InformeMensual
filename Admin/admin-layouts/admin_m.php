@@ -28,89 +28,192 @@
 
 
 
-  <h2>Atención Individual (Virtual o presencial)</h2>
-  <table>
-    <tr>
-      <td>
-        <label for="primera_vez">Numero de estudiantes atendidos por primera vez en el mes. </label>
-        
-      </td>
-      <td>
-       <input type="number" name="total_primera_vez" id="primera_vez">
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <label for="expedientes">Número de expedientes realizados de estudiantes de primera vez en el mes. </label>
+      <h2>Atención Individual (Virtual o presencial)</h2>
+      <table>
+        <tr>
+          <td>
+            <label for="medica_primera_vez">Número de estudiantes atendidos por primera vez en el mes. </label>
 
-      </td>
-      <td>
-         <input type="number" name="total_expedientes" id="expedientes">
-      </td>
-    </tr>
-    <tr>
-      <td>
-       <label for="subs_estudiantes">Número de estudiantes atendidos de manera subsecuente. </label>
-      </td>
-      <td>
-<input type="number" name="total_subs_estudiantes" id="subs_estudiantes">
-      </td>
-    </tr>
-    <tr>
-        <td>
-             <label for="subs_atenciones">Número de atenciones subsecuentes. </label>
-        </td>
-        <td>
-          <input type="number" name="total_subs_atenciones" id="subs_atenciones">
-        </td>
-    </tr>
-    <tr>
-        <td>
-        <label for="total_est">Total de estudiantes atendidos. </label>
-        </td>
-        <td>
-          <input type="number" name="total_total_est" id="total_est">
-        </td>
-    </tr>
-    <tr>
-        <td>
-          <label for="total_atenciones">Total de atenciones:</label>
-        </td>
+          </td>
+          <td>
+            <input type="number" name="medica_primera_vez" id="medica_primera_vez">
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <label for="medica_expedientes_pvez">Número de expedientes realizados de estudiantes de primera vez en el
+              mes.</label>
+          </td>
+          <td>
+            <input type="number" name="medica_expedientes_pvez" id="medica_expedientes_pvez" </td>
+        </tr>
+        <tr>
+          <td>
+            <label for="medica_subsecuentes">Número de estudiantes atendidos de manera subsecuente. </label>
 
-        <td>
-        <input type="number" name="total_total_atenciones" id="total_atenciones">
-        </td>
+          </td>
+          <td>
+            <input type="number" name="medica_subsecuentes" id="medica_subsecuentes">
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <label for="medica_total_estudiantes">Total de estudiantes atendidos.</label>
+          </td>
+          <td>
+            <input type="number" name="medica_total_estudiantes" id="medica_total_estudiantes">
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <label for="medica_estudiantes_exito">Número de estudiantes con éxito (cumplimiento de recomendaciones y
+              mejoria de salud asi como de objetivos)</label>
+          </td>
+          <td>
+            <input type="number" name="medica_estudiantes_exito " id="medica_estudiantes_exito">
+          </td>
+        </tr>
+        <!-- Número de estudiantes y servicios a los que fueron referidos-->
+        <tr>
+          <td>
+            <label for="medica_referidos_area">Número de estudiantes a los que fueron referidos</label>
+          </td>
+          <td>
+            <input type="number" id="medica_referidos_cantidad" name="medica_referidos_cantidad" >
 
-    </tr>
-  </table>
+          </td>
+
+        </tr>
+        <tr>
+          <td>
+            <label for=" medica_referidos_contrarreferencia">Número de estudiantes referidos con contrarreferencia de diagnóstico.</label>
+          </td>
+          <td>
+            <input type="number" name=" medica_referidos_contrarreferencia" id=" medica_referidos_contrarreferencia">
+          </td>
+        </tr>
+
+      </table>
 
   <h2>Atención Grupal(Virtual o presencial)</h2>
-  <table>
-  <tr>
-    <td>
-      <label for="reg_grupal">Número de estudiantes registrados a sesiones grupales:</label>
-    </td>
-    <td>
-      <input type="number" name="total_reg_grupal" id="reg_grupal">
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <label for="asist_grupal">Número de estudiantes asistentes a sesiones grupales:</label>
-    </td>
-    <td>
-      <input type="number" name="total_asist_grupal" id="asist_grupal">
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <label for="afi_calificados">Número de estudiantes que calificaron para AFI:</label>
-    </td>
-    <td>
-      <input type="number" name="total_afi_calificados" id="afi_calificados">
-    </td>
-  </tr>
-</table>
+      <table>
+       
+        <tr>
+          <td>
+            <label for="medica_registro_estudiantes_grupales">Número de estudiantes registrados a sesiones grupales:</label>
+          </td>
+          <td>
+            <input type="number" name="medica_registro_estudiantes_grupales" id="medica_registro_estudiantes_grupales">
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <label for="medica_asistencia_grupales">Número de estudiantes asistentes a sesiones grupales:</label>
+          </td>
+          <td>
+            <input type="number" name="medica_asistencia_grupales" id="medica_asistencia_grupales">
+          </td>
+        </tr>
+     
+      </table>
+
+      <h2>COVID + INFLUENZA</h2>
+      <table>
+        <tr>
+          <td colspan="2">
+            <label for="medica_estudiantes_atendidos">Número de estudiantes atendidos:</label>
+          </td>
+          <td>
+            <input type="number" name="medica_estudiantes_atendidos" id="medica_estudiantes_atendidos">
+          </td>
+        </tr>
+
+        <!-- COVID -->
+        <tr>
+          <td rowspan="2" style="text-align: left; font-weight: bold; padding-left: 10px;">COVID</td>
+          <td style="padding-left: 30px;">
+            <label for="medica_covid_confirmados">Número de casos confirmados:</label>
+          </td>
+          <td>
+            <input type="number" name="medica_covid_confirmados" id="medica_covid_confirmados">
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding-left: 30px;">
+            <label for="medica_covid_sospechosos">Número de casos sospechosos:</label>
+          </td>
+          <td>
+            <input type="number" name="medica_covid_sospechosos" id="medica_covid_sospechosos">
+          </td>
+        </tr>
+
+        <tr>
+          <td rowspan="2" style="text-align: left; font-weight: bold; padding-left: 10px;">INFLUENZA</td>
+         <td style="padding-left: 30px;">
+            <label for="medica_influenza_confirmados">Número de casos confirmados:</label>
+          </td>
+          <td>
+            <input type="number" name="medica_influenza_confirmados" id="medica_influenza_confirmados">
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-left: 30px;">
+            <label for="medica_influenza_sospechosos">Número de casos sospechosos:</label>
+          </td>
+          <td>
+            <input type="number" name="medica_influenza_sospechosos" id="medica_influenza_sospechosos">
+          </td>
+        </tr>
+
+        <tr>
+          <td colspan="2">
+            <label for="medica_estudiantes_descartados">Número de casos descartados:</label>
+          </td>
+          <td>
+            <input type="number" name="medica_estudiantes_descartados" id="medica_estudiantes_descartados">
+          </td>
+        </tr>
+
+        <tr>
+          <td colspan="2">
+            <label for="medica_no_criterios">Número de casos que no cumplieron criterios:</label>
+          </td>
+          <td>
+            <input type="number" name="medica_no_criterios" id="medica_no_criterios">
+          </td>
+        </tr>
+      </table>
+      <h2>PROGRAMA ENTREGA INFORMADA DE PRESERVATIVOS</h2>
+      <table>
+        <tr>
+          <td>
+            <label for="medica_ep_inscritos">Número total de estudiantes inscritos en el programa:</label>
+
+          </td>
+          <td>
+            <input type="number" name="medica_ep_inscritos" id="medica_ep_inscritos">
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <label for="medica_ep_inscritos_pvez">Número de estudiantes inscritos por primera vez: </label>
+
+          </td>
+          <td>
+            <input type="number" name="medica_ep_inscritos_pvez" id="medica_ep_inscritos_pvez">
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <label for="medica_ep_inscritos_pvez">Número de estudiantes subsecuentes:</label>
+          </td>
+          <td>
+            <input type="number" name="medica_ep_inscritos_pvez" id="medica_ep_inscritos_pvez">
+          </td>
+        </tr>
+
+      </table>
 
 <h2>Recuento total de estudiantes (AFIS)</h2>
 <table>
