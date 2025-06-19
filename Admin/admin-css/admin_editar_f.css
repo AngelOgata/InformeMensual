@@ -14,7 +14,7 @@ body {
 }
 
 .home-button {
-    background-color: #ba5820; /* Verde */
+    background-color: #9b59b6; /* Verde */
     color: white;
     padding: 10px 20px;
     text-decoration: none;
@@ -24,7 +24,7 @@ body {
 }
 
 .home-button:hover {
-    background-color: #ba5820; /* Verde oscuro al pasar el mouse */
+    background-color: #9b59b6; /* Verde oscuro al pasar el mouse */
 }
 .header-images {
   display: flex;
@@ -109,7 +109,7 @@ button {
   display: block;              /* Centra el botón en el contenedor */
   margin: 2em auto 0 auto;     /* Espaciado arriba (2em), centrado horizontalmente */
   padding: 12px 25px;          /* Aumenté un poco el padding para un mejor toque */
-  background-color: #ba5820;
+  background-color: #e74c3c;
   color: #fff;
   border: none;
   border-radius: 8px;          /* Esquinas más redondeadas */
@@ -122,7 +122,7 @@ button {
 }
 
 button:hover {
-  background-color: #ba5820;   /* Color más oscuro al pasar el mouse */
+  background-color: #e74c3c;   /* Color más oscuro al pasar el mouse */
   transform: translateY(-2px); /* Ligeramente elevado al hacer hover */
 }
 

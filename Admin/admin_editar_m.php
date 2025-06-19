@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Consulta de Área Salud Fisica</title>
+<link rel="stylesheet" type="text/css" href="../Admin/admin-css/buttons.css">
 <link rel="stylesheet" type="text/css" href="../Admin/admin-css/admin_editar_m.css">
 </head>
 <body>
@@ -46,9 +47,10 @@
   </div>
 </div>
 
-<div class="home-button-container">
-    <a href="../Admin/admin.html" class="home-button">Editar</a>
+<div class="btn-modificar">
+    <a href="#" class="modificar">Modificar</a>
 </div>
+
 
       <h2>Atención Individual (Virtual o presencial)</h2>
       <table>

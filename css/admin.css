@@ -3,7 +3,7 @@ body {
     margin: 0;
     background: 
         linear-gradient(135deg, rgba(250, 250, 249, 0.1) 100%, rgba(186, 211, 187, 0.1) 100%),
-        url('../fotos/fondoadmin.png')
+        url('')
         no-repeat center center fixed;
     position: relative;
     font-family: 'Arial', sans-serif;
@@ -105,7 +105,7 @@ body {
       color: white;
     }
     .export-nutricion {
-      background-color: #f39c12;
+      background-color: #27ae60;
       color: white;
     }
     .export-fisica {
@@ -157,7 +157,7 @@ body {
     
     /* Área Nutrición - Naranja */
     .nutricion-btn {
-      background-color: #f39c12;
+      background-color: #27ae60;
     }
     
     /* Área Física - Rojo */
