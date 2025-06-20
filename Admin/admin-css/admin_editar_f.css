@@ -109,7 +109,7 @@ button {
   display: block;              /* Centra el botón en el contenedor */
   margin: 2em auto 0 auto;     /* Espaciado arriba (2em), centrado horizontalmente */
   padding: 12px 25px;          /* Aumenté un poco el padding para un mejor toque */
-  background-color: #e74c3c;
+  background-color: #ff914B;
   color: #fff;
   border: none;
   border-radius: 8px;          /* Esquinas más redondeadas */
@@ -122,7 +122,7 @@ button {
 }
 
 button:hover {
-  background-color: #e74c3c;   /* Color más oscuro al pasar el mouse */
+  background-color: #ff914B;   /* Color más oscuro al pasar el mouse */
   transform: translateY(-2px); /* Ligeramente elevado al hacer hover */
 }
 

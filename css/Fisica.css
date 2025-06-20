@@ -1,12 +1,26 @@
 body {
-    height: 100vh;
+    min-height: 100vh;
     margin: 0;
     background: 
-        linear-gradient(135deg, rgba(250, 250, 249, 0.7) 100%, rgba(186, 211, 187, 0.7) 100%),
-        url('../fotos/fondosaludfisica.png');
-    position: relative;
+        linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)),
+        url('../fotos/BG Fisica.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     font-family: 'Arial', sans-serif;
 }
+
+
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url('') center/cover no-repeat;
+    opacity: 0.2; /* Controla lo tenue que se ve */
+    z-index: -1;
+}
+
+
  
  .header-images {
             display: flex;
@@ -79,25 +93,30 @@ input[type="date"]:focus {
 }
 
 button {
-  display: block;              /* Centra el botón en el contenedor */
-  margin: 2em auto 0 auto;     /* Espaciado arriba (2em), centrado horizontalmente */
-  padding: 12px 25px;          /* Aumenté un poco el padding para un mejor toque */
-  background-color: #d77f4b;
+  display: block;
+  margin: 2em auto 0 auto;
+  padding: 12px 25px;
+  background-color: #FFA126;  /* Naranja de la imagen */
   color: #fff;
   border: none;
-  border-radius: 8px;          /* Esquinas más redondeadas */
+  border-radius: 8px;
   cursor: pointer;
   font-size: 1.2rem;
-  font-weight: bold;           /* Texto más legible */
-  transition: background-color 0.3s, transform 0.2s; /* Efecto suave */
+  font-weight: bold;
+  transition: background-color 0.3s, transform 0.2s;
   text-align: center;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Sombra para dar profundidad */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 button:hover {
-  background-color: #d77f4b;   /* Color más oscuro al pasar el mouse */
-  transform: translateY(-2px); /* Ligeramente elevado al hacer hover */
+  background-color: #ff8f00;  /* Versión más oscura al hacer hover */
+  transform: translateY(-2px);
 }
+button:active {
+  transform: scale(0.98);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
 
 h1{
          text-align: center;

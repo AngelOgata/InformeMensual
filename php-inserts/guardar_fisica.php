@@ -1,65 +1,89 @@
 <?php
-// Conexión
-$conn = new mysqli("localhost", "root", "", "informe_mensual");
-if ($conn->connect_error) {
-    die("Conexión fallida: " . $conn->connect_error);
+// Conexión con PDO
+try {
+    $pdo = new PDO("mysql:host=localhost;dbname=informe_mensual;charset=utf8mb4", "root", "");
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch (PDOException $e) {
+    die("Error de conexión: " . $e->getMessage());
 }
 
-// Recibe datos del formulario
-$fecha = $_POST['fecha'] . '-01'; // convertir YYYY-MM a YYYY-MM-01
-$primera_vez = $_POST['primera_vez'];
-$expedientes = $_POST['expedientes'];
-$subs_estudiantes = $_POST['subs_estudiantes'];
-$subs_pruebas = $_POST['subs_pruebas'];
-$total_flex = $_POST['total_flex'];
-$total_musc = $_POST['total_musc'];
-$total_resis = $_POST['total_resis'];
-$total_atendidos = $_POST['total_atendidos'];
-$total_cum = $_POST['total_cum'];
-$reg_grupal = $_POST['reg_grupal'];
-$asist_grupal = $_POST['asist_grupal'];
-$afi_calificados = $_POST['afi_calificados'];
-$afi_notas = $_POST['afi_notas'];
-
-// Insertar en la tabla principal
-$stmt = $conn->prepare("INSERT INTO informes_fisica (
-    fecha, primera_vez, expedientes, subs_estudiantes, subs_pruebas, 
-    total_flex, total_musc, total_resis, total_atendidos, total_cum,
-    reg_grupal, asist_grupal, afi_calificados, afi_notas
-) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-
-$stmt->bind_param(
-    "siiiiiiiiiiiis", 
-    $fecha, $primera_vez, $expedientes, $subs_estudiantes, $subs_pruebas,
-    $total_flex, $total_musc, $total_resis, $total_atendidos, $total_cum,
-    $reg_grupal, $asist_grupal, $afi_calificados, $afi_notas
-);
-
-$stmt->execute();
-
-// Obtener ID del informe insertado
-$informe_id = $stmt->insert_id;
-$stmt->close();
-
-// Insertar los AFIs (en este formulario parece que solo hay un AFI, no múltiples como en los otros)
-if (!empty($_POST['afi_fecha']) && !empty($_POST['afi_nombre'])) {
-    $afi_stmt = $conn->prepare("INSERT INTO afi_registros_fisica (
-        afi_fisica_id, afi_fecha, afi_nombre, registrado, afi_asist
-    ) VALUES (?, ?, ?, ?, ?)");
-    
-    $afi_stmt->bind_param(
-        "issii", 
-        $informe_id, 
-        $_POST['afi_fecha'], 
-        $_POST['afi_nombre'], 
-        $_POST['registrado'], 
-        $_POST['afi_asist']
-    );
-    
-    $afi_stmt->execute();
-    $afi_stmt->close();
+// Validar que la fecha está presente
+if (empty($_POST['fecha'])) {
+    die("Error: La fecha es obligatoria.");
 }
 
-echo "Informe y AFI guardados correctamente.";
-$conn->close();
+// Campos esperados
+$campos = [
+    'fecha',
+    'fisica_primera_vez',
+    'fisica_expedientes_pvez',
+    'fisica_subsecuentes',
+    'fisica_total_est',
+    'fisica_estudiantes_exito',
+    'suma_pruebas_fisicas',
+    'fisica_flexibilidad',
+    'fisica_fuerza_muscular',
+    'fisica_resistencia_fisica',
+    'fisica_registro_sg',
+    'fisica_asistencia_sg',
+    'fisica_notas'
+];
+
+// Recolectar datos
+$valores = [];
+
+foreach ($campos as $campo) {
+    if ($campo === 'fecha') {
+        $valores['fecha'] = isset($_POST['fecha']) ? $_POST['fecha'] . '-01' : date('Y-m-01');
+    } else {
+        $valores[$campo] = $_POST[$campo] ?? null;
+    }
+}
+
+// Insertar informe principal
+$columnas_sql = implode(', ', array_map(fn($c) => "`$c`", array_keys($valores)));
+$placeholders = ':' . implode(', :', array_keys($valores));
+
+$sql = "INSERT INTO informes_fisica ($columnas_sql) VALUES ($placeholders)";
+$stmt = $pdo->prepare($sql);
+
+try {
+    $stmt->execute($valores);
+    echo "✅ Informe de física guardado correctamente.";
+} catch (PDOException $e) {
+    if ($e->getCode() == 23000) {
+        echo "Error: Ya existe un informe con esa fecha, habla con sistemas para editarlo.";
+    } else {
+        echo "Ocurrió un error al guardar el informe de física.";
+    }
+    exit;
+}
+
+// Insertar AFIs si existen
+try {
+    $informe_id = $pdo->lastInsertId();
+
+    $afi_fechas = $_POST['afi_fecha'] ?? [];
+    $afi_nombres = $_POST['afi_nombre'] ?? [];
+    $registrados = $_POST['registrado'] ?? [];
+    $asistentes = $_POST['afi_asist'] ?? [];
+
+    $afi_sql = "INSERT INTO afi_registros_fisica (id_informe_afi, afi_fecha, afi_nombre, registrado, afi_asist) VALUES (?, ?, ?, ?, ?)";
+    $afi_stmt = $pdo->prepare($afi_sql);
+
+    for ($i = 0; $i < count($afi_fechas); $i++) {
+        if (!empty($afi_fechas[$i]) && !empty($afi_nombres[$i])) {
+            $afi_stmt->execute([
+                $informe_id,
+                $afi_fechas[$i],
+                $afi_nombres[$i],
+                $registrados[$i] ?? 0,
+                $asistentes[$i] ?? 0
+            ]);
+        }
+    }
+} catch (PDOException $e) {
+    echo "Error al guardar los registros AFI de física: " . $e->getMessage();
+    exit;
+}
 ?>
