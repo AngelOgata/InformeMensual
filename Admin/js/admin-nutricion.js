@@ -36,7 +36,7 @@ class FormEditor {
 }
 
 editors['nutricion'] = new FormEditor('.container'); // Usa el selector correcto del contenedor
-editors['afis'] = new FormEditor('.container'); 
+editors['afis_nutricion'] = new FormEditor('.container'); 
 editors['medica'] = new FormEditor('container');
 editors['afis_medica'] = new FormEditor('.container'); 
 
@@ -63,10 +63,10 @@ async function cargarInformeNutricion(fechain, fechafin) {
     editors['nutricion'].loadData(data.nutricion); // ✅ aquí ya es un objeto con claves
     editors['nutricion'].setupForExistingRecord();
 }
-if (data.afis){
-    console.log("AFIs recibidos:", data.afis);
-    editors['afis'].loadData(data.afis); // ✅ aquí ya es un objeto con claves
-    editors['afis'].setupForExistingRecord();
+if (data.afis_nutricion){
+    console.log("AFIs recibidos:", data.afis_nutricion);
+    editors['afis_nutricion'].loadData(data.afis_nutricion); // ✅ aquí ya es un objeto con claves
+    editors['afis_nutricion'].setupForExistingRecord();
 }
 
 
@@ -76,7 +76,7 @@ if (data.afis){
 }
 if (data.afis_medica){
     console.log("AFIs recibidos:", data.afis_medica);
-    editors['afis_medica'].loadData(data.afis_medica_medica); // ✅ aquí ya es un objeto con claves
+    editors['afis_medica'].loadData(data.afis_medica); // ✅ aquí ya es un objeto con claves
     editors['afis_medica'].setupForExistingRecord();
 }
 

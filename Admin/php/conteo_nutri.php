@@ -138,7 +138,7 @@ $afis_medica = $resultado->fetch_assoc();
 echo json_encode([
     "existe" => true,
     "nutricion" => $totales,
-    "afi_nutricion" => $total_afis,
+    "afis_nutricion" => $total_afis,
     "medica" => $totales_medica,
     "afis_medica" => $afis_medica
 ]);
