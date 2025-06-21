@@ -4,10 +4,17 @@
 <head>
   <meta charset="UTF-8">
   <title>Registro de Área Atención Médico-Preventiva</title>
-  <link rel="stylesheet" type="text/css" href="./css/Medico.css">
+  <link rel="stylesheet" href="./css/general.css">
+  <!-- Importamos sweetAlert -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<!-- Importamos jspdf -->
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+
+
 </head>
 
-<body>
+<body class="fondo_medica">
   <div class="header-images">
     <div class="logo-left">
       <img src="./fotos/facultad_medicina.jpeg" alt="FACULTAD MEDICINA">
@@ -21,19 +28,19 @@
       <img src="./fotos/Preventiva.png" alt="PREVENTIVA">
     </div>
   </div>
-  
-   <form id="form-fisica" onsubmit="return false;">
-  <div class="container">
-    <h1>Informe Mensual</h1>
-    <div class="header-container">
-      <div class="contenido-central">
-        <h3>Área: Atención Médico-Preventiva</h3>
-        <div class="fecha-subcontainer">
-          <label for="fecha">Fecha:</label>
-          <input type="month" id="fecha" name="fecha">
+
+  <form id="form-medica" action="php-inserts/guardar_medica.php" method="POST">
+    <div class="container">
+      <h1>Informe Mensual</h1>
+      <div class="header-container">
+        <div class="contenido-central">
+          <h3>Área: Atención Médico-Preventiva</h3>
+          <div class="fecha-subcontainer">
+            <label for="fecha">Fecha:</label>
+            <input type="month" id="fecha" name="fecha">
+          </div>
         </div>
       </div>
-    </div>
 
       <h2>Atención Individual (Virtual o presencial)</h2>
       <table>
@@ -94,7 +101,8 @@
         </tr>
         <tr>
           <td>
-            <label for=" medica_referidos_contrarreferencia">Número de estudiantes referidos con contrarreferencia de diagnóstico.</label>
+            <label for=" medica_referidos_contrarreferencia">Número de estudiantes referidos con contrarreferencia de
+              diagnóstico.</label>
           </td>
           <td>
             <input type="number" name=" medica_referidos_contrarreferencia" id=" medica_referidos_contrarreferencia">
@@ -104,10 +112,10 @@
       </table>
 
 
-    <!-- Atención grupal -->
+      <!-- Atención grupal -->
       <h2>Atención Grupal(Virtual o presencial)</h2>
       <table>
-       
+
         <tr>
           <td>
             <label for="medica_registro_grupales">Número de estudiantes registrados a sesiones grupales:</label>
@@ -124,7 +132,7 @@
             <input type="number" name="medica_asistencia_grupales" id="medica_asistencia_grupales">
           </td>
         </tr>
-     
+
       </table>
 
       <h2>COVID + INFLUENZA</h2>
@@ -160,7 +168,7 @@
 
         <tr>
           <td rowspan="2" style="text-align: left; font-weight: bold; padding-left: 10px;">INFLUENZA</td>
-         <td style="padding-left: 30px;">
+          <td style="padding-left: 30px;">
             <label for="medica_influenza_confirmados">Número de casos confirmados:</label>
           </td>
           <td>
@@ -318,10 +326,10 @@
         </tr>
 
       </table>
-  </div>
+    </div>
 
 
-  <button>Guardar</button>
+    <button id="btn-confirmar">Guardar</button>
   </form>
 
   <script src="scripts/medico.js"></script>

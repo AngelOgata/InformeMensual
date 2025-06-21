@@ -4,13 +4,20 @@ try {
     $pdo = new PDO("mysql:host=localhost;dbname=informe_mensual;charset=utf8mb4", "root", "");
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (PDOException $e) {
-    die("Error de conexión: " . $e->getMessage());
+    echo json_encode(["success" => false, "message" => "Error de conexión: " . $e->getMessage()]);
+    exit;
 }
 
-    if (empty($_POST['fecha'])) {
-            die("Error: La fecha es obligatoria.");
-        }
+// Validaciones
+if (empty($_POST['fecha'])) {
+    echo json_encode(["success" => false, "message" => "No seleccionaste ninguna fecha, veríficalo y vuelve a intentarlo."]);
+    exit;
+}
 
+if (empty($_POST['medica_primera_vez']) || empty($_POST['medica_expedientes_pvez']) || empty($_POST['medica_total_estudiantes'])) {
+    echo json_encode(["success" => false, "message" => "Verifica correctamente los datos que estás enviando."]);
+    exit;
+}
 // Recibe datos del formulario
 $campos = [
     'fecha',
@@ -56,25 +63,22 @@ $stmt = $pdo->prepare($sql);
 //Mostrar error de fecha ya existente.
 try {
     $stmt->execute($valores);
-    echo "✅ Informe guardado correctamente.";
+    $informe_id = $pdo->lastInsertId();
 } catch (PDOException $e) {
     if ($e->getCode() == 23000) {
-        echo "Error: Ya existe un informe con esa fecha, habla con sistemas para editarlo.";
+        echo json_encode(["success" => false, "message" => "Ya existe un informe con esa fecha."]);
     } else {
-        echo "Ocurrió un error al guardar el informe.";
+        echo json_encode(["success" => false, "message" => "Ocurrió un error al guardar el informe de física."]);
     }
+    exit;
 }
-
+// Insertar AFIs si existen
 try {
-    $informe_id = $pdo->lastInsertId();
-
-    // Insertar los AFIs
     $afi_fechas = $_POST['afi_fecha'] ?? [];
     $afi_nombres = $_POST['afi_nombre'] ?? [];
     $registrados = $_POST['registrado'] ?? [];
     $asistentes = $_POST['afi_asist'] ?? [];
-
-    $afi_sql = "INSERT INTO afi_registros_medica (id_informe_afi, afi_fecha, afi_nombre, registrado, afi_asist) VALUES (?, ?, ?, ?, ?)";
+    $afi_sql = "INSERT INTO afi_registros_fisica (id_informe_afi, afi_fecha, afi_nombre, registrado, afi_asist) VALUES (?, ?, ?, ?, ?)";
     $afi_stmt = $pdo->prepare($afi_sql);
 
     for ($i = 0; $i < count($afi_fechas); $i++) {
@@ -88,9 +92,10 @@ try {
             ]);
         }
     }
+
+    // ✅ Éxito total
+    echo json_encode(["success" => true, "message" => "Se guardó correctamente"]);
 } catch (PDOException $e) {
-    // Mensaje personalizado para errores en la parte de AFIs
-    echo "Error al guardar los registros AFI: " . $e->getMessage();
-    exit;
+    echo json_encode(["success" => false, "message" => "Error al guardar los registros AFI de física: " . $e->getMessage()]);
 }
 ?>
