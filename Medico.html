@@ -17,15 +17,15 @@
 <body class="fondo_medica">
   <div class="header-images">
     <div class="logo-left">
-      <img src="./fotos/facultad_medicina.jpeg" alt="FACULTAD MEDICINA">
+      <img id="miLogoFacultad" src="./fotos/logoFacmed.png" alt="FACULTAD MEDICINA">
     </div>
 
     <div class="logo-center">
-      <img src="./fotos/password.jpeg" alt="PASSWORD">
+      <img id="miLogo" src="./fotos/password_medica.png" alt="PASSWORD">
     </div>
 
     <div class="logo-right">
-      <img src="./fotos/Preventiva.png" alt="PREVENTIVA">
+      <img id="miLogoPreventiva" src="./fotos/logoPreventiva.png" alt="PREVENTIVA">
     </div>
   </div>
 
@@ -101,11 +101,11 @@
         </tr>
         <tr>
           <td>
-            <label for=" medica_referidos_contrarreferencia">Número de estudiantes referidos con contrarreferencia de
+            <label for="medica_referidos_contrarreferencia">Número de estudiantes referidos con contrarreferencia de
               diagnóstico.</label>
           </td>
           <td>
-            <input type="number" name=" medica_referidos_contrarreferencia" id=" medica_referidos_contrarreferencia">
+            <input type="number" name="medica_referidos_contrarreferencia" id="medica_referidos_contrarreferencia">
           </td>
         </tr>
 
@@ -327,9 +327,7 @@
 
       </table>
     </div>
-
-
-    <button id="btn-confirmar">Guardar</button>
+    <button id="btn-confirmar" class="btn-guardar-medica">Guardar</button>
   </form>
 
   <script src="scripts/medico.js"></script>
