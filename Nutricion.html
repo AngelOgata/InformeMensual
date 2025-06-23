@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <title>Registro de Área Nutriciona</title>
 <link rel="stylesheet" type="text/css" href="./css/Nutricion.css">
+  <!-- Importamos sweetAlert -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<!-- Importamos jspdf -->
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
 <link rel="stylesheet" href="./css/general.css">
 </head>
 <body class="fondo_nutricion">
@@ -21,7 +26,7 @@
        </div>
 </div>
 
-<form action="php-inserts/guardar_nutricion.php" method="post">
+<form id="form-nutricion" action="php-inserts/guardar_nutricion.php" method="post">
 <div class ="container">
 <h1>Informe Mensual</h1>
 <div class="header-container">
