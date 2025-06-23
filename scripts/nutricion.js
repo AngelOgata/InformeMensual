@@ -1,5 +1,4 @@
-// nutricion.js
-
+// scripts/nutricion.js
 function mostrarExito(texto) {
   return Swal.fire({
     title: 'Éxito',
@@ -29,22 +28,22 @@ function mostrarConfirmacion(texto) {
   });
 }
 
-const botonConfirmar = document.getElementById('btn-confirmar');
+const formNutricion = document.getElementById('form-nutricion');
 
-botonConfirmar.addEventListener("click", async (event) => {
-  event.preventDefault();
+formNutricion.addEventListener('submit', async (e) => {
+  e.preventDefault();
 
   const resultado = await mostrarConfirmacion("Verifica la información antes de continuar.");
   if (!resultado.isConfirmed) return;
 
-  const form = document.getElementById("form-nutricion");
-  const formData = new FormData(form);
+  const formData = new FormData(formNutricion);
 
   try {
     const respuesta = await fetch('./php-inserts/guardar_nutricion.php', {
       method: 'POST',
       body: formData,
     });
+
     const data = await respuesta.json();
 
     if (data.success) {
