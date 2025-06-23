@@ -89,6 +89,31 @@ $resultado = $stmt->get_result();
 $totales_medica = $resultado->fetch_assoc();
 
 
+//Consulta para obtener los totales de física. 
+
+$query = "
+    SELECT 
+        SUM(fisica_primera_vez) AS total_fisica_primera_vez,
+        SUM(fisica_expedientes_pvez) AS total_fisica_expedientes_pvez,
+        SUM(fisica_subsecuentes) AS total_fisica_subsecuentes,
+        SUM(fisica_total_est) AS total_fisica_total_est,
+        SUM(fisica_estudiantes_exito) AS total_fisica_estudiantes_exito,
+        SUM(suma_pruebas_fisicas) AS total_suma_pruebas_fisicas,
+        SUM(fisica_flexibilidad) AS total_fisica_flexibilidad,
+        SUM(fisica_fuerza_muscular) AS total_fisica_fuerza_muscular,
+        SUM(fisica_resistencia_fisica) AS total_fisica_resistencia_fisica,
+        SUM(fisica_registro_sg) AS total_fisica_registro_sg,
+        SUM(fisica_asistencia_sg) AS total_fisica_asistencia_sg
+    FROM informes_fisica
+    WHERE fecha BETWEEN ? AND ?;";
+
+$stmt = $conexion->prepare($query);
+$stmt->bind_param("ss", $inicio, $fin);
+$stmt->execute();
+$resultado = $stmt->get_result();
+$totales_fisica = $resultado->fetch_assoc();
+
+
 
 //Query para obtener las AFIS
 $query = "
@@ -133,6 +158,28 @@ $resultado = $stmt->get_result();
 $afis_medica = $resultado->fetch_assoc();
 
 
+//Query para las AFIS de area fisica
+
+$query = "
+   SELECT 
+  MIN(inffis.fecha) AS fisica_fecha_inicio,
+  MAX(inffis.fecha) AS fisica_fecha_fin,
+  SUM(arfis.registrado) AS fisica_total_registrados,
+  SUM(arfis.afi_asist) AS fisica_total_asistencia
+FROM afi_registros_fisica arfis
+LEFT JOIN informes_fisica inffis
+  ON arfis.id_informe_afi = inffis.id
+WHERE inffis.fecha BETWEEN ? AND ?;
+
+";
+
+$stmt = $conexion->prepare($query);
+$stmt->bind_param("ss", $inicio, $fin);
+$stmt->execute();
+$resultado = $stmt->get_result();
+$afis_fisica = $resultado->fetch_assoc();
+
+
 
 
 echo json_encode([
@@ -140,7 +187,10 @@ echo json_encode([
     "nutricion" => $totales,
     "afis_nutricion" => $total_afis,
     "medica" => $totales_medica,
-    "afis_medica" => $afis_medica
+    "afis_medica" => $afis_medica,
+    "fisica" => $totales_fisica,
+    "afis_fisica" => $afis_fisica
+
 ]);
 
 
