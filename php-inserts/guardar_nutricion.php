@@ -14,7 +14,7 @@ if (empty($_POST['fecha'])) {
     exit;
 }
 
-if (!isset($_POST['primera_vez']) || !isset($_POST['expedientes']) || !isset($_POST['total_est'])) {
+if (empty($_POST['primera_vez']) || empty($_POST['expedientes']) || empty($_POST['total_est'])) {
     echo json_encode(["success" => false, "message" => "Verifica correctamente los datos que estás enviando."]);
     exit;
 }

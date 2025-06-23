@@ -316,7 +316,7 @@ doc.autoTable({
   }
 });
 
-doc.text(afiNotas, 10, 275, { maxWidth: 190 });
+doc.text(afiNotas, 10, 280, { maxWidth: 190 });
 
 
   doc.save(`informe_medica.pdf`);
