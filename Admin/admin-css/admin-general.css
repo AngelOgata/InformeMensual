@@ -241,3 +241,8 @@ background-color: #d32222;
   text-align: center;
   display: inline-block;
 }
+
+.btnTodas {
+  background-color: #d32222 !important;
+}
+

@@ -41,6 +41,8 @@ function inicializarNutricion() {
         afis_medica: '.container',
         fisica: '.container',
         afis_fisica: '.container',
+        suma_informes: '.container',
+        afis_totales: '.container',
     };
 
     for (const [clave, selector] of Object.entries(secciones)) {

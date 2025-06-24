@@ -228,3 +228,7 @@ background-color: #d32222;
 #descargar{
   background-color: #94228a;
 }
+
+.btnTodas {
+  background-color: #d32222 !important;
+}

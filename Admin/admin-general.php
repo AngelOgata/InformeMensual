@@ -29,7 +29,7 @@
     <button id="nutri" class="btn-nutri" onclick="cargarReporte('admin-layouts/admin_n.html')">Nutricion</button>
     <button id="fisica" class="btn-fisica" onclick="cargarReporte('admin-layouts/admin_f.php')">Fisica</button>
     <button id="medica" class="btn-medica" onclick="cargarReporte('admin-layouts/admin_m.php')">Medica</button>
-    <button id="todas" class="btn-todas">Todas las areas</button>
+    <button id="todas" class="btn-todas" onclick="cargarReporte('admin-layouts/sumaTodos.html')">Todas las areas</button>
 </div>
 
 <div id="container" class="container">

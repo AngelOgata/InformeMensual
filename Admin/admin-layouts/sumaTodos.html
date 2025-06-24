@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Suma de todas las areas</title>
+
+</head>
+<body>
+
+<h1>Informe Mensual de todas las áreas</h1>
+   <h2>Seleccioen un rango de fechas para visualizar la suma total de informes (Las 3 áreas)</h2>
+<div class="header-container">
+  
+</div>
+
+<div class="elec-fechas">
+  <div class="fecha-col">
+    <label for="fechainicio">Desde:</label>
+    <input type="month" name="inicio" id="fechainicio" required>
+  </div>
+
+  <div class="fecha-col">
+    <label for="fechafin">Hasta:</label>
+    <input type="month" name="fin" id="fechafin" required>
+  </div>
+
+  <div class="fecha-col">
+       <button id="btnBuscar" class="btnTodas">Buscar</button>
+  </div>
+</div>
+
+
+
+  <h2>Atención Individual (Virtual o presencial)</h2>
+  <table>
+    <tr>
+      <td>
+        <label for="suma_total_primera_vez">Numero de estudiantes atendidos por primera vez en el mes. </label>
+        
+      </td>
+      <td>
+       <input type="number" name="suma_total_primera_vez" id="suma_total_primera_vez">
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <label for="suma_total_expedientes_primera_vez">Número de expedientes realizados de estudiantes de primera vez en el mes. </label>
+
+      </td>
+      <td>
+         <input type="number" name="suma_total_expedientes_primera_vez" id="suma_total_expedientes_primera_vez">
+      </td>
+    </tr>
+    <tr>
+      <td>
+       <label for="suma_total_estudiantes_subsecuentes">Número de estudiantes atendidos de manera subsecuente. </label>
+      </td>
+      <td>
+<input type="number" name="suma_total_estudiantes_subsecuentes" id="suma_total_estudiantes_subsecuentes">
+      </td>
+    </tr>
+    <tr>
+        <td>
+        <label for="suma_total_estudiantes_informes">Total de estudiantes atendidos. </label>
+        </td>
+        <td>
+          <input type="number" name="suma_total_estudiantes_informes" id="suma_total_estudiantes_informes">
+        </td>
+    </tr>
+    <tr>
+        <td>
+          <label for="suma_total_estudiantes_exito">Número de estudiantes con éxito (cumplimiento de recomendaciones y mejoría de salud, así como de objetivos).</label>
+        </td>
+
+        <td>
+        <input type="number" name="suma_total_estudiantes_exito" id="suma_total_estudiantes_exito">
+        </td>
+
+    </tr>
+  </table>
+
+  <h2>Atención Grupal(Virtual o presencial)</h2>
+  <table>
+  <tr>
+    <td>
+      <label for="suma_total_registros_grupales">Número de estudiantes registrados a sesiones grupales:</label>
+    </td>
+    <td>
+      <input type="number" name="suma_total_registros_grupales" id="suma_total_registros_grupales">
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <label for="suma_total_asistencias_grupales">Número de estudiantes asistentes a sesiones grupales:</label>
+    </td>
+    <td>
+      <input type="number" name="suma_total_asistencias_grupales" id="suma_total_asistencias_grupales">
+    </td>
+  </tr>
+
+</table>
+
+<h2>Recuento total de estudiantes (AFIS)</h2>
+<table>
+  <tr>
+      <td>
+      <label for ="suma_total_registros_afis">Cuantos se registraron</label>
+    </td>
+    <td>
+      <input type="number" name="suma_total_registros_afis" id="suma_total_registros_afis">
+    </td>
+    <td>
+      <label for="suma_total_asistencias_afis">Asistentes:</label>
+    </td>
+    <td>
+      <input type="number" name="suma_total_asistencias_afis" id="suma_total_asistencias_afis">
+</td>
+</table>
+</div>
+
+<button id="descargar">Descargar reporte</button>
+
+<!-- <script src="../js/admin-nutricion.js"></script> -->
+
+</body>
+</html>
