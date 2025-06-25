@@ -38,8 +38,6 @@
   </div>
 </div>
 
-
-
       <h2>Atención Individual (Virtual o presencial)</h2>
       <table>
         <tr>
