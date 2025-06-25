@@ -93,48 +93,107 @@ function inicializarNutricion() {
 const btnBuscar = document.getElementById("buscar");
 const botonSiguiente = document.getElementById("descargar");
 
-    if (botonSiguiente) {
-        botonSiguiente.addEventListener("click", function generarPDF() {
-            const matricula = "123456"; // o toma el valor dinámicamente si es necesario
 
-            // Obtener los valores en el momento del click
-            const jspdf_fecha_inicio = document.getElementById('fechainicio').value;
-            const jspdf_fecha_fin = document.getElementById('fechafin').value;
-            const jspdf_primera_vez = document.getElementById('primera_vez').value;
-            const jspdf_expedientes = document.getElementById('expedientes').value;
-            const jspdf_subs_estudiantes = document.getElementById('subs_estudiantes').value;
+//Función para obtener los valores de los campos por sus IDs
+//Recibe un array de IDs y un valor por defecto
+function obtenerValoresCampos(ids = [], def = '') {
+  const getValue = (id, d = def) => {
+    const el = document.getElementById(id);
+    return el?.value?.trim() || d;
+  };
 
-            if (!matricula) {
-                alert("Primero contesta el formulario");
-                return;
-            }
+  const resultado = {};
+  ids.forEach(id => {
+    resultado[id] = getValue(id);
+  });
+  return resultado;
+}
 
-            const { jsPDF } = window.jspdf;
-            const doc = new jsPDF();
 
-            doc.text(`Matrícula: ${matricula}`, 10, 10);
-            doc.text(`Fecha de inicio: ${jspdf_fecha_inicio}`, 10, 20);
-            doc.text(`Fecha de fin: ${jspdf_fecha_fin}`, 10, 30);
+                    /* TOMAMOS TODOS LOS VALUES DE LOS CAMPOS. */
 
-            const encabezados = [["Pregunta", "Cantidad"]];
-            const datos = [
-                ["¿Es la primera vez?", jspdf_primera_vez],
-                ["¿Cuántos expedientes?", jspdf_expedientes],
-                ["¿Cuántos estudiantes subsanaron?", jspdf_subs_estudiantes],
-            ];
+//Campos de médica. 
+const camposMedica = [
+    'total_medica_primera_vez',
+    'total_medica_expedientes_pvez',
+    'total_medica_subsecuentes',
+    'total_medica_total_estudiantes',
+    'total_medica_estudiantes_exito',
+    'total_medica_referidos_cantidad',
+    'total_medica_referidos_contrarreferencia',
+    'total_medica_registro_grupales',
+    'total_medica_asistencia_grupales',
+    'total_medica_estudiantes_atendidos',
+    'total_medica_covid_confirmados',
+    'total_medica_covid_sospechosos',
+    'total_medica_influenza_confirmados',
+    'total_medica_influenza_sospechosos',
+    'total_medica_estudiantes_descartados',
+    'total_medica_no_criterios',
+    'total_medica_ep_inscritos',
+    'total_medica_ep_inscritos_pvez',
+    'total_medica_ep_subsecuentes',
+    'medica_total_registrados',
+    'medica_total_asistencia'
+];
 
-            doc.autoTable({
-                head: encabezados,
-                body: datos,
-                startY: 40,
-                theme: 'grid'
-            });
+//Btn para generar PDF de médica
 
-            doc.save(`informe_${matricula}.pdf`);
-        });
+const btnGenerarPDFMedica = document.getElementById("btnGenerarPDFMedica");
+
+if (btnGenerarPDFMedica) {
+    btnGenerarPDFMedica.addEventListener("click", (event) => {
+        event.preventDefault();
+        generarPDFMedica();
+    });
+} else {
+    console.error("El botón btnGenerarPDFMedica no se encontró en el DOM.");
+}
+
+function generarPDFMedica() {
+    
+
+      const { jsPDF } = window.jspdf; // 👈 importante si usas la versión UMD
+  const doc = new jsPDF();
+  
+    const valoresCamposMedica = obtenerValoresCampos(camposMedica);
+    console.log("Campos de médica:", valoresCamposMedica);
+    // Título
+    doc.setFontSize(16);
+    doc.text("Informe Área Médica", 105, 20, { align: "center" });
+
+    // Subtítulo de la tabla
+  doc.setFontSize(12);
+  doc.text("Atención individual", 105, 30, { align: "center" });
+
+  // Tabla hasta total_medica_referidos_contrarreferencia
+  const tablaAtencionIndividual = [
+    ["Primera vez", valoresCamposMedica.total_medica_primera_vez],
+    ["Expedientes P.V.", valoresCamposMedica.total_medica_expedientes_pvez],
+    ["Subsecuentes", valoresCamposMedica.total_medica_subsecuentes],
+    ["Total estudiantes", valoresCamposMedica.total_medica_total_estudiantes],
+    ["Estudiantes con éxito", valoresCamposMedica.total_medica_estudiantes_exito],
+    [
+      { content: "Referidos (cantidad)", rowSpan: 2 },
+      valoresCamposMedica.total_medica_referidos_cantidad
+    ],
+    [
+      valoresCamposMedica.total_medica_referidos_contrarreferencia
+    ]
+  ];
+
+  doc.autoTable({
+    body: tablaAtencionIndividual,
+    startY: 35,
+    theme: 'grid',
+    bodyStyles: {
+      lineColor: 0,
+      lineWidth: 0.1,
     }
+  });
 
+  doc.save("informe_medica.pdf");
+}
 
-
-    //Para lo de jspdf
+   // Generar PDFS
 

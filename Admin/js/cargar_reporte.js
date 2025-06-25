@@ -16,7 +16,7 @@ function cargarReporte(archivo) {
 
 // Cargar un reporte por defecto si quieres
 window.onload = () => {
-  cargarReporte('reporte1.html');
+  document.getElementById('container').innerHTML = `<p>Seleccione una área para visualizar el concentrado de informes </p>`;
 };
 
 

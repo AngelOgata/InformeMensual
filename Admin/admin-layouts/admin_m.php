@@ -244,10 +244,10 @@
 </td>
 </table>
 </div>
-<button id="descargar">Descargar reporte</button>
+<button id="btnGenerarPDFMedica">Descargar reporte</button>
 
 
-<!-- <script src="../js/admin-nutricion.js"></script> -->
+<script src="../js/admin-nutricion.js"></script>
 
 </body>
 </html>

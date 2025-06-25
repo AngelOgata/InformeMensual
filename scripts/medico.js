@@ -54,6 +54,7 @@ botonConfirmar.addEventListener("click", async (event) => {
       await mostrarError(data.message || 'Hubo un error al guardar los datos');
     }
   } catch (error) {
+      console.error('Error del fetch:', error);
     await mostrarError('No se pudo comunicar con el servidor. Reporta a personal de sistemas');
   }
 });
@@ -140,19 +141,21 @@ const asistentes = document.getElementsByName("afi_asist[]");
 
 //notas
 
-const afiNotas = getValue('afi_notas');
+const afiNotas = document.getElementById('afi_notas')?.value || 'Sin observaciones';
+
 
 // Crear un array de objetos
 const recorrerAfis = [];
 
 for (let i = 0; i < fechas.length; i++) {
   recorrerAfis.push({
-    fecha: fechas[i].value,
-    nombre: nombres[i].value,
-    registrados: registrados[i].value,
-    asistentes: asistentes[i].value
+    fecha: fechas[i].value || '',
+    nombre: nombres[i].value || '',
+    registrados: registrados[i].value || '',
+    asistentes: asistentes[i].value || ''
   });
 }
+
 
 console.log(recorrerAfis);
 
@@ -220,7 +223,7 @@ const atencionIndividual = [
     }
   });
 
-  doc.text("Atención Grupal (Virtual o presencial)", 105, 122, { align: "center" });
+  doc.text("Atención Grupal (Virtual o presencial)", 105, 124, { align: "center" });
 
   // Tabla de atencionGrupal
   const atencionGrupal = [
@@ -230,7 +233,7 @@ const atencionIndividual = [
 
   doc.autoTable({
     body: atencionGrupal,
-    startY: 123,
+    startY: 125,
     theme: 'grid',
     bodyStyles: {
       lineColor: 0,      // color del borde (negro)
@@ -285,7 +288,7 @@ const atencionIndividual = [
     lineWidth: 0.1     // grosor del borde
     
   },
-    startY: 209,
+    startY: 210,
     theme: 'grid'
   });
 
@@ -316,7 +319,8 @@ doc.autoTable({
   }
 });
 
-doc.text(afiNotas, 10, 280, { maxWidth: 190 });
+doc.text(afiNotas?.trim() ? afiNotas : 'Sin observaciones', 10, 280, { maxWidth: 190 });
+
 
 
   doc.save(`informe_medica.pdf`);
