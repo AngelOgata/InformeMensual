@@ -11,15 +11,15 @@
 <body>
 <div class="header-images">
        <div class="logo-left">
-           <img src="../fotos/facultad_medicina.jpeg" alt="FACULTAD MEDICINA">
+           <img src="../fotos/logoFacmed.png" alt="FACULTAD MEDICINA" id="miLogoFacultad">
        </div>
         
        <div class="logo-center">
-          <img src="../fotos/password.jpeg" alt="PASSWORD">
+          <img src="../fotos/password_medica.png" alt="PASSWORD" id="miLogo">
       </div>
       
       <div class="logo-right">
-          <img src="../fotos/Preventiva.png" alt="PREVENTIVA">
+          <img src="../fotos/logoPreventiva.png" alt="PREVENTIVA" id="miLogoPreventiva">
        </div>
 </div>
 <div class="home-button-container">
@@ -34,6 +34,7 @@
 
 <div id="container" class="container">
 </div>
+
 <script src="../Admin/js/admin-nutricion.js"></script>
 <script src="../Admin/js/cargar_reporte.js"></script>
 </body>

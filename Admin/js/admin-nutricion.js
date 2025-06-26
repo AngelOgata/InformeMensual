@@ -88,112 +88,274 @@ function inicializarNutricion() {
 
         await cargarInformeNutricion(fechain, fechafin);
     });
-}
-
-const btnBuscar = document.getElementById("buscar");
-const botonSiguiente = document.getElementById("descargar");
 
 
-//Función para obtener los valores de los campos por sus IDs
-//Recibe un array de IDs y un valor por defecto
-function obtenerValoresCampos(ids = [], def = '') {
-  const getValue = (id, d = def) => {
-    const el = document.getElementById(id);
-    return el?.value?.trim() || d;
-  };
-
-  const resultado = {};
-  ids.forEach(id => {
-    resultado[id] = getValue(id);
-  });
-  return resultado;
-}
 
 
-                    /* TOMAMOS TODOS LOS VALUES DE LOS CAMPOS. */
 
-//Campos de médica. 
-const camposMedica = [
-    'total_medica_primera_vez',
-    'total_medica_expedientes_pvez',
-    'total_medica_subsecuentes',
-    'total_medica_total_estudiantes',
-    'total_medica_estudiantes_exito',
-    'total_medica_referidos_cantidad',
-    'total_medica_referidos_contrarreferencia',
-    'total_medica_registro_grupales',
-    'total_medica_asistencia_grupales',
-    'total_medica_estudiantes_atendidos',
-    'total_medica_covid_confirmados',
-    'total_medica_covid_sospechosos',
-    'total_medica_influenza_confirmados',
-    'total_medica_influenza_sospechosos',
-    'total_medica_estudiantes_descartados',
-    'total_medica_no_criterios',
-    'total_medica_ep_inscritos',
-    'total_medica_ep_inscritos_pvez',
-    'total_medica_ep_subsecuentes',
-    'medica_total_registrados',
-    'medica_total_asistencia'
-];
+    // Generar PDFS
 
-//Btn para generar PDF de médica
 
-const btnGenerarPDFMedica = document.getElementById("btnGenerarPDFMedica");
 
-if (btnGenerarPDFMedica) {
-    btnGenerarPDFMedica.addEventListener("click", (event) => {
-        event.preventDefault();
-        generarPDFMedica();
-    });
-} else {
-    console.error("El botón btnGenerarPDFMedica no se encontró en el DOM.");
-}
 
-function generarPDFMedica() {
-    
 
-      const { jsPDF } = window.jspdf; // 👈 importante si usas la versión UMD
-  const doc = new jsPDF();
-  
-    const valoresCamposMedica = obtenerValoresCampos(camposMedica);
-    console.log("Campos de médica:", valoresCamposMedica);
-    // Título
-    doc.setFontSize(16);
-    doc.text("Informe Área Médica", 105, 20, { align: "center" });
+    const botonSiguiente = document.getElementById("descargar");
 
-    // Subtítulo de la tabla
-  doc.setFontSize(12);
-  doc.text("Atención individual", 105, 30, { align: "center" });
+    //Función para obtener los valores de los campos por sus IDs
+    //Recibe un array de IDs y un valor por defecto
+    function obtenerValoresCampos(ids = [], def = '') {
+        const getValue = (id, d = def) => {
+            const el = document.getElementById(id);
+            return el?.value?.trim() || d;
+        };
 
-  // Tabla hasta total_medica_referidos_contrarreferencia
-  const tablaAtencionIndividual = [
-    ["Primera vez", valoresCamposMedica.total_medica_primera_vez],
-    ["Expedientes P.V.", valoresCamposMedica.total_medica_expedientes_pvez],
-    ["Subsecuentes", valoresCamposMedica.total_medica_subsecuentes],
-    ["Total estudiantes", valoresCamposMedica.total_medica_total_estudiantes],
-    ["Estudiantes con éxito", valoresCamposMedica.total_medica_estudiantes_exito],
-    [
-      { content: "Referidos (cantidad)", rowSpan: 2 },
-      valoresCamposMedica.total_medica_referidos_cantidad
-    ],
-    [
-      valoresCamposMedica.total_medica_referidos_contrarreferencia
-    ]
-  ];
-
-  doc.autoTable({
-    body: tablaAtencionIndividual,
-    startY: 35,
-    theme: 'grid',
-    bodyStyles: {
-      lineColor: 0,
-      lineWidth: 0.1,
+        const resultado = {};
+        ids.forEach(id => {
+            resultado[id] = getValue(id);
+        });
+        return resultado;
     }
-  });
 
-  doc.save("informe_medica.pdf");
+
+    /* TOMAMOS TODOS LOS VALUES DE LOS CAMPOS. */
+
+    //Campos de médica. 
+    const camposMedica = [
+
+        //Atención individual
+        'total_medica_primera_vez',
+        'total_medica_expedientes_pvez',
+        'total_medica_subsecuentes',
+        'total_medica_total_estudiantes',
+        'total_medica_estudiantes_exito',
+        'total_medica_referidos_cantidad',
+        'total_medica_referidos_contrarreferencia',
+
+        // Atención grupal
+        'total_medica_registro_grupales',
+        'total_medica_asistencia_grupales',
+
+        //Covid + influenza
+        'total_medica_estudiantes_atendidos',
+        'total_medica_covid_confirmados',
+        'total_medica_covid_sospechosos',
+        'total_medica_influenza_confirmados',
+        'total_medica_influenza_sospechosos',
+        'total_medica_estudiantes_descartados',
+        'total_medica_no_criterios',
+
+        //Programa de entrega informada de preservativos
+        'total_medica_ep_inscritos',
+        'total_medica_ep_inscritos_pvez',
+        'total_medica_ep_subsecuentes',
+
+        //Recuento total de AFIS
+        'medica_total_registrados',
+        'medica_total_asistencia'
+    ];
+
+
+    //Imagenes 
+
+    const img = document.getElementById("miLogo");
+    const canvas = document.createElement("canvas");
+    canvas.width = img.naturalWidth;   // usa naturalWidth para la imagen original
+    canvas.height = img.naturalHeight; // usa naturalHeight para la imagen original
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    const logoPassword = canvas.toDataURL("image/png"); // aquí obtienes el base64
+
+    //Logo facultad
+    const imgFacultad = document.getElementById("miLogoFacultad");
+    const canvasFacultad = document.createElement("canvas");
+    canvasFacultad.width = imgFacultad.naturalWidth;
+    canvasFacultad.height = imgFacultad.naturalHeight;
+    const ctxFacultad = canvasFacultad.getContext("2d");
+    ctxFacultad.drawImage(imgFacultad, 0, 0);
+    const logoFacultad = canvasFacultad.toDataURL("image/png");
+
+    //Logo preventiva
+    const imgPreventiva = document.getElementById("miLogoPreventiva");
+    const canvasPreventiva = document.createElement("canvas");
+    canvasPreventiva.width = imgPreventiva.naturalWidth;
+    canvasPreventiva.height = imgPreventiva.naturalHeight;
+    const ctxPreventiva = canvasPreventiva.getContext("2d");
+    ctxPreventiva.drawImage(imgPreventiva, 0, 0);
+    const logoPreventiva = canvasPreventiva.toDataURL("image/png");
+
+
+    //Btn para generar PDF de médica
+    const btnGenerarPDFMedica = document.getElementById("btnGenerarPDFMedica");
+
+    if (btnGenerarPDFMedica) {
+        btnGenerarPDFMedica.addEventListener("click", (event) => {
+            event.preventDefault();
+            generarPDFMedica();
+        });
+    } else {
+        console.error("El botón btnGenerarPDFMedica no se encontró en el DOM.");
+    }
+
+    // Función para generar el PDF de médica
+    function generarPDFMedica() {
+
+        const fechain = document.getElementById("fechainicio").value;
+        const fechafin = document.getElementById("fechafin").value;
+
+        if (!fechain || !fechafin) {
+            alert("Por favor, selecciona ambas fechas.");
+            return;
+        }
+
+        console.log("Fechas seleccionadas:", fechain, fechafin);
+
+        const { jsPDF } = window.jspdf; // 👈 importante si usas la versión UMD
+        const doc = new jsPDF();
+
+        //Imagenes
+        const pageWidth = doc.internal.pageSize.getWidth(); // usualmente 210 para A4
+        const imageWidth = 50;
+        const imageHeight = 20;
+
+        // Imagen izquierda (margen izquierdo)
+        const xLeft = 10;
+
+        // Imagen centrada
+        const xCenter = (pageWidth - imageWidth) / 2;
+
+        // Imagen derecha (margen derecho)
+        const xRight = pageWidth - imageWidth - 10;
+
+        // Todas a la misma altura (por ejemplo y=10)
+        const y = 5;
+
+        doc.addImage(logoPassword, 'PNG', xCenter, y, imageWidth, imageHeight);
+        doc.addImage(logoFacultad, 'PNG', xLeft, y, imageWidth, imageHeight);
+        doc.addImage(logoPreventiva, 'PNG', xRight + 25, y, imageWidth - 25, imageHeight);
+
+        //Array de IDs de campos de médica
+        const valoresCamposMedica = obtenerValoresCampos(camposMedica);
+        console.log("Campos de médica:", valoresCamposMedica);
+
+        // Título
+        doc.setFontSize(16);
+        doc.text("Informe Área Médica por periodo", 105, 35, { align: "center" });
+
+        // Textos 
+        doc.setFontSize(12);
+
+        doc.text(`Desde: ${fechain}                                      Hasta: ${fechafin}`, 105, 47, { align: "center" });
+
+        doc.text("Atención individual", 105, 55, { align: "center" });
+
+
+        const tablaAtencionIndividual = [
+            ["Número de estudiantes atendidos por primera vez en el mes.", valoresCamposMedica.total_medica_primera_vez],
+            ["Número de expedientes realizados de estudiantes de primera vez en el mes.", valoresCamposMedica.total_medica_expedientes_pvez],
+            ["Número de estudiantes atendidos de manera subsecuente.", valoresCamposMedica.total_medica_subsecuentes],
+            ["Total de estudiantes atendidos.", valoresCamposMedica.total_medica_total_estudiantes],
+            ["Número de estudiantes con éxito (cumplimiento de recomendaciones y mejoria de salud asi como de objetivos)", valoresCamposMedica.total_medica_estudiantes_exito],
+            ["Número de estudiantes referidos a otros servicios de salud.", valoresCamposMedica.total_medica_referidos_cantidad],
+            ["Número de estudiantes referidos que regresaron a la contrarreferencia.", valoresCamposMedica.total_medica_referidos_contrarreferencia]
+        ];
+
+        const tablaAtencionGrupal = [
+            ["Número de estudiantes registrados a sesiones grupales:", valoresCamposMedica.total_medica_registro_grupales],
+            ["Número de estudiantes asistentes a sesiones grupales:", valoresCamposMedica.total_medica_asistencia_grupales]
+        ];
+
+        // Tabla Covid + Influenza
+
+        const estudiantesAtendidosCovid = [
+            [{ content: "Número de estudiantes atendidos:", colSpan: 2 }, valoresCamposMedica.total_medica_estudiantes_atendidos],
+        ];
+        const covidInfluenza = [
+            [{ content: "COVID", rowSpan: 2, styles: { fontStyle: 'bold' } }, "Número de casos confirmados:", valoresCamposMedica.total_medica_covid_confirmados],
+            ["Número de casos sospechosos:", valoresCamposMedica.total_medica_covid_sospechosos],
+            [{ content: "INFLUENZA", rowSpan: 2, styles: { fontStyle: 'bold' } }, "Número de casos confirmados:", valoresCamposMedica.total_medica_influenza_confirmados],
+            ["Número de casos sospechosos:", valoresCamposMedica.total_medica_influenza_sospechosos],
+        ];
+
+        const casos = [
+            [{ content: "Número de casos descartados:", colSpan: 2 }, valoresCamposMedica.total_medica_estudiantes_descartados],
+            [{ content: "Número de casos que no cumplieron criterios:", colSpan: 2 }, valoresCamposMedica.total_medica_no_criterios],
+        ];
+
+        const tablaCovidInfluenza = [...estudiantesAtendidosCovid, ...covidInfluenza, ...casos];
+
+        doc.autoTable({
+            body: tablaAtencionIndividual,
+            startY: 57,
+            theme: 'grid',
+            bodyStyles: {
+                lineColor: 0,
+                lineWidth: 0.1,
+            }
+        });
+
+        doc.text("Atención grupal", 105, doc.previousAutoTable.finalY + 5, { align: "center" });
+
+        doc.autoTable({
+            body: tablaAtencionGrupal,
+            startY: doc.previousAutoTable.finalY + 7, // Continuar después de la tabla anterior
+            theme: 'grid',
+            bodyStyles: {
+                lineColor: 0,
+                lineWidth: 0.1,
+            }
+        });
+
+        doc.text("COVID + INFLUENZA", 105, doc.previousAutoTable.finalY + 5, { align: "center" });
+
+        doc.autoTable({
+            body: tablaCovidInfluenza,
+            startY: doc.previousAutoTable.finalY + 7,
+            theme: 'grid',
+            bodyStyles: {
+                lineColor: 0,
+                lineWidth: 0.1,
+            }
+        });
+
+        doc.text("Programa de entrega informada de preservativos", 105, doc.previousAutoTable.finalY + 5, { align: "center" });
+
+        const tablaPreservativos = [
+            ["Número de estudiantes inscritos al programa:", valoresCamposMedica.total_medica_ep_inscritos],
+            ["Número de estudiantes inscritos por primera vez en el mes:", valoresCamposMedica.total_medica_ep_inscritos_pvez],
+            ["Número de estudiantes subsecuentes:", valoresCamposMedica.total_medica_ep_subsecuentes]
+        ];
+
+        doc.autoTable({
+            body: tablaPreservativos,
+            startY: doc.previousAutoTable.finalY + 7,
+            theme: 'grid',
+            bodyStyles: {
+                lineColor: 0,
+                lineWidth: 0.1,
+            }
+        });
+
+        doc.text("Recuento total de AFIS", 105, doc.previousAutoTable.finalY + 5, { align: "center" });
+        const tablaAfis = [
+            ["Número total de estudiantes registrados en AFIS:", valoresCamposMedica.medica_total_registrados],
+            ["Número total de estudiantes que asistieron a AFIS:", valoresCamposMedica.medica_total_asistencia]
+        ];
+
+        doc.autoTable({
+            body: tablaAfis,
+            startY: doc.previousAutoTable.finalY + 7,
+            theme: 'grid',
+            bodyStyles: {
+                lineColor: 0,
+                lineWidth: 0.1,
+            }
+        });
+
+        doc.save("informe_medica.pdf");
+    }
+
+
 }
 
-   // Generar PDFS
+
 
