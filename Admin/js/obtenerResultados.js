@@ -168,7 +168,7 @@ function inicializarNutricion() {
         'total_fisica_flexibilidad',
         'total_fisica_fuerza_muscular',
         'total_fisica_resistencia_fisica',
-        'total_fisica_total_estudiantes',
+        'total_fisica_total_est',
         'total_fisica_estudiantes_exito',
 
         // Atención grupal
@@ -541,7 +541,7 @@ function inicializarNutricion() {
             ["Número de estudiantes atendidos por primera vez en el mes.", valoresCamposFisica.total_fisica_primera_vez],
             ["Número de expedientes realizados de estudiantes de primera vez en el mes.", valoresCamposFisica.total_fisica_expedientes_pvez],
             ["Número de estudiantes atendidos de manera subsecuente.", valoresCamposFisica.total_fisica_subsecuentes],
-            ["Total de estudiantes atendidos.", valoresCamposFisica.total_fisica_total_estudiantes],
+            ["Total de estudiantes atendidos.", valoresCamposFisica.total_fisica_total_est],
             ["Número de estudiantes con éxito (cumplimiento de recomendaciones y mejoría de salud así como de objetivos)", valoresCamposFisica.total_fisica_estudiantes_exito],
             ["Número de estudiantes que realizaron la prueba de flexibilidad.", valoresCamposFisica.total_fisica_flexibilidad],
             ["Número de estudiantes que realizaron la prueba de fuerza muscular.", valoresCamposFisica.total_fisica_fuerza_muscular],
