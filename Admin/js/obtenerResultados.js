@@ -2,7 +2,11 @@ document.addEventListener("DOMContentLoaded", () => {
     inicializarNutricion();
 });
 
+
+
 function inicializarNutricion() {
+     const { jsPDF } = window.jspdf; // Si no lo ponemos no nos lo detecta en el dom de la página de admin
+
     console.log('Inicializando el js de nutri');
     const editors = {};
 
@@ -154,6 +158,46 @@ function inicializarNutricion() {
         'medica_total_asistencia'
     ];
 
+    /* CAMPOS FISICA */
+    const camposFisica = [
+        //Atención individual
+        'total_fisica_primera_vez',
+        'total_fisica_expedientes_pvez',
+        'total_fisica_subsecuentes',
+        'total_suma_pruebas_fisicas',
+        'total_fisica_flexibilidad',
+        'total_fisica_fuerza_muscular',
+        'total_fisica_resistencia_fisica',
+        'total_fisica_total_estudiantes',
+        'total_fisica_estudiantes_exito',
+
+        // Atención grupal
+        'total_fisica_registro_sg',
+        'total_fisica_asistencia_sg',
+
+        //AFIS 
+        'fisica_total_registrados',
+        'fisica_total_asistencia'
+
+    ];
+
+    /* CAMPOS NUTRICION */
+    const camposNutricion = [
+        // Atención individual
+        'total_primera_vez',
+        'total_expedientes',
+        'total_subs_estudiantes',
+        'total_total_est',
+        'total_nutricion_estudiantes_exito',
+
+        // Atención grupal
+        'total_reg_grupal',
+        'total_asist_grupal',
+
+        // AFIS
+        'total_registrados',
+        'total_asistencia'
+    ];
 
     //Imagenes 
 
@@ -297,7 +341,7 @@ function inicializarNutricion() {
 
         doc.autoTable({
             body: tablaAtencionGrupal,
-            startY: doc.previousAutoTable.finalY + 7, // Continuar después de la tabla anterior
+            startY: doc.previousAutoTable.finalY + 7, 
             theme: 'grid',
             bodyStyles: {
                 lineColor: 0,
@@ -354,8 +398,199 @@ function inicializarNutricion() {
         doc.save("informe_medica.pdf");
     }
 
+    //Generar PDF de nutrición
+    const btnGenerarPDFNutricion = document.getElementById("btnGenerarPDFNutricion");
+    if (btnGenerarPDFNutricion) {
+        btnGenerarPDFNutricion.addEventListener("click", (event) => {
+            event.preventDefault();
+            generarPDFNutricion();
+        });
+    }
+    else {
+        console.error("El botón btnGenerarPDFNutricion no se encontró en el DOM.");
+    }
 
-}
+    // Función para generar el PDF de nutrición
+    function generarPDFNutricion() {
+        const { jsPDF } = window.jspdf; // Si no lo ponemos no nos lo detecta en el dom de la página de admin
+        const doc = new jsPDF();
+        const fechain = document.getElementById("fechainicio").value;
+        const fechafin = document.getElementById("fechafin").value;
+        if (!fechain || !fechafin) {
+            alert("Por favor, selecciona ambas fechas.");
+            return;
+        }
+        console.log("Fechas seleccionadas:", fechain, fechafin);
+        //Imagenes
+        const pageWidth = doc.internal.pageSize.getWidth(); // usualmente 210 para A4
+        const imageWidth = 50;
+        const imageHeight = 20;
+        const xLeft = 10;
+        const xCenter = (pageWidth - imageWidth) / 2;
+        const xRight = pageWidth - imageWidth - 10; // Imagen derecha (margen derecho)
+        const y = 5; // Todas a la misma altura (por ejemplo y=10)
+        doc.addImage(logoPassword, 'PNG', xCenter, y, imageWidth, imageHeight);
+        doc.addImage(logoFacultad, 'PNG', xLeft, y, imageWidth, imageHeight);
+        doc.addImage(logoPreventiva, 'PNG', xRight + 25, y, imageWidth - 25, imageHeight);
+
+        //Array de IDs de campos de nutrición
+        const valoresCamposNutricion = obtenerValoresCampos(camposNutricion);
+        console.log("Campos de nutrición:", valoresCamposNutricion);
+        // Título
+        doc.setFontSize(16);
+        doc.text("Informe Área Nutrición por periodo", 105, 35, { align: "center" });
+        // Textos
+        doc.setFontSize(12);
+        doc.text(`Desde: ${fechain}                                      Hasta: ${fechafin}`, 105, 47, { align: "center" });
+        doc.text("Atención individual", 105, 55, { align: "center" });
+        // Tablas de nutrición
+        const tablaAtencionIndividual = [
+            ["Número de estudiantes atendidos por primera vez en el mes.", valoresCamposNutricion.total_primera_vez],
+            ["Número de expedientes realizados de estudiantes de primera vez en el mes.", valoresCamposNutricion.total_expedientes],
+            ["Número de estudiantes atendidos de manera subsecuente.", valoresCamposNutricion.total_subs_estudiantes],
+            ["Total de estudiantes atendidos.", valoresCamposNutricion.total_total_est],
+            ["Número de estudiantes con éxito (cumplimiento de recomendaciones y mejoría de salud así como de objetivos)", valoresCamposNutricion.total_nutricion_estudiantes_exito]
+        ];
+        const tablaAtencionGrupal = [
+            ["Número de estudiantes registrados a sesiones grupales:", valoresCamposNutricion.total_reg_grupal],
+            ["Número de estudiantes asistentes a sesiones grupales:", valoresCamposNutricion.total_asist_grupal]
+        ];
+        doc.autoTable({
+            body: tablaAtencionIndividual,
+            startY: 57,
+            theme: 'grid',
+            bodyStyles: {
+                lineColor: 0,
+                lineWidth: 0.1,
+            }
+        });
+        doc.text("Atención grupal", 105, doc.previousAutoTable.finalY + 5, { align: "center" });
+        doc.autoTable({
+            body: tablaAtencionGrupal,
+            startY: doc.previousAutoTable.finalY + 7, // Continuar después de la tabla anterior
+            theme: 'grid',
+            bodyStyles: {
+                lineColor: 0,
+                lineWidth: 0.1,
+            }
+        });
+        doc.text("Recuento total de AFIS", 105, doc.previousAutoTable.finalY + 5, { align: "center" });
+        const tablaAfis = [
+            ["Número total de estudiantes registrados en AFIS:", valoresCamposNutricion.total_registrados],
+            ["Número total de estudiantes que asistieron a AFIS:", valoresCamposNutricion.total_asistencia]
+        ];
+        doc.autoTable({
+            body: tablaAfis,
+            startY: doc.previousAutoTable.finalY + 7, 
+            theme: 'grid',
+            bodyStyles: {
+                lineColor: 0,
+                lineWidth: 0.1,
+            }
+        });
+        doc.save("informe_nutricion.pdf");
+    }
+
+    //Generar PDF de física
+
+
+    const btnGenerarPDFFisica = document.getElementById("btnGenerarPDFFisica");
+    if (btnGenerarPDFFisica) {
+        btnGenerarPDFFisica.addEventListener("click", (event) => {
+            event.preventDefault();
+            generarPDFFisica();
+        });
+    } else {
+        console.error("El botón btnGenerarPDFFisica no se encontró en el DOM.");
+    }
+    // Función para generar el PDF de física
+    function generarPDFFisica() {
+
+        const doc = new jsPDF();
+        const fechain = document.getElementById("fechainicio").value;
+        const fechafin = document.getElementById("fechafin").value;
+        if (!fechain || !fechafin) {
+            alert("Por favor, selecciona ambas fechas.");
+            return;
+        }
+        console.log("Fechas seleccionadas:", fechain, fechafin);
+        //Imagenes
+        const pageWidth = doc.internal.pageSize.getWidth(); // usualmente 210 para A4
+        const imageWidth = 50;
+        const imageHeight = 20;
+        const xLeft = 10;
+        const xCenter = (pageWidth - imageWidth) / 2;
+        const xRight = pageWidth - imageWidth - 10; // Imagen derecha (margen derecho)
+        const y = 5; // Todas a la misma altura (por ejemplo y=10)
+        doc.addImage(logoPassword, 'PNG', xCenter, y, imageWidth, imageHeight);
+        doc.addImage(logoFacultad, 'PNG', xLeft, y, imageWidth, imageHeight);
+        doc.addImage(logoPreventiva, 'PNG', xRight + 25, y, imageWidth - 25, imageHeight);
+
+        //Array de IDs de campos de física
+        const valoresCamposFisica = obtenerValoresCampos(camposFisica);
+        console.log("Campos de física:", valoresCamposFisica);
+        // Título
+        doc.setFontSize(16);
+        doc.text("Informe Área Física por periodo", 105, 35, { align: "center" });
+        // Textos
+        doc.setFontSize(12);
+        doc.text(`Desde: ${fechain}                                      Hasta: ${fechafin}`, 105, 47, { align: "center" });
+        doc.text("Atención individual", 105, 55, { align: "center" });
+        // Tablas de física
+        const tablaAtencionIndividual = [
+            ["Número de estudiantes atendidos por primera vez en el mes.", valoresCamposFisica.total_fisica_primera_vez],
+            ["Número de expedientes realizados de estudiantes de primera vez en el mes.", valoresCamposFisica.total_fisica_expedientes_pvez],
+            ["Número de estudiantes atendidos de manera subsecuente.", valoresCamposFisica.total_fisica_subsecuentes],
+            ["Total de estudiantes atendidos.", valoresCamposFisica.total_fisica_total_estudiantes],
+            ["Número de estudiantes con éxito (cumplimiento de recomendaciones y mejoría de salud así como de objetivos)", valoresCamposFisica.total_fisica_estudiantes_exito],
+            ["Número de estudiantes que realizaron la prueba de flexibilidad.", valoresCamposFisica.total_fisica_flexibilidad],
+            ["Número de estudiantes que realizaron la prueba de fuerza muscular.", valoresCamposFisica.total_fisica_fuerza_muscular],
+            ["Número de estudiantes que realizaron la prueba de resistencia física.", valoresCamposFisica.total_fisica_resistencia_fisica]
+        ];  
+        const tablaAtencionGrupal = [
+            ["Número de estudiantes registrados a sesiones grupales:", valoresCamposFisica.total_fisica_registro_sg],
+            ["Número de estudiantes asistentes a sesiones grupales:", valoresCamposFisica.total_fisica_asistencia_sg]
+        ];
+        doc.autoTable({
+            body: tablaAtencionIndividual,
+            startY: 57,
+            theme: 'grid',
+            bodyStyles: {
+                lineColor: 0,
+                lineWidth: 0.1,
+            }
+        });
+        doc.text("Atención grupal", 105, doc.previousAutoTable.finalY + 5, { align: "center" });
+        doc.autoTable({
+            body: tablaAtencionGrupal,
+            startY: doc.previousAutoTable.finalY + 7, // Continuar después de la tabla anterior
+            theme: 'grid',
+            bodyStyles: {
+                lineColor: 0,
+                lineWidth: 0.1,
+            }
+        });
+        doc.text("Recuento total de AFIS", 105, doc.previousAutoTable.finalY + 5, { align: "center" });
+        const tablaAfis = [
+            ["Número total de estudiantes registrados en AFIS:", valoresCamposFisica.fisica_total_registrados],
+            ["Número total de estudiantes que asistieron a AFIS:", valoresCamposFisica.fisica_total_asistencia]
+        ];
+
+        doc.autoTable({
+            body: tablaAfis,
+            startY: doc.previousAutoTable.finalY + 7, 
+            theme: 'grid',
+            bodyStyles: {
+                lineColor: 0,
+                lineWidth: 0.1,
+            }
+        });
+        doc.save("informe_fisica.pdf");
+
+    } //Fin de generarPDFFisica
+
+
+} //Fin de inicializarNutricion
 
 
 

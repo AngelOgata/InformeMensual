@@ -146,8 +146,17 @@ body {
   margin: 15px 0;
   width: auto; /* o un ancho fijo si los otros botones lo tienen */
   text-align: center;
-  display: inline-block;
+   text-decoration: none;  
+  display: inline-block;  
+  transition: all 0.3s; /* Añade una transición suave para hover */
 }
+.preview-btn:hover {
+    text-decoration: none;        /* Quita el subrayado al hacer hover */
+    background-color: #5c3f9b; /* Cambia el color de fondo al hacer hover */
+    transform: translateY(-2px); /* Añade un ligero efecto de elevación */
+    color:white; /* Asegura que el color del texto sea blanco al hacer hover */
+}
+
 .area-btn {
       padding: 10px 15px;
       border: none;
