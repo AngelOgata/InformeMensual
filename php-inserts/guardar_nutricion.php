@@ -63,7 +63,7 @@ try {
     $afi_nombres = $_POST['afi_nombre'] ?? [];
     $registrados = $_POST['registrado'] ?? [];
     $asistentes = $_POST['afi_asist'] ?? [];
-    $afi_sql = "INSERT INTO afi_registros_nutricion (id_informe_afi, afi_fecha, afi_nombre, registrado, afi_asist) VALUES (?, ?, ?, ?, ?)";
+    $afi_sql = "INSERT INTO afi_registros_nutricion (afi_nutri_id, afi_fecha, afi_nombre, registrado, afi_asist) VALUES (?, ?, ?, ?, ?)";
     $afi_stmt = $pdo->prepare($afi_sql);
 
     for ($i = 0; $i < count($afi_fechas); $i++) {
