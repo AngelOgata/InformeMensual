@@ -526,8 +526,11 @@ function inicializarNutricion() {
         doc.addImage(logoFacultad, 'PNG', xLeft, y, imageWidth, imageHeight);
         doc.addImage(logoPreventiva, 'PNG', xRight + 25, y, imageWidth - 25, imageHeight);
 
+        
         //Array de IDs de campos de física
         const valoresCamposFisica = obtenerValoresCampos(camposFisica);
+
+
         console.log("Campos de física:", valoresCamposFisica);
         // Título
         doc.setFontSize(16);
