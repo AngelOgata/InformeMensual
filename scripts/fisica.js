@@ -1,4 +1,5 @@
-// alerts.js
+// fisica.js
+
 function mostrarExito(texto) {
   return Swal.fire({
     title: 'Éxito',
@@ -28,7 +29,6 @@ function mostrarConfirmacion(texto) {
   });
 }
 
-// main.js
 const botonConfirmar = document.getElementById('btn-confirmar');
 
 botonConfirmar.addEventListener("click", async (event) => {
@@ -49,10 +49,122 @@ botonConfirmar.addEventListener("click", async (event) => {
 
     if (data.success) {
       await mostrarExito(data.message);
+      cargarReporte();
     } else {
       await mostrarError(data.message || 'Hubo un error al guardar los datos');
     }
   } catch (error) {
+    console.error('Error del fetch:', error);
     await mostrarError('No se pudo comunicar con el servidor. Reporta a personal de sistemas');
   }
 });
+
+function cargarReporte() {
+  const getValue = (id, def = 0) => {
+    const el = document.getElementById(id);
+    return el?.value || def;
+  };
+
+  const jspdf_fecha_inicio = getValue('fecha');
+  const jspdf_primera_vez = getValue('fisica_primera_vez');
+  const jspdf_expedientes = getValue('fisica_expedientes_pvez');
+  const jspdf_subs_estudiantes = getValue('fisica_subsecuentes');
+  const jspdf_estudiantes_exito = getValue('fisica_estudiantes_exito');
+  const jspdf_total_est = getValue('fisica_total_est');
+
+  const jspdf_pruebas_fisicas = getValue('suma_pruebas_fisicas');
+  const jspdf_flexibilidad = getValue('fisica_flexibilidad');
+  const jspdf_fuerza_muscular = getValue('fisica_fuerza_muscular');
+  const jspdf_resistencia_fisica = getValue('fisica_resistencia_fisica');
+
+  const jspdf_registro_sg = getValue('fisica_registro_sg');
+  const jspdf_asistencia_sg = getValue('fisica_asistencia_sg');
+
+  const afiNotas = document.getElementById('fisica_notas')?.value || 'Sin observaciones';
+
+  const fechas = document.getElementsByName("afi_fecha[]");
+  const nombres = document.getElementsByName("afi_nombre[]");
+  const registrados = document.getElementsByName("registrado[]");
+  const asistentes = document.getElementsByName("afi_asist[]");
+
+  const recorrerAfis = [];
+  for (let i = 0; i < fechas.length; i++) {
+    recorrerAfis.push({
+      fecha: fechas[i].value || '',
+      nombre: nombres[i].value || '',
+      registrados: registrados[i].value || '',
+      asistentes: asistentes[i].value || ''
+    });
+  }
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  doc.setFontSize(16);
+  doc.text("Informe mensual", 105, 20, { align: "center" });
+
+  doc.setFontSize(12);
+  doc.text(`Área: Salud Física                                                                   Fecha: ${jspdf_fecha_inicio}`, 10, 28);
+
+  doc.text("Atención individual (Virtual o presencial)", 105, 36, { align: "center" });
+
+  const atencionIndividual = [
+    ["Estudiantes atendidos por primera vez en el mes", jspdf_primera_vez],
+    ["Expedientes realizados de estudiantes de primera vez", jspdf_expedientes],
+    ["Estudiantes atendidos de manera subsecuente", jspdf_subs_estudiantes],
+    ["Estudiantes con éxito en cumplimiento de objetivos", jspdf_estudiantes_exito],
+    ["Total de estudiantes atendidos", jspdf_total_est],
+  ];
+
+  doc.autoTable({
+    body: atencionIndividual,
+    startY: 38,
+    theme: 'grid',
+    bodyStyles: { lineColor: 0, lineWidth: 0.1 }
+  });
+
+  doc.text("Pruebas Físicas", 105, doc.lastAutoTable.finalY + 10, { align: "center" });
+
+  const pruebasFisicas = [
+    ["Total de pruebas realizadas con éxito", jspdf_pruebas_fisicas],
+    ["Prueba de Flexibilidad", jspdf_flexibilidad],
+    ["Prueba de Fuerza Muscular", jspdf_fuerza_muscular],
+    ["Prueba de Resistencia Física", jspdf_resistencia_fisica],
+  ];
+
+  doc.autoTable({
+    body: pruebasFisicas,
+    startY: doc.lastAutoTable.finalY + 12,
+    theme: 'grid',
+    bodyStyles: { lineColor: 0, lineWidth: 0.1 }
+  });
+
+  doc.text("Atención Grupal (Virtual o presencial)", 105, doc.lastAutoTable.finalY + 10, { align: "center" });
+
+  const grupales = [
+    ["Estudiantes registrados a sesiones grupales", jspdf_registro_sg],
+    ["Estudiantes asistentes a sesiones grupales", jspdf_asistencia_sg],
+  ];
+
+  doc.autoTable({
+    body: grupales,
+    startY: doc.lastAutoTable.finalY + 12,
+    theme: 'grid',
+    bodyStyles: { lineColor: 0, lineWidth: 0.1 }
+  });
+
+  doc.text("Registra tus AFIS", 105, doc.lastAutoTable.finalY + 10, { align: "center" });
+
+  doc.autoTable({
+    head: [["Fecha", "Nombre", "Registrados", "Asistentes"]],
+    body: recorrerAfis.map(afi => [afi.fecha, afi.nombre, afi.registrados, afi.asistentes]),
+    startY: doc.lastAutoTable.finalY + 12,
+    theme: 'grid',
+    headStyles: { fillColor: 255, textColor: 0, fontStyle: 'bold', halign: 'center', lineColor: 0, lineWidth: 0.1 },
+    bodyStyles: { lineColor: 0, lineWidth: 0.1 }
+  });
+
+  doc.text(afiNotas?.trim() ? afiNotas : 'Sin observaciones', 10, doc.lastAutoTable.finalY + 10, { maxWidth: 190 });
+
+  doc.save(`informe_fisica.pdf`);
+}
