@@ -21,7 +21,7 @@
        </div>
 </div>
 <div class="home-button-container">
-    <a href="../Admin/admin.html" class="home-button">Menú Principal</a>
+    <a href="./menu.html" class="home-button">Menú Principal</a>
 </div>
 
 <div class="container">
@@ -69,7 +69,7 @@
               mes.</label>
           </td>
           <td>
-            <input type="number" name="medica_expedientes_pvez" id="medica_expedientes_pvez" </td>
+            <input type="number" name="medica_expedientes_pvez" id="medica_expedientes_pvez"> </td>
         </tr>
         <tr>
           <td>
