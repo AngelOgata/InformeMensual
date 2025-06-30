@@ -97,6 +97,7 @@ function cargarReporte() {
     });
   }
 
+  console.log("recorrerAfis:", recorrerAfis);
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF();
 
