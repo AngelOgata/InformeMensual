@@ -59,6 +59,25 @@ botonConfirmar.addEventListener("click", async (event) => {
   }
 });
 
+
+// Función para reducir tamaño de imagen antes de convertirla
+function convertirImagenReducida(imgElement, maxWidth = 200) {
+  const canvas = document.createElement("canvas");
+  const scale = maxWidth / imgElement.naturalWidth;
+  canvas.width = maxWidth;
+  canvas.height = imgElement.naturalHeight * scale;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(imgElement, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL("image/png", 0.7); // 70% calidad
+}
+
+// Convertir logos a base64 reducido
+const logoPassword = convertirImagenReducida(document.getElementById("miLogo"));
+const logoFacultad = convertirImagenReducida(document.getElementById("miLogoFacultad"));
+const logoPreventiva = convertirImagenReducida(document.getElementById("miLogoPreventiva"));
+
+
+
 function cargarReporte() {
   const getValue = (id, def = 0) => {
     const el = document.getElementById(id);
@@ -101,13 +120,30 @@ function cargarReporte() {
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF();
 
+
+// Imagenes
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const imageWidth = 50;
+  const imageHeight = 20;
+  const xLeft = 10;
+  const xCenter = (pageWidth - imageWidth) / 2;
+  const xRight = pageWidth - imageWidth - 10;
+  const y = 5;
+
+  doc.addImage  (logoPassword, 'JPEG', xCenter, y, imageWidth, imageHeight);
+  doc.addImage(logoFacultad, 'JPEG', xLeft, y, imageWidth, imageHeight);
+  doc.addImage(logoPreventiva, 'JPEG', xRight + 25, y, imageWidth - 25, imageHeight);
+
+
+
+
   doc.setFontSize(16);
-  doc.text("Informe mensual", 105, 20, { align: "center" });
+  doc.text("Informe mensual", 105, 30, { align: "center" });
 
   doc.setFontSize(12);
   doc.text(`Área: Salud Física                                                                   Fecha: ${jspdf_fecha_inicio}`, 10, 28);
 
-  doc.text("Atención individual (Virtual o presencial)", 105, 36, { align: "center" });
+  doc.text("Atención individual (Virtual o presencial)", 105, 35, { align: "center" });
 
   const atencionIndividual = [
     ["Estudiantes atendidos por primera vez en el mes", jspdf_primera_vez],
@@ -119,7 +155,7 @@ function cargarReporte() {
 
   doc.autoTable({
     body: atencionIndividual,
-    startY: 38,
+    startY: 40,
     theme: 'grid',
     bodyStyles: { lineColor: 0, lineWidth: 0.1 }
   });

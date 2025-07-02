@@ -139,8 +139,16 @@ function cargarReporte() {
   doc.setFontSize(16);
   doc.text("Informe mensual", 105, 36, { align: "center" });
 
+
+  // Formatear fecha
+  const fechaFormateada =  jspdf_fecha_inicio ? new Date(jspdf_fecha_inicio).toLocaleDateString('es-MX', {
+    year: 'numeric',
+    month: 'long',
+  }) : 'Fecha no especificada';
+  
+
   doc.setFontSize(12);
-  doc.text(`Área: Atención médico-preventivo                                                                           Fecha: ${jspdf_fecha_inicio}`, 10, 40);
+  doc.text(`Área: Atención médico-preventivo                                                                           Fecha: ${fechaFormateada}`, 10, 40);
 
   doc.text("Atención individual (Virtual o presencial)", 105, 47, { align: "center" });
   const atencionIndividual = [
@@ -225,5 +233,5 @@ function cargarReporte() {
 
   doc.text(afiNotas?.trim() ? afiNotas : 'Sin observaciones', 10, 280, { maxWidth: 190 });
 
-  doc.save("informe_medica.pdf", { compression: "FAST" });
+  doc.save(`informe_medica_${new Date().toISOString().slice(0, 10)}.pdf`, { compression: "FAST" });
 }
