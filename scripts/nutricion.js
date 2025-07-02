@@ -113,12 +113,17 @@ function cargarReporte() {
   const doc = new jsPDF();
 
 
-    // Formatear fecha
-  const fechaFormateada =  jspdf_fecha ? new Date(jspdf_fecha).toLocaleDateString('es-MX', {
-    year: 'numeric',
-    month: 'long',
-  }) : 'Fecha no especificada';
-  
+ // Supongamos que jspdf_fecha = "2025-07"
+const fechaMesInput = jspdf_fecha + '-05'; // "2025-07-01"
+const fechaFormateada = jspdf_fecha
+  ? new Date(fechaMesInput).toLocaleDateString('es-MX', {
+      year: 'numeric',
+      month: 'long'
+    })
+  : 'Fecha no especificada';
+
+// Resultado: "julio de 2025"
+
   // Agregar encabezados con logos
   const pageWidth = doc.internal.pageSize.getWidth();
   const imageWidth = 50;

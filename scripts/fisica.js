@@ -134,13 +134,21 @@ function cargarReporte() {
   doc.addImage(logoFacultad, 'JPEG', xLeft, y, imageWidth, imageHeight);
   doc.addImage(logoPreventiva, 'JPEG', xRight + 25, y, imageWidth - 25, imageHeight);
 
-  // Formatear fecha
-  const fechaFormateada =  jspdf_fecha_inicio ? new Date(jspdf_fecha_inicio).toLocaleDateString('es-MX', {
-    year: 'numeric',
-    month: 'long',
-  }) : 'Fecha no especificada';
-  
+  //Para formatear la fecha, pusimos el día 5 porque JS utiliza UTC y nosotros en México usamos UTC-6
 
+  console.log("jspdf_fecha_inicio:", jspdf_fecha_inicio.value);
+  // Supongamos que jspdf_fecha = "2025-07"
+const fechaMesInput = jspdf_fecha_inicio + '-05'; // "2025-07-05"
+const fechaFormateada = jspdf_fecha_inicio
+  ? new Date(fechaMesInput).toLocaleDateString('es-MX', {
+      year: 'numeric',
+      month: 'long'
+    })
+  : 'Fecha no especificada';
+
+  console.log("fechaFormateada:", fechaFormateada.valueOf);
+
+// Resultado: "julio de 2025"
 
   doc.setFontSize(16);
   doc.text("Informe mensual", 105, 36, { align: "center" });

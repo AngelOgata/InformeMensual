@@ -140,13 +140,16 @@ function cargarReporte() {
   doc.text("Informe mensual", 105, 36, { align: "center" });
 
 
-  // Formatear fecha
-  const fechaFormateada =  jspdf_fecha_inicio ? new Date(jspdf_fecha_inicio).toLocaleDateString('es-MX', {
-    year: 'numeric',
-    month: 'long',
-  }) : 'Fecha no especificada';
-  
+  // Supongamos que jspdf_fecha = "2025-07"
+const fechaMesInput = jspdf_fecha + '-05'; // "2025-07-05"
+const fechaFormateada = jspdf_fecha
+  ? new Date(fechaMesInput).toLocaleDateString('es-MX', {
+      year: 'numeric',
+      month: 'long'
+    })
+  : 'Fecha no especificada';
 
+// Resultado: "julio de 2025"
   doc.setFontSize(12);
   doc.text(`Área: Atención médico-preventivo                                                                           Fecha: ${fechaFormateada}`, 10, 40);
 
