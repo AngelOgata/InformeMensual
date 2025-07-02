@@ -141,8 +141,8 @@ function cargarReporte() {
 
 
   // Supongamos que jspdf_fecha = "2025-07"
-const fechaMesInput = jspdf_fecha + '-05'; // "2025-07-05"
-const fechaFormateada = jspdf_fecha
+const fechaMesInput = jspdf_fecha_inicio + '-05'; // "2025-07-05"
+const fechaFormateada = jspdf_fecha_inicio
   ? new Date(fechaMesInput).toLocaleDateString('es-MX', {
       year: 'numeric',
       month: 'long'
@@ -151,7 +151,7 @@ const fechaFormateada = jspdf_fecha
 
 // Resultado: "julio de 2025"
   doc.setFontSize(12);
-  doc.text(`Área: Atención médico-preventivo                                                                           Fecha: ${fechaFormateada}`, 10, 40);
+  doc.text(`Área: Atención médico-preventivo                                                                     Fecha: ${fechaFormateada}`, 10, 40);
 
   doc.text("Atención individual (Virtual o presencial)", 105, 47, { align: "center" });
   const atencionIndividual = [
@@ -236,5 +236,5 @@ const fechaFormateada = jspdf_fecha
 
   doc.text(afiNotas?.trim() ? afiNotas : 'Sin observaciones', 10, 280, { maxWidth: 190 });
 
-  doc.save(`informe_medica_${new Date().toISOString().slice(0, 10)}.pdf`, { compression: "FAST" });
+    doc.save(`informe_medica_${fechaFormateada}.pdf`); // Agregar fecha al nombre del archivo
 }
