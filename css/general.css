@@ -231,3 +231,16 @@ input[type="month"]::-webkit-calendar-picker-indicator {
 .btn-guardar-medica:hover {
   background-color: #299183; /* Verde más oscuro */
 }
+/* Área Física */
+.btn-guardar-fisica {
+  background-color: #ff914B; /* Verde */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.btn-guardar-fisica:hover {
+  background-color: #c76a3b; /* Verde más oscuro */
+} 
