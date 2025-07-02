@@ -137,7 +137,7 @@ function cargarReporte() {
   doc.text("Informe mensual", 105, 36, { align: "center" });
 
   doc.setFontSize(12);
-  doc.text(`Área: salud Nutricional                                                                                               Fecha: ${fechaFormateada}`, 10, 40);
+  doc.text(`Área: salud Nutricional                                                                                       Fecha: ${fechaFormateada}`, 10, 40);
 
   doc.text("Atención individual (Virtual o presencial)", 105, 47, { align: "center" });
 
