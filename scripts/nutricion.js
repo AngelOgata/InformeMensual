@@ -58,6 +58,24 @@ botonConfirmar.addEventListener("click", async (event) => {
   }
 });
 
+// Función para reducir tamaño de imagen antes de convertirla
+function convertirImagenReducida(imgElement, maxWidth = 500) {
+  const canvas = document.createElement("canvas");
+  const scale = maxWidth / imgElement.naturalWidth;
+  canvas.width = maxWidth;
+  canvas.height = imgElement.naturalHeight * scale;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(imgElement, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL("image/png", 0.7); // 70% calidad
+}
+
+// Convertir logos a base64 reducido
+const logoPassword = convertirImagenReducida(document.getElementById("miLogo"));
+const logoFacultad = convertirImagenReducida(document.getElementById("miLogoFacultad"));
+const logoPreventiva = convertirImagenReducida(document.getElementById("miLogoPreventiva"));
+
+
+
 function cargarReporte() {
   const getValue = (id, def = 0) => {
     const el = document.getElementById(id);
@@ -94,10 +112,14 @@ function cargarReporte() {
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF();
 
-  const logoPassword = document.querySelector('.logo-center img').src;
-  const logoFacultad = document.querySelector('.logo-left img').src;
-  const logoPreventiva = document.querySelector('.logo-right img').src;
 
+    // Formatear fecha
+  const fechaFormateada =  jspdf_fecha ? new Date(jspdf_fecha).toLocaleDateString('es-MX', {
+    year: 'numeric',
+    month: 'long',
+  }) : 'Fecha no especificada';
+  
+  // Agregar encabezados con logos
   const pageWidth = doc.internal.pageSize.getWidth();
   const imageWidth = 50;
   const imageHeight = 20;
@@ -110,11 +132,13 @@ function cargarReporte() {
   doc.addImage(logoFacultad, 'JPEG', xLeft, y, imageWidth, imageHeight);
   doc.addImage(logoPreventiva, 'JPEG', xRight + 25, y, imageWidth - 25, imageHeight);
 
+
   doc.setFontSize(16);
   doc.text("Informe mensual", 105, 36, { align: "center" });
 
   doc.setFontSize(12);
-  doc.text(`Área: Salud Nutricional                       Fecha: ${jspdf_fecha}`, 10, 40);
+  doc.text(`Área: salud Nutricional                                                                                               Fecha: ${fechaFormateada}`, 10, 40);
+
   doc.text("Atención individual (Virtual o presencial)", 105, 47, { align: "center" });
 
   const atencionIndividual = [
@@ -173,6 +197,6 @@ function cargarReporte() {
 
   doc.text(afiNotas.trim() ? afiNotas : 'Sin observaciones', 10, doc.lastAutoTable.finalY + 10, { maxWidth: 190 });
 
-  doc.save(`informe_nutricion.pdf`);
+  doc.save(`informe_nutricion_${fechaFormateada}.pdf`); // Agregar fecha al nombre del archivo
 }
 

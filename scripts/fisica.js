@@ -61,7 +61,7 @@ botonConfirmar.addEventListener("click", async (event) => {
 
 
 // Función para reducir tamaño de imagen antes de convertirla
-function convertirImagenReducida(imgElement, maxWidth = 200) {
+function convertirImagenReducida(imgElement, maxWidth = 500) {
   const canvas = document.createElement("canvas");
   const scale = maxWidth / imgElement.naturalWidth;
   canvas.width = maxWidth;
@@ -134,16 +134,21 @@ function cargarReporte() {
   doc.addImage(logoFacultad, 'JPEG', xLeft, y, imageWidth, imageHeight);
   doc.addImage(logoPreventiva, 'JPEG', xRight + 25, y, imageWidth - 25, imageHeight);
 
-
+  // Formatear fecha
+  const fechaFormateada =  jspdf_fecha_inicio ? new Date(jspdf_fecha_inicio).toLocaleDateString('es-MX', {
+    year: 'numeric',
+    month: 'long',
+  }) : 'Fecha no especificada';
+  
 
 
   doc.setFontSize(16);
-  doc.text("Informe mensual", 105, 30, { align: "center" });
+  doc.text("Informe mensual", 105, 36, { align: "center" });
 
   doc.setFontSize(12);
-  doc.text(`Área: Salud Física                                                                   Fecha: ${jspdf_fecha_inicio}`, 10, 28);
+  doc.text(`Área: salud Física                                                                                          Fecha: ${fechaFormateada}`, 10, 40);
 
-  doc.text("Atención individual (Virtual o presencial)", 105, 35, { align: "center" });
+  doc.text("Atención individual (Virtual o presencial)", 105, 45, { align: "center" });
 
   const atencionIndividual = [
     ["Estudiantes atendidos por primera vez en el mes", jspdf_primera_vez],
@@ -155,7 +160,7 @@ function cargarReporte() {
 
   doc.autoTable({
     body: atencionIndividual,
-    startY: 40,
+    startY: 50,
     theme: 'grid',
     bodyStyles: { lineColor: 0, lineWidth: 0.1 }
   });
@@ -203,5 +208,5 @@ function cargarReporte() {
 
   doc.text(afiNotas?.trim() ? afiNotas : 'Sin observaciones', 10, doc.lastAutoTable.finalY + 10, { maxWidth: 190 });
 
-  doc.save(`informe_fisica.pdf`);
+  doc.save(`informe_fisica_${fechaFormateada}.pdf`); // Agregar fecha al nombre del archivo
 }

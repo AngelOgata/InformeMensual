@@ -60,7 +60,7 @@ botonConfirmar.addEventListener("click", async (event) => {
 });
 
 // Función para reducir tamaño de imagen antes de convertirla
-function convertirImagenReducida(imgElement, maxWidth = 200) {
+function convertirImagenReducida(imgElement, maxWidth = 500) {
   const canvas = document.createElement("canvas");
   const scale = maxWidth / imgElement.naturalWidth;
   canvas.width = maxWidth;
