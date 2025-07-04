@@ -199,6 +199,22 @@ function inicializarNutricion() {
         'total_asistencia'
     ];
 
+    const camposTotales = [
+        'suma_total_primera_vez',
+        'suma_total_expedientes_primera_vez',
+        'suma_total_estudiantes_subsecuentes',
+        'suma_total_estudiantes_informes',
+        'suma_total_estudiantes_exito',
+
+        //Atencion grupal
+        'suma_total_registros_grupales',
+        'suma_total_asistencias_grupales',
+
+        //AFIS 
+        'suma_total_registros_afis',
+        'suma_total_asistencias_afis'
+    ];
+
     //Imagenes 
 
     const img = document.getElementById("miLogo");
@@ -593,7 +609,105 @@ function inicializarNutricion() {
     } //Fin de generarPDFFisica
 
 
-} //Fin de inicializarNutricion
+    // Generar PDF TOTALES
+    const btnGenerarPDFTotales = document.getElementById("btnGenerarPDFTotales");
+    if (btnGenerarPDFTotales) {
+        btnGenerarPDFTotales.addEventListener("click", (event) => {
+            event.preventDefault();
+            generarPDFTotales();
+        });
+    }
+
+    function generarPDFTotales() {
+        const doc = new jsPDF();
+        const fechain = document.getElementById("fechainicio").value;
+        const fechafin = document.getElementById("fechafin").value;
+        if (!fechain || !fechafin) {
+            alert("Por favor, selecciona ambas fechas.");
+            return;
+        }
+        console.log("Fechas seleccionadas:", fechain, fechafin);
+        //Imagenes
+        const pageWidth = doc.internal.pageSize.getWidth(); // usualmente 210 para A4
+        const imageWidth = 50;
+        const imageHeight = 20;
+        const xLeft = 10;
+        const xCenter = (pageWidth - imageWidth) / 2;
+        const xRight = pageWidth - imageWidth - 10; // Imagen derecha (margen derecho)
+        const y = 5; // Todas a la misma altura (por ejemplo y=10)
+        doc.addImage(logoPassword, 'PNG', xCenter, y, imageWidth, imageHeight);
+        doc.addImage(logoFacultad, 'PNG', xLeft, y, imageWidth, imageHeight);
+        doc.addImage(logoPreventiva, 'PNG', xRight + 25, y, imageWidth - 25, imageHeight);
+        //Array de IDs de campos totales
+        const valoresCamposTotales = obtenerValoresCampos(camposTotales);
+        console.log("Campos totales:", valoresCamposTotales);
+        // Título
+        doc.setFontSize(16);
+        doc.text("Informe Totales por periodo", 105, 35, { align: "center" });
+        // Textos
+        doc.setFontSize(12);
+        doc.text(`Desde: ${fechain}                                      Hasta: ${fechafin}`, 105, 47, { align: "center" });
+        doc.text("Totales de informes", 105, 55, { align: "center" });
+        // Tablas de totales
+        const tablaTotalesAsistenciaIndividual = [
+            ["Número total de estudiantes atendidos por primera vez en el mes:", valoresCamposTotales.suma_total_primera_vez],
+            ["Número total de expedientes realizados de estudiantes de primera vez en el mes:", valoresCamposTotales.suma_total_expedientes_primera_vez],
+            ["Número total de estudiantes atendidos de manera subsecuente:", valoresCamposTotales.suma_total_estudiantes_subsecuentes],
+            ["Total de estudiantes atendidos en informes:", valoresCamposTotales.suma_total_estudiantes_informes],
+            ["Número total de estudiantes con éxito (cumplimiento de recomendaciones y mejoría de salud así como de objetivos)", valoresCamposTotales.suma_total_estudiantes_exito]
+        ];
+
+            //Atención grupal
+
+        const tablaAsistenciaGrupal =  [
+            ["Número total de estudiantes registrados a sesiones grupales:", valoresCamposTotales.suma_total_registros_grupales],
+            ["Número total de estudiantes que asistieron a sesiones grupales:", valoresCamposTotales.suma_total_asistencias_grupales]
+        ];
+
+        //AFIS 
+
+        const tablaAfis = [
+            ["Número total de estudiantes registrados en AFIS:", valoresCamposTotales.suma_total_registros_afis],
+            ["Número total de estudiantes que asistieron a AFIS:", valoresCamposTotales.suma_total_asistencias_afis]
+        ];
+
+        doc.autoTable({
+            body: tablaTotalesAsistenciaIndividual,
+            startY: 57,
+            theme: 'grid',
+            bodyStyles: {
+                lineColor: 0,
+                lineWidth: 0.1,
+            }
+        });
+
+        doc.text("Suma Atención grupal", 105, doc.previousAutoTable.finalY + 5, { align: "center" });
+        doc.autoTable({
+            body: tablaAsistenciaGrupal,
+            startY: doc.previousAutoTable.finalY + 7, // Continuar después de la tabla anterior
+            theme: 'grid',
+            bodyStyles: {
+                lineColor: 0,
+                lineWidth: 0.1,
+            }
+        });
+
+        doc.text("Suma Recuento total de AFIS", 105, doc.previousAutoTable.finalY + 5, { align: "center" });
+        doc.autoTable({
+            body: tablaAfis,
+            startY: doc.previousAutoTable.finalY + 7, 
+            theme: 'grid',
+            bodyStyles: {
+                lineColor: 0,
+                lineWidth: 0.1,
+            }
+        });
 
 
+
+        doc.save("informe_totales.pdf");
+
+    } //Fin de generarPDFTotales
+
+}//Fin de inicializarNutricion
 
