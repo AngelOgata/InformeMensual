@@ -14,7 +14,11 @@ if (empty($_POST['fecha'])) {
     exit;
 }
 
-if (empty($_POST['fisica_primera_vez']) || empty($_POST['fisica_expedientes_pvez']) || empty($_POST['fisica_total_est'])) {
+if (
+    !isset($_POST['fisica_primera_vez']) || $_POST['fisica_primera_vez'] === 0 ||
+    !isset($_POST['fisica_expedientes_pvez']) || $_POST['fisica_expedientes_pvez'] === 0 ||
+    !isset($_POST['fisica_total_est']) || $_POST['fisica_total_est'] === 0
+) {
     echo json_encode(["success" => false, "message" => "Verifica correctamente los datos que estás enviando."]);
     exit;
 }

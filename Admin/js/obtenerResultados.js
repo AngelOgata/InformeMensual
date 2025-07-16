@@ -217,31 +217,22 @@ function inicializarNutricion() {
 
     //Imagenes 
 
-    const img = document.getElementById("miLogo");
-    const canvas = document.createElement("canvas");
-    canvas.width = img.naturalWidth;   // usa naturalWidth para la imagen original
-    canvas.height = img.naturalHeight; // usa naturalHeight para la imagen original
-    const ctx = canvas.getContext("2d");
-    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    const logoPassword = canvas.toDataURL("image/png"); // aquí obtienes el base64
+    // Función para reducir tamaño de imagen antes de convertirla
+function convertirImagenReducida(imgElement, maxWidth = 500) {
+  const canvas = document.createElement("canvas");
+  const scale = maxWidth / imgElement.naturalWidth;
+  canvas.width = maxWidth;
+  canvas.height = imgElement.naturalHeight * scale;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(imgElement, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL("image/png", 0.7); // 70% calidad
+}
 
-    //Logo facultad
-    const imgFacultad = document.getElementById("miLogoFacultad");
-    const canvasFacultad = document.createElement("canvas");
-    canvasFacultad.width = imgFacultad.naturalWidth;
-    canvasFacultad.height = imgFacultad.naturalHeight;
-    const ctxFacultad = canvasFacultad.getContext("2d");
-    ctxFacultad.drawImage(imgFacultad, 0, 0);
-    const logoFacultad = canvasFacultad.toDataURL("image/png");
+// Convertir logos a base64 reducido
+const logoPassword = convertirImagenReducida(document.getElementById("miLogo"));
+const logoFacultad = convertirImagenReducida(document.getElementById("miLogoFacultad"));
+const logoPreventiva = convertirImagenReducida(document.getElementById("miLogoPreventiva"));
 
-    //Logo preventiva
-    const imgPreventiva = document.getElementById("miLogoPreventiva");
-    const canvasPreventiva = document.createElement("canvas");
-    canvasPreventiva.width = imgPreventiva.naturalWidth;
-    canvasPreventiva.height = imgPreventiva.naturalHeight;
-    const ctxPreventiva = canvasPreventiva.getContext("2d");
-    ctxPreventiva.drawImage(imgPreventiva, 0, 0);
-    const logoPreventiva = canvasPreventiva.toDataURL("image/png");
 
 
     //Btn para generar PDF de médica
