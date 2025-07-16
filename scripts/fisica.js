@@ -1,5 +1,3 @@
-// fisica.js
-
 function mostrarExito(texto) {
   return Swal.fire({
     title: 'Éxito',
@@ -11,10 +9,10 @@ function mostrarExito(texto) {
 
 function mostrarError(texto) {
   return Swal.fire({
-    title: 'Error',
+    title: 'Campos incompletos',
     text: texto,
-    icon: 'error',
-    confirmButtonText: 'OK',
+    icon: 'warning',
+    confirmButtonText: 'Entendido',
   });
 }
 
@@ -22,17 +20,48 @@ function mostrarConfirmacion(texto) {
   return Swal.fire({
     title: '¿Los datos enviados son correctos?',
     text: texto,
-    icon: 'warning',
+    icon: 'question',
     showCancelButton: true,
     confirmButtonText: 'Sí, continuar',
     cancelButtonText: 'Cancelar',
   });
 }
 
+function validarSeccionesObligatorias() {
+  const camposObligatorios = [
+    'fisica_primera_vez',
+    'fisica_expedientes_pvez',
+    'fisica_subsecuentes',
+    'fisica_estudiantes_exito',
+    'fisica_total_est',
+
+    'suma_pruebas_fisicas',
+    'fisica_flexibilidad',
+    'fisica_fuerza_muscular',
+    'fisica_resistencia_fisica',
+
+    'fisica_registro_sg',
+    'fisica_asistencia_sg'
+  ];
+
+  for (const id of camposObligatorios) {
+    const campo = document.getElementById(id);
+    if (!campo || campo.value.trim() === '') {
+      return false;
+    }
+  }
+  return true;
+}
+
 const botonConfirmar = document.getElementById('btn-confirmar');
 
 botonConfirmar.addEventListener("click", async (event) => {
   event.preventDefault();
+
+  if (!validarSeccionesObligatorias()) {
+    await mostrarError("Por favor, completa todos los campos de Atención Individual, Pruebas Físicas y Atención Grupal. Si no hay datos que rellenar, escribe 0.");
+    return;
+  }
 
   const resultado = await mostrarConfirmacion("Verifica la información antes de continuar.");
   if (!resultado.isConfirmed) return;
@@ -59,8 +88,6 @@ botonConfirmar.addEventListener("click", async (event) => {
   }
 });
 
-
-// Función para reducir tamaño de imagen antes de convertirla
 function convertirImagenReducida(imgElement, maxWidth = 500) {
   const canvas = document.createElement("canvas");
   const scale = maxWidth / imgElement.naturalWidth;
@@ -68,15 +95,12 @@ function convertirImagenReducida(imgElement, maxWidth = 500) {
   canvas.height = imgElement.naturalHeight * scale;
   const ctx = canvas.getContext("2d");
   ctx.drawImage(imgElement, 0, 0, canvas.width, canvas.height);
-  return canvas.toDataURL("image/png", 0.7); // 70% calidad
+  return canvas.toDataURL("image/png", 0.7);
 }
 
-// Convertir logos a base64 reducido
 const logoPassword = convertirImagenReducida(document.getElementById("miLogo"));
 const logoFacultad = convertirImagenReducida(document.getElementById("miLogoFacultad"));
 const logoPreventiva = convertirImagenReducida(document.getElementById("miLogoPreventiva"));
-
-
 
 function cargarReporte() {
   const getValue = (id, def = 0) => {
@@ -116,12 +140,9 @@ function cargarReporte() {
     });
   }
 
-  console.log("recorrerAfis:", recorrerAfis);
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF();
 
-
-// Imagenes
   const pageWidth = doc.internal.pageSize.getWidth();
   const imageWidth = 50;
   const imageHeight = 20;
@@ -130,25 +151,17 @@ function cargarReporte() {
   const xRight = pageWidth - imageWidth - 10;
   const y = 5;
 
-  doc.addImage  (logoPassword, 'JPEG', xCenter, y, imageWidth, imageHeight);
+  doc.addImage(logoPassword, 'JPEG', xCenter, y, imageWidth, imageHeight);
   doc.addImage(logoFacultad, 'JPEG', xLeft, y, imageWidth, imageHeight);
   doc.addImage(logoPreventiva, 'JPEG', xRight + 25, y, imageWidth - 25, imageHeight);
 
-  //Para formatear la fecha, pusimos el día 5 porque JS utiliza UTC y nosotros en México usamos UTC-6
-
-  console.log("jspdf_fecha_inicio:", jspdf_fecha_inicio.value);
-  // Supongamos que jspdf_fecha = "2025-07"
-const fechaMesInput = jspdf_fecha_inicio + '-05'; // "2025-07-05"
-const fechaFormateada = jspdf_fecha_inicio
-  ? new Date(fechaMesInput).toLocaleDateString('es-MX', {
-      year: 'numeric',
-      month: 'long'
-    })
-  : 'Fecha no especificada';
-
-  console.log("fechaFormateada:", fechaFormateada.valueOf);
-
-// Resultado: "julio de 2025"
+  const fechaMesInput = jspdf_fecha_inicio + '-05';
+  const fechaFormateada = jspdf_fecha_inicio
+    ? new Date(fechaMesInput).toLocaleDateString('es-MX', {
+        year: 'numeric',
+        month: 'long'
+      })
+    : 'Fecha no especificada';
 
   doc.setFontSize(16);
   doc.text("Informe mensual", 105, 36, { align: "center" });
@@ -216,5 +229,5 @@ const fechaFormateada = jspdf_fecha_inicio
 
   doc.text(afiNotas?.trim() ? afiNotas : 'Sin observaciones', 10, doc.lastAutoTable.finalY + 10, { maxWidth: 190 });
 
-  doc.save(`informe_fisica_${fechaFormateada}.pdf`); // Agregar fecha al nombre del archivo
+  doc.save(`informe_fisica_${fechaFormateada}.pdf`);
 }
