@@ -421,8 +421,14 @@ const logoPreventiva = convertirImagenReducida(document.getElementById("miLogoPr
     function generarPDFNutricion() {
         const { jsPDF } = window.jspdf; // Si no lo ponemos no nos lo detecta en el dom de la página de admin
         const doc = new jsPDF();
-        const fechain = document.getElementById("fechainicio").value;
-        const fechafin = document.getElementById("fechafin").value;
+        let fechain = document.getElementById("fechainicio").value;
+        let fechafin = document.getElementById("fechafin").value;
+
+        //Cambiar formato a fechain y fechafin
+        fechain = fechain.split("-").reverse().join("-");
+        fechafin = fechafin.split("-").reverse().join("-");
+
+        // Validar fechas
         if (!fechain || !fechafin) {
             alert("Por favor, selecciona ambas fechas.");
             return;
@@ -495,7 +501,9 @@ const logoPreventiva = convertirImagenReducida(document.getElementById("miLogoPr
                 lineWidth: 0.1,
             }
         });
-        doc.save("informe_nutricion.pdf");
+        // Añadir fechas al nombre del archivo
+        const nombreArchivo = `informe_nutricion_${fechain}_a_${fechafin}.pdf`;
+        doc.save(nombreArchivo);
     }
 
     //Generar PDF de física
