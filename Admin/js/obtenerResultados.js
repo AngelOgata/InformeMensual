@@ -85,10 +85,43 @@ function inicializarNutricion() {
         const fechain = document.getElementById("fechainicio").value;
         const fechafin = document.getElementById("fechafin").value;
 
-        if (!fechain || !fechafin) {
+       /* if (!fechain || !fechafin) {
             alert("Por favor, selecciona ambas fechas.");
             return;
         }
+*/
+
+ if (!fechain || !fechafin) {
+    Swal.fire({
+        icon: 'warning',
+        title: 'Faltan fechas',
+        text: 'Por favor, selecciona ambas fechas antes de generar el reporte.',
+        confirmButtonText: 'Ok',
+        showClass: {
+            popup: 'animate__animated animate__fadeInDown'
+        },
+        hideClass: {
+            popup: 'animate__animated animate__fadeOutUp'
+        }
+    });
+    return;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         await cargarInformeNutricion(fechain, fechafin);
     });
@@ -241,7 +274,27 @@ const logoPreventiva = convertirImagenReducida(document.getElementById("miLogoPr
     if (btnGenerarPDFMedica) {
         btnGenerarPDFMedica.addEventListener("click", (event) => {
             event.preventDefault();
-            generarPDFMedica();
+
+        Swal.fire({
+    title: '¿Deseas descargar el reporte?',
+    icon: 'question',
+    showCancelButton: true,
+    confirmButtonText: 'Sí, descargar',
+    cancelButtonText: 'Cancelar',
+    showClass: {
+        popup: 'animate__animated animate__fadeIn'
+    },
+    hideClass: {
+        popup: 'animate__animated animate__fadeOut'
+    }
+}).then((result) => {
+    if (result.isConfirmed) {
+        // Aquí llamas a la función de generación de PDF
+            generarPDFMedica(); // <- sustituye por la función real: generarPDFMedica(), generarPDFNutricion(), etc.
+    }
+});
+
+
         });
     } else {
         console.error("El botón btnGenerarPDFMedica no se encontró en el DOM.");
@@ -253,10 +306,27 @@ const logoPreventiva = convertirImagenReducida(document.getElementById("miLogoPr
         const fechain = document.getElementById("fechainicio").value;
         const fechafin = document.getElementById("fechafin").value;
 
-        if (!fechain || !fechafin) {
-            alert("Por favor, selecciona ambas fechas.");
-            return;
+    //    if (!fechain || !fechafin) {
+      //      alert("Por favor, selecciona ambas fechas.");
+        //    return;
+        //}
+
+
+  if (!fechain || !fechafin) {
+    Swal.fire({
+        icon: 'warning',
+        title: 'Faltan fechas',
+        text: 'Por favor, selecciona ambas fechas antes de generar el reporte.',
+        confirmButtonText: 'Ok',
+        showClass: {
+            popup: 'animate__animated animate__fadeInDown'
+        },
+        hideClass: {
+            popup: 'animate__animated animate__fadeOutUp'
         }
+    });
+    return;
+}
 
         console.log("Fechas seleccionadas:", fechain, fechafin);
 
@@ -421,18 +491,33 @@ const logoPreventiva = convertirImagenReducida(document.getElementById("miLogoPr
     function generarPDFNutricion() {
         const { jsPDF } = window.jspdf; // Si no lo ponemos no nos lo detecta en el dom de la página de admin
         const doc = new jsPDF();
-        let fechain = document.getElementById("fechainicio").value;
-        let fechafin = document.getElementById("fechafin").value;
+        const fechain = document.getElementById("fechainicio").value;
+        const fechafin = document.getElementById("fechafin").value;
+        
+   //     if (!fechain || !fechafin) {
+     //       alert("Por favor, selecciona ambas fechas.");
+      //      return;
+       // }
 
-        //Cambiar formato a fechain y fechafin
-        fechain = fechain.split("-").reverse().join("-");
-        fechafin = fechafin.split("-").reverse().join("-");
+Swal.fire({
+    title: '¿Deseas descargar el reporte?',
+    icon: 'question',
+    showCancelButton: true,
+    confirmButtonText: 'Sí, descargar',
+    cancelButtonText: 'Cancelar',
+    showClass: {
+        popup: 'animate__animated animate__fadeIn'
+    },
+    hideClass: {
+        popup: 'animate__animated animate__fadeOut'
+    }
+}).then((result) => {
+    if (result.isConfirmed) {
+        // Aquí llamas a la función de generación de PDF
+        generarPDF(); // <- sustituye por la función real: generarPDFMedica(), generarPDFNutricion(), etc.
+    }
+});
 
-        // Validar fechas
-        if (!fechain || !fechafin) {
-            alert("Por favor, selecciona ambas fechas.");
-            return;
-        }
         console.log("Fechas seleccionadas:", fechain, fechafin);
         //Imagenes
         const pageWidth = doc.internal.pageSize.getWidth(); // usualmente 210 para A4
@@ -501,9 +586,7 @@ const logoPreventiva = convertirImagenReducida(document.getElementById("miLogoPr
                 lineWidth: 0.1,
             }
         });
-        // Añadir fechas al nombre del archivo
-        const nombreArchivo = `informe_nutricion_${fechain}_a_${fechafin}.pdf`;
-        doc.save(nombreArchivo);
+        doc.save("informe_nutricion.pdf");
     }
 
     //Generar PDF de física
@@ -524,10 +607,30 @@ const logoPreventiva = convertirImagenReducida(document.getElementById("miLogoPr
         const doc = new jsPDF();
         const fechain = document.getElementById("fechainicio").value;
         const fechafin = document.getElementById("fechafin").value;
-        if (!fechain || !fechafin) {
-            alert("Por favor, selecciona ambas fechas.");
-            return;
-        }
+
+       if (!fechain || !fechafin) {
+           alert("Por favor, selecciona ambas fechas.");
+           return;
+       }
+
+Swal.fire({
+    title: '¿Deseas descargar el reporte?',
+    icon: 'question',
+    showCancelButton: true,
+    confirmButtonText: 'Sí, descargar',
+    cancelButtonText: 'Cancelar',
+    showClass: {
+        popup: 'animate__animated animate__fadeIn'
+    },
+    hideClass: {
+        popup: 'animate__animated animate__fadeOut'
+    }
+}).then((result) => {
+    if (result.isConfirmed) {
+        // Aquí llamas a la función de generación de PDF
+        generarPDF(); // <- sustituye por la función real: generarPDFMedica(), generarPDFNutricion(), etc.
+    }
+});
         console.log("Fechas seleccionadas:", fechain, fechafin);
         //Imagenes
         const pageWidth = doc.internal.pageSize.getWidth(); // usualmente 210 para A4
