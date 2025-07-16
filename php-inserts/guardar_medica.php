@@ -15,9 +15,9 @@ if (empty($_POST['fecha'])) {
 }
 
 if (
-    !isset($_POST['medica_primera_vez']) || $_POST['medica_primera_vez'] === 0 ||
-    !isset($_POST['medica_expedientes_pvez']) || $_POST['medica_expedientes_pvez'] === 0 ||
-    !isset($_POST['medica_total_estudiantes']) || $_POST['medica_total_estudiantes'] === 0
+    !isset($_POST['medica_primera_vez']) || $_POST['medica_primera_vez'] === '' ||
+    !isset($_POST['medica_expedientes_pvez']) || $_POST['medica_expedientes_pvez'] === '' ||
+    !isset($_POST['medica_total_estudiantes']) || $_POST['medica_total_estudiantes'] === ''
 ) {
     echo json_encode(["success" => false, "message" => "Verifica correctamente los datos que estás enviando."]);
     exit;
