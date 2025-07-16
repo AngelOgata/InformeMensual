@@ -1,4 +1,5 @@
 // scripts/nutricion.js
+
 function mostrarExito(texto) {
   return Swal.fire({
     title: 'Éxito',
@@ -10,10 +11,10 @@ function mostrarExito(texto) {
 
 function mostrarError(texto) {
   return Swal.fire({
-    title: 'Error',
+    title: 'Campos incompletos',
     text: texto,
-    icon: 'error',
-    confirmButtonText: 'OK',
+    icon: 'warning',
+    confirmButtonText: 'Entendido',
   });
 }
 
@@ -21,11 +22,32 @@ function mostrarConfirmacion(texto) {
   return Swal.fire({
     title: '¿Los datos enviados son correctos?',
     text: texto,
-    icon: 'warning',
+    icon: 'question',
     showCancelButton: true,
     confirmButtonText: 'Sí, continuar',
     cancelButtonText: 'Cancelar',
   });
+}
+
+// Validar campos obligatorios de Atención Individual y Grupal
+function validarCamposNutricion() {
+  const camposObligatorios = [
+    'primera_vez',
+    'expedientes',
+    'subs_estudiantes',
+    'total_est',
+    'nutricion_estudiantes_exito',
+    'reg_grupal',
+    'asist_grupal'
+  ];
+
+  for (const id of camposObligatorios) {
+    const campo = document.getElementById(id);
+    if (!campo || campo.value.trim() === '') {
+      return false;
+    }
+  }
+  return true;
 }
 
 const botonConfirmar = document.getElementById('btn-confirmar');
@@ -33,7 +55,12 @@ const botonConfirmar = document.getElementById('btn-confirmar');
 botonConfirmar.addEventListener("click", async (event) => {
   event.preventDefault();
 
-  const resultado = await mostrarConfirmacion("Verifica la información antes de continuar.");
+  if (!validarCamposNutricion()) {
+    await mostrarError("Por favor, completa todos los campos de Atención Individual y Grupal. Si no hay datos que registrar, escribe 0.");
+    return;
+  }
+
+  const resultado = await mostrarConfirmacion("Verifica que la información capturada sea correcta antes de continuar.");
   if (!resultado.isConfirmed) return;
 
   const form = document.getElementById("form-nutricion");
@@ -66,15 +93,13 @@ function convertirImagenReducida(imgElement, maxWidth = 500) {
   canvas.height = imgElement.naturalHeight * scale;
   const ctx = canvas.getContext("2d");
   ctx.drawImage(imgElement, 0, 0, canvas.width, canvas.height);
-  return canvas.toDataURL("image/png", 0.7); // 70% calidad
+  return canvas.toDataURL("image/png", 0.7);
 }
 
 // Convertir logos a base64 reducido
 const logoPassword = convertirImagenReducida(document.getElementById("miLogo"));
 const logoFacultad = convertirImagenReducida(document.getElementById("miLogoFacultad"));
 const logoPreventiva = convertirImagenReducida(document.getElementById("miLogoPreventiva"));
-
-
 
 function cargarReporte() {
   const getValue = (id, def = 0) => {
@@ -88,10 +113,8 @@ function cargarReporte() {
   const jspdf_subs_estudiantes = getValue('subs_estudiantes');
   const jspdf_total_est = getValue('total_est');
   const jspdf_exito = getValue('nutricion_estudiantes_exito');
-
   const jspdf_grupal_reg = getValue('reg_grupal');
   const jspdf_grupal_asist = getValue('asist_grupal');
-
   const afiNotas = document.getElementById('afi_notas')?.value || 'Sin observaciones';
 
   const fechas = document.getElementsByName("afi_fecha[]");
@@ -112,19 +135,14 @@ function cargarReporte() {
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF();
 
+  const fechaMesInput = jspdf_fecha + '-05';
+  const fechaFormateada = jspdf_fecha
+    ? new Date(fechaMesInput).toLocaleDateString('es-MX', {
+        year: 'numeric',
+        month: 'long'
+      })
+    : 'Fecha no especificada';
 
- // Supongamos que jspdf_fecha = "2025-07"
-const fechaMesInput = jspdf_fecha + '-05'; // "2025-07-01"
-const fechaFormateada = jspdf_fecha
-  ? new Date(fechaMesInput).toLocaleDateString('es-MX', {
-      year: 'numeric',
-      month: 'long'
-    })
-  : 'Fecha no especificada';
-
-// Resultado: "julio de 2025"
-
-  // Agregar encabezados con logos
   const pageWidth = doc.internal.pageSize.getWidth();
   const imageWidth = 50;
   const imageHeight = 20;
@@ -137,15 +155,13 @@ const fechaFormateada = jspdf_fecha
   doc.addImage(logoFacultad, 'JPEG', xLeft, y, imageWidth, imageHeight);
   doc.addImage(logoPreventiva, 'JPEG', xRight + 25, y, imageWidth - 25, imageHeight);
 
-
   doc.setFontSize(16);
   doc.text("Informe mensual", 105, 36, { align: "center" });
 
   doc.setFontSize(12);
-  doc.text(`Área: salud Nutricional                                                                                       Fecha: ${fechaFormateada}`, 10, 40);
+  doc.text(`Área: Salud Nutricional                                                                                       Fecha: ${fechaFormateada}`, 10, 40);
 
   doc.text("Atención individual (Virtual o presencial)", 105, 47, { align: "center" });
-
   const atencionIndividual = [
     ["Número de estudiantes atendidos por primera vez en el mes.", jspdf_primera_vez],
     ["Número de expedientes realizados de estudiantes de primera vez en el mes.", jspdf_expedientes],
@@ -158,10 +174,7 @@ const fechaFormateada = jspdf_fecha
     body: atencionIndividual,
     startY: 48,
     theme: 'grid',
-    bodyStyles: {
-      lineColor: 0,
-      lineWidth: 0.1
-    }
+    bodyStyles: { lineColor: 0, lineWidth: 0.1 }
   });
 
   doc.text("Atención Grupal (Virtual o presencial)", 105, doc.lastAutoTable.finalY + 10, { align: "center" });
@@ -174,18 +187,15 @@ const fechaFormateada = jspdf_fecha
     body: atencionGrupal,
     startY: doc.lastAutoTable.finalY + 12,
     theme: 'grid',
-    bodyStyles: {
-      lineColor: 0,
-      lineWidth: 0.1
-    }
+    bodyStyles: { lineColor: 0, lineWidth: 0.1 }
   });
 
   doc.text("Registra tus AFIS", 105, doc.lastAutoTable.finalY + 10, { align: "center" });
   doc.autoTable({
     head: [["Fecha", "Nombre", "Registrados", "Asistentes"]],
+    body: recorrerAfis.map(afi => [afi.fecha, afi.nombre, afi.registrados, afi.asistentes]),
     startY: doc.lastAutoTable.finalY + 12,
     theme: 'grid',
-    body: recorrerAfis.map(afi => [afi.fecha, afi.nombre, afi.registrados, afi.asistentes]),
     headStyles: {
       fillColor: 255,
       textColor: 0,
@@ -194,14 +204,10 @@ const fechaFormateada = jspdf_fecha
       lineColor: 0,
       lineWidth: 0.1
     },
-    bodyStyles: {
-      lineColor: 0,
-      lineWidth: 0.1
-    }
+    bodyStyles: { lineColor: 0, lineWidth: 0.1 }
   });
 
   doc.text(afiNotas.trim() ? afiNotas : 'Sin observaciones', 10, doc.lastAutoTable.finalY + 10, { maxWidth: 190 });
 
-  doc.save(`informe_nutricion_${fechaFormateada}.pdf`); // Agregar fecha al nombre del archivo
+  doc.save(`informe_nutricion_${fechaFormateada}.pdf`);
 }
-
