@@ -14,11 +14,14 @@ if (empty($_POST['fecha'])) {
     exit;
 }
 
-if (empty($_POST['primera_vez']) || empty($_POST['expedientes']) || empty($_POST['total_est'])) {
+if (
+    !isset($_POST['primera_vez']) || $_POST['primera_vez'] === '' ||
+    !isset($_POST['expedientes']) || $_POST['expedientes'] === '' ||
+    !isset($_POST['total_est']) || $_POST['total_est'] === ''
+) {
     echo json_encode(["success" => false, "message" => "Verifica correctamente los datos que estás enviando."]);
     exit;
 }
-
 $campos = [
     'fecha',
     'primera_vez',
