@@ -109,7 +109,7 @@ button {
   display: block;              /* Centra el botón en el contenedor */
   margin: 2em auto 0 auto;     /* Espaciado arriba (2em), centrado horizontalmente */
   padding: 12px 25px;          /* Aumenté un poco el padding para un mejor toque */
-  color: #fff;
+  color: #ffffff;
   border: none;
   border-radius: 8px;          /* Esquinas más redondeadas */
   cursor: pointer;
@@ -118,7 +118,18 @@ button {
   text-align: center;
   box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Sombra para dar profundidad */
 }
-
+#btnGenerarPDFNutricion {
+background-color: #45a049;
+}
+#btnGenerarPDFFisica{
+background-color: #f5883e;
+}
+#btnGenerarPDFMedica{
+background-color: #149a9a;
+}
+#btnGenerarPDFTotales{
+background-color: #d32222;
+}
 
 h1{
          text-align: center;

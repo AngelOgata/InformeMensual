@@ -109,7 +109,7 @@ button {
   display: block;              /* Centra el botón en el contenedor */
   margin: 2em auto 0 auto;     /* Espaciado arriba (2em), centrado horizontalmente */
   padding: 12px 25px;          /* Aumenté un poco el padding para un mejor toque */
-  color: #fff;
+  color: #4cc62a;
   border: none;
   border-radius: 8px;          /* Esquinas más redondeadas */
   cursor: pointer;
