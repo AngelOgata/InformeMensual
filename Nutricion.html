@@ -77,6 +77,8 @@
           <input type="number" name="total_est" id="total_est">
         </td>
     </tr>
+
+
     <tr>
         <td>
           <label for="nutricion_estudiantes_exito">Número de estudiantes con éxito (cumplimiento de recomendaciones y mejoría de salud, así como de objetivos).</label>
@@ -87,7 +89,57 @@
         </td>
 
     </tr>
+
+    
+      <tr>
+        <td>
+        <label for="total_sesiones">Número total de sesiones brindadas a los estudiantes en el mes. </label>
+        </td>
+        <td>
+          <input type="number" name="total_sesiones" id="total_sesiones">
+        </td>
+    </tr>
   </table>
+
+
+  <h2>Pruebas InBody realizadas a los estudiantes.</h2>
+<table border="1" cellpadding="8" cellspacing="0">
+  <tr>
+    <td><strong>Pruebas totales:</strong></td>
+    <td colspan="2"><input type="number" name="inbody_pruebas_totales" id="inbody_pruebas_totales"></td>
+  </tr>
+  <tr>
+    <td rowspan="5"><strong>Tipo de resultado:</strong></td>
+    <td><label for="tipo_obeso_sarcopenico">Obeso sarcopenico</label></td>
+    <td><input type="number" name="tipo_obeso_sarcopenico" id="tipo_obeso_sarcopenico"></td>
+  </tr>
+  <tr>
+    <td><label for="tipo_obeso">Obeso</label></td>
+    <td><input type="number" name="tipo_obeso" id="tipo_obeso"></td>
+  </tr>
+    <tr>
+    <td>
+      <label for="tipo_atletico">Atletico</label>
+    </td>
+    <td>
+      <input type="number" name="tipo_atletico" id="tipo_atletico">
+    </td>
+  </tr>
+  <tr>
+    <td><label for="tipo_equilibrado">Equilibrado</label></td>
+    <td><input type="number" name="tipo_equilibrado" id="tipo_equilibrado"></td>
+  </tr>
+
+  <tr>
+    <td>
+      <label for="tipo_otro">Otros</label>
+    </td>
+    <td>
+      <input type="number" name="tipo_otro" id="tipo_otro">
+    </td>
+  </tr>
+</table>
+
 
   <h2>Atención Grupal(Virtual o presencial)</h2>
   <table>

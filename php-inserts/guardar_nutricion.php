@@ -29,6 +29,13 @@ $campos = [
     'subs_estudiantes',
     'total_est',
     'nutricion_estudiantes_exito',
+    'total_sesiones',
+    'inbody_pruebas_totales',
+    'tipo_obeso_sarcopenico',
+    'tipo_obeso',
+    'tipo_atletico',
+    'tipo_equilibrado',
+    'tipo_otro',
     'reg_grupal',
     'asist_grupal',
     'afi_calificados',
@@ -53,13 +60,14 @@ try {
     $stmt->execute($valores);
     $informe_id = $pdo->lastInsertId();
 } catch (PDOException $e) {
-    if ($e->getCode() == 23000) {
-        echo json_encode(["success" => false, "message" => "Ya existe un informe con esa fecha."]);
-    } else {
-        echo json_encode(["success" => false, "message" => "Error al guardar el informe de nutrición."]);
-    }
+    echo json_encode([
+        "success" => false,
+        "message" => "Error al guardar el informe de nutrición: " . $e->getMessage(),
+        "valores" => $valores
+    ]);
     exit;
 }
+
 
 try {
     $afi_fechas = $_POST['afi_fecha'] ?? [];
