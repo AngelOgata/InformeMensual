@@ -108,6 +108,44 @@
     </tr>
   </table>
 
+   <h2>Pruebas InBody realizadas a los estudiantes.</h2>
+<table cellpadding="8" cellspacing="0">
+  <tr>
+    <td><strong>Pruebas totales:</strong></td>
+    <td colspan="2"><input type="number" name="inbody_pruebas_totales" id="inbody_pruebas_totales"></td>
+  </tr>
+  <tr>
+    <td rowspan="5"><strong>Tipo de resultado:</strong></td>
+    <td><label for="tipo_obeso_sarcopenico">Obeso sarcopenico</label></td>
+    <td><input type="number" name="tipo_obeso_sarcopenico" id="tipo_obeso_sarcopenico"></td>
+  </tr>
+  <tr>
+    <td><label for="tipo_obeso">Obeso</label></td>
+    <td><input type="number" name="tipo_obeso" id="tipo_obeso"></td>
+  </tr>
+    <tr>
+    <td>
+      <label for="tipo_atletico">Atletico</label>
+    </td>
+    <td>
+      <input type="number" name="tipo_atletico" id="tipo_atletico">
+    </td>
+  </tr>
+  <tr>
+    <td><label for="tipo_equilibrado">Equilibrado</label></td>
+    <td><input type="number" name="tipo_equilibrado" id="tipo_equilibrado"></td>
+  </tr>
+
+  <tr>
+    <td>
+      <label for="tipo_otro">Otros</label>
+    </td>
+    <td>
+      <input type="number" name="tipo_otro" id="tipo_otro">
+    </td>
+  </tr>
+</table>
+
   <h2>Atención Grupal(Virtual o presencial)</h2>
   <table>
   <tr>
