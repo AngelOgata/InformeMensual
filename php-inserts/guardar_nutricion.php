@@ -38,7 +38,6 @@ $campos = [
     'tipo_otro',
     'reg_grupal',
     'asist_grupal',
-    'afi_calificados',
     'afi_notas'
 ];
 

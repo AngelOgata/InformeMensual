@@ -113,6 +113,15 @@ function cargarReporte() {
   const jspdf_subs_estudiantes = getValue('subs_estudiantes');
   const jspdf_total_est = getValue('total_est');
   const jspdf_exito = getValue('nutricion_estudiantes_exito');
+  const jspdf_total_sesiones = getValue('total_sesiones'); //NUEVO CAMPO
+  //NUEVOS CAMPOS
+  const jspdf_inbody_pruebas_totales = getValue('inbody_pruebas_totales');
+  const jspdf_tipo_obeso_sarcopenico = getValue('tipo_obeso_sarcopenico');
+  const jspdf_tipo_obeso = getValue('tipo_obeso');
+  const jspdf_tipo_atletico = getValue('tipo_atletico');
+  const jspdf_tipo_equilibrado = getValue('tipo_equilibrado');
+  const jspdf_tipo_otro = getValue('tipo_otro');
+  //Hasta aquí los nuevos campos
   const jspdf_grupal_reg = getValue('reg_grupal');
   const jspdf_grupal_asist = getValue('asist_grupal');
   const afiNotas = document.getElementById('afi_notas')?.value || 'Sin observaciones';
@@ -168,14 +177,46 @@ function cargarReporte() {
     ["Número de estudiantes atendidos de manera subsecuente.", jspdf_subs_estudiantes],
     ["Total de estudiantes atendidos.", jspdf_total_est],
     ["Número de estudiantes con éxito (cumplimiento de recomendaciones y mejoría de salud así como de objetivos)", jspdf_exito],
+    ["Total de sesiones realizadas en el mes", jspdf_total_sesiones], //NUEVO CAMPO
   ];
-
-  doc.autoTable({
+    doc.autoTable({
     body: atencionIndividual,
     startY: 48,
     theme: 'grid',
     bodyStyles: { lineColor: 0, lineWidth: 0.1 }
   });
+
+  //NUEVOS CAMPOS
+  
+// Título centrado
+doc.text("Pruebas InBody realizadas a los estudiantes:", 105, doc.lastAutoTable.finalY + 10, { align: "center" });
+
+// Construcción de la tabla tipo COVID/INFLUENZA pero con datos de InBody
+const resumenInbody = [
+  // Primer bloque: Puntos Totales
+  [{ content: "Puntos Totales:", colspan: 1 }, "Pruebas totales", jspdf_inbody_pruebas_totales],
+
+  // Segundo bloque: Tipos de resultado con encabezado agrupado
+  [{ content: "Tipo de resultado:", rowSpan: 5 }, "Tipo Obeso Sarcopénico", jspdf_tipo_obeso_sarcopenico],
+  ["Tipo Obeso", jspdf_tipo_obeso],
+  ["Tipo Atlético", jspdf_tipo_atletico],
+  ["Tipo Equilibrado", jspdf_tipo_equilibrado],
+  ["Tipo Otro", jspdf_tipo_otro],
+];
+
+// Renderizar la tabla con el mismo estilo visual
+doc.autoTable({
+  body: resumenInbody,
+  startY: doc.lastAutoTable.finalY + 12,
+  theme: 'grid',
+  bodyStyles: {
+    lineColor: 0,
+    lineWidth: 0.1
+  }
+});
+
+  //HASTA AQUÍ LOS NUEVOS CAMPOS
+
 
   doc.text("Atención Grupal (Virtual o presencial)", 105, doc.lastAutoTable.finalY + 10, { align: "center" });
   const atencionGrupal = [
