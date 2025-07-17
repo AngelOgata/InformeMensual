@@ -480,26 +480,8 @@ const logoPreventiva = convertirImagenReducida(document.getElementById("miLogoPr
     if (btnGenerarPDFNutricion) {
         btnGenerarPDFNutricion.addEventListener("click", (event) => {
             event.preventDefault();
-            generarPDFNutricion();
-        });
-    }
-    else {
-        console.error("El botón btnGenerarPDFNutricion no se encontró en el DOM.");
-    }
 
-    // Función para generar el PDF de nutrición
-    function generarPDFNutricion() {
-        const { jsPDF } = window.jspdf; // Si no lo ponemos no nos lo detecta en el dom de la página de admin
-        const doc = new jsPDF();
-        const fechain = document.getElementById("fechainicio").value;
-        const fechafin = document.getElementById("fechafin").value;
-        
-   //     if (!fechain || !fechafin) {
-     //       alert("Por favor, selecciona ambas fechas.");
-      //      return;
-       // }
-
-Swal.fire({
+        Swal.fire({
     title: '¿Deseas descargar el reporte?',
     icon: 'question',
     showCancelButton: true,
@@ -514,9 +496,43 @@ Swal.fire({
 }).then((result) => {
     if (result.isConfirmed) {
         // Aquí llamas a la función de generación de PDF
-        generarPDF(); // <- sustituye por la función real: generarPDFMedica(), generarPDFNutricion(), etc.
+            generarPDFNutricion(); // <- sustituye por la función real: generarPDFMedica(), generarPDFNutricion(), etc.
     }
 });
+
+
+        });
+    } else {
+        console.error("El botón btnGenerarPDFMedica no se encontró en el DOM.");
+    }
+
+    // Función para generar el PDF de nutrición
+    function generarPDFNutricion() {
+        const { jsPDF } = window.jspdf; // Si no lo ponemos no nos lo detecta en el dom de la página de admin
+        const doc = new jsPDF();
+        const fechain = document.getElementById("fechainicio").value;
+        const fechafin = document.getElementById("fechafin").value;
+        
+   //     if (!fechain || !fechafin) {
+     //       alert("Por favor, selecciona ambas fechas.");
+      //      return;
+       // }
+
+  if (!fechain || !fechafin) {
+    Swal.fire({
+        icon: 'warning',
+        title: 'Faltan fechas',
+        text: 'Por favor, selecciona ambas fechas antes de generar el reporte.',
+        confirmButtonText: 'Ok',
+        showClass: {
+            popup: 'animate__animated animate__fadeInDown'
+        },
+        hideClass: {
+            popup: 'animate__animated animate__fadeOutUp'
+        }
+    });
+    return;
+}
 
         console.log("Fechas seleccionadas:", fechain, fechafin);
         //Imagenes
@@ -596,24 +612,7 @@ Swal.fire({
     if (btnGenerarPDFFisica) {
         btnGenerarPDFFisica.addEventListener("click", (event) => {
             event.preventDefault();
-            generarPDFFisica();
-        });
-    } else {
-        console.error("El botón btnGenerarPDFFisica no se encontró en el DOM.");
-    }
-    // Función para generar el PDF de física
-    function generarPDFFisica() {
-
-        const doc = new jsPDF();
-        const fechain = document.getElementById("fechainicio").value;
-        const fechafin = document.getElementById("fechafin").value;
-
-       if (!fechain || !fechafin) {
-           alert("Por favor, selecciona ambas fechas.");
-           return;
-       }
-
-Swal.fire({
+                    Swal.fire({
     title: '¿Deseas descargar el reporte?',
     icon: 'question',
     showCancelButton: true,
@@ -628,9 +627,43 @@ Swal.fire({
 }).then((result) => {
     if (result.isConfirmed) {
         // Aquí llamas a la función de generación de PDF
-        generarPDF(); // <- sustituye por la función real: generarPDFMedica(), generarPDFNutricion(), etc.
+            generarPDFFisica(); // <- sustituye por la función real: generarPDFMedica(), generarPDFNutricion(), etc.
     }
 });
+
+
+        });
+    } else {
+        console.error("El botón btnGenerarPDFMedica no se encontró en el DOM.");
+    }
+
+    // Función para generar el PDF de física
+    function generarPDFFisica() {
+
+        const doc = new jsPDF();
+        const fechain = document.getElementById("fechainicio").value;
+        const fechafin = document.getElementById("fechafin").value;
+
+      // if (!fechain || !fechafin) {
+    //       alert("Por favor, selecciona ambas fechas.");
+  //         return;
+//       }
+
+  if (!fechain || !fechafin) {
+    Swal.fire({
+        icon: 'warning',
+        title: 'Faltan fechas',
+        text: 'Por favor, selecciona ambas fechas antes de generar el reporte.',
+        confirmButtonText: 'Ok',
+        showClass: {
+            popup: 'animate__animated animate__fadeInDown'
+        },
+        hideClass: {
+            popup: 'animate__animated animate__fadeOutUp'
+        }
+    });
+    return;
+}
         console.log("Fechas seleccionadas:", fechain, fechafin);
         //Imagenes
         const pageWidth = doc.internal.pageSize.getWidth(); // usualmente 210 para A4
@@ -710,15 +743,33 @@ Swal.fire({
 
     } //Fin de generarPDFFisica
 
-
-    // Generar PDF TOTALES
-    const btnGenerarPDFTotales = document.getElementById("btnGenerarPDFTotales");
-    if (btnGenerarPDFTotales) {
-        btnGenerarPDFTotales.addEventListener("click", (event) => {
-            event.preventDefault();
-            generarPDFTotales();
+// Generar PDF TOTALES
+const btnGenerarPDFTotales = document.getElementById("btnGenerarPDFTotales");
+if (btnGenerarPDFTotales) {
+    btnGenerarPDFTotales.addEventListener("click", (event) => {
+        event.preventDefault();
+        Swal.fire({
+            title: '¿Deseas descargar el reporte?',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'Sí, descargar',
+            cancelButtonText: 'Cancelar',
+            showClass: {
+                popup: 'animate__animated animate__fadeIn'
+            },
+            hideClass: {
+                popup: 'animate__animated animate__fadeOut'
+            }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Aquí llamas a la función de generación de PDF
+                generarPDFTotales(); // <- sustituye por la función real si es diferente
+            }
         });
-    }
+    });
+}
+
+
 
     function generarPDFTotales() {
         const doc = new jsPDF();
