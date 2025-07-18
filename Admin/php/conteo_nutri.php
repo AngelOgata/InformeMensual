@@ -46,8 +46,7 @@ $query = "
         SUM(tipo_equilibrado) AS total_tipo_equilibrado,
         SUM(tipo_otro) AS total_tipo_otro,
         SUM(reg_grupal) AS total_reg_grupal,
-        SUM(asist_grupal) AS total_asist_grupal,
-        SUM(afi_calificados) AS total_afi_calificados
+        SUM(asist_grupal) AS total_asist_grupal
     FROM informes_nutricion
     WHERE fecha BETWEEN ? AND ?
 ";
