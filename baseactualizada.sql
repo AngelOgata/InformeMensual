@@ -2,10 +2,10 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Servidor: 127.0.0.1
--- Tiempo de generación: 17-07-2025 a las 19:42:44
--- Versión del servidor: 10.4.32-MariaDB
--- Versión de PHP: 8.2.12
+-- Servidor: localhost
+-- Tiempo de generación: 18-07-2025 a las 21:42:41
+-- Versión del servidor: 10.4.28-MariaDB
+-- Versión de PHP: 8.2.4
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -92,6 +92,17 @@ CREATE TABLE `afi_registros_nutricion` (
   `registrado` int(11) DEFAULT 0,
   `afi_asist` int(11) DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `afi_registros_nutricion`
+--
+
+INSERT INTO `afi_registros_nutricion` (`id`, `afi_nutri_id`, `afi_fecha`, `afi_nombre`, `registrado`, `afi_asist`) VALUES
+(45, 36, '2025-07-17', 'pincheca', 69, 69),
+(46, 39, '2025-07-11', '1', 1, 1),
+(47, 40, '1990-02-02', '2', 2, 2),
+(48, 40, '1990-02-02', '2', 2, 2),
+(49, 40, '1990-02-02', '2', 22, 2);
 
 -- --------------------------------------------------------
 
@@ -197,7 +208,6 @@ CREATE TABLE `informes_nutricion` (
   `tipo_otro` int(11) DEFAULT 0,
   `reg_grupal` int(11) DEFAULT 0,
   `asist_grupal` int(11) DEFAULT 0,
-  `afi_calificados` int(11) DEFAULT 0,
   `afi_notas` text DEFAULT NULL,
   `fecha_creacion` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -206,16 +216,21 @@ CREATE TABLE `informes_nutricion` (
 -- Volcado de datos para la tabla `informes_nutricion`
 --
 
-INSERT INTO `informes_nutricion` (`id`, `fecha`, `primera_vez`, `expedientes`, `subs_estudiantes`, `total_est`, `nutricion_estudiantes_exito`, `total_sesiones`, `inbody_pruebas_totales`, `tipo_obeso_sarcopenico`, `tipo_obeso`, `tipo_atletico`, `tipo_equilibrado`, `tipo_otro`, `reg_grupal`, `asist_grupal`, `afi_calificados`, `afi_notas`, `fecha_creacion`) VALUES
-(22, '2025-02-01', 89, 89, 65, 169, 169, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, 'SIN AFIS', '2025-06-30 22:13:22'),
-(23, '2025-06-01', 25, 25, 2, 27, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, 'Solamente se han visto 2 pacientes subsecuentes en el mes, por lo tanto solo se tienen 2 pacientes con éxito. ', '2025-07-01 17:02:25'),
-(25, '2025-01-01', 17, 17, 14, 30, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, '', '2025-07-01 18:29:29'),
-(27, '2024-12-01', 1, 1, 15, 16, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, '', '2025-07-02 19:49:12'),
-(28, '2023-12-01', 3, 3, 27, 29, 33, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, '', '2025-07-02 20:36:51'),
-(31, '2025-03-01', 23, 23, 61, 84, 61, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, '', '2025-07-17 14:46:50'),
-(33, '2025-04-01', 24, 24, 62, 78, 62, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, '', '2025-07-17 14:51:21'),
-(34, '2025-05-01', 44, 44, 65, 102, 65, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, '', '2025-07-17 14:52:18'),
-(35, '2025-12-01', 7, 7, 77, 7, 7, 77, 7, 7, 7, 7, 7, 7, 7, 7, NULL, '', '2025-07-17 17:16:03');
+INSERT INTO `informes_nutricion` (`id`, `fecha`, `primera_vez`, `expedientes`, `subs_estudiantes`, `total_est`, `nutricion_estudiantes_exito`, `total_sesiones`, `inbody_pruebas_totales`, `tipo_obeso_sarcopenico`, `tipo_obeso`, `tipo_atletico`, `tipo_equilibrado`, `tipo_otro`, `reg_grupal`, `asist_grupal`, `afi_notas`, `fecha_creacion`) VALUES
+(22, '2025-02-01', 89, 89, 65, 169, 169, 0, 0, 0, 0, 0, 0, 0, 0, 0, 'SIN AFIS', '2025-06-30 22:13:22'),
+(23, '2025-06-01', 25, 25, 2, 27, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 'Solamente se han visto 2 pacientes subsecuentes en el mes, por lo tanto solo se tienen 2 pacientes con éxito. ', '2025-07-01 17:02:25'),
+(25, '2025-01-01', 17, 17, 14, 30, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '2025-07-01 18:29:29'),
+(27, '2024-12-01', 1, 1, 15, 16, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '2025-07-02 19:49:12'),
+(28, '2023-12-01', 3, 3, 27, 29, 33, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '2025-07-02 20:36:51'),
+(31, '2025-03-01', 23, 23, 61, 84, 61, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '2025-07-17 14:46:50'),
+(33, '2025-04-01', 24, 24, 62, 78, 62, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '2025-07-17 14:51:21'),
+(34, '2025-05-01', 44, 44, 65, 102, 65, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '2025-07-17 14:52:18'),
+(35, '2025-12-01', 7, 7, 77, 7, 7, 77, 7, 7, 7, 7, 7, 7, 7, 7, '', '2025-07-17 17:16:03'),
+(36, '2042-01-01', 69, 69, 69, 69, 69, 69, 69, 69, 69, 69, 69, 69, 69, 69, '6969696969', '2025-07-17 18:00:33'),
+(37, '2039-11-01', 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, '', '2025-07-17 18:27:16'),
+(38, '2037-02-01', 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 'tgvbhj', '2025-07-17 18:29:40'),
+(39, '2044-01-01', 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 'cfvgbhnjk', '2025-07-17 18:43:20'),
+(40, '2036-07-01', 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, '2bhxdyfgcuhdijk', '2025-07-17 18:46:47');
 
 --
 -- Índices para tablas volcadas
@@ -283,7 +298,7 @@ ALTER TABLE `afi_registros_medica`
 -- AUTO_INCREMENT de la tabla `afi_registros_nutricion`
 --
 ALTER TABLE `afi_registros_nutricion`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=45;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=50;
 
 --
 -- AUTO_INCREMENT de la tabla `informes_fisica`
@@ -301,7 +316,7 @@ ALTER TABLE `informes_medica`
 -- AUTO_INCREMENT de la tabla `informes_nutricion`
 --
 ALTER TABLE `informes_nutricion`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=36;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
 
 --
 -- Restricciones para tablas volcadas
