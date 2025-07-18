@@ -193,21 +193,39 @@ doc.text("Pruebas InBody realizadas a los estudiantes:", 105, doc.lastAutoTable.
 
 // Construcción de la tabla tipo COVID/INFLUENZA pero con datos de InBody
 const resumenInbody = [
-  // Primer bloque: Puntos Totales
-  [{ content: "Puntos Totales:", colspan: 1 }, "Pruebas totales", jspdf_inbody_pruebas_totales],
-
-  // Segundo bloque: Tipos de resultado con encabezado agrupado
-  [{ content: "Tipo de resultado:", rowSpan: 5 }, "Tipo Obeso Sarcopénico", jspdf_tipo_obeso_sarcopenico],
-  ["Tipo Obeso", jspdf_tipo_obeso],
-  ["Tipo Atlético", jspdf_tipo_atletico],
-  ["Tipo Equilibrado", jspdf_tipo_equilibrado],
-  ["Tipo Otro", jspdf_tipo_otro],
+  [{ content: "Pruebas totales realizadas", colSpan: 2 }, { content: jspdf_inbody_pruebas_totales }],
 ];
 
-// Renderizar la tabla con el mismo estilo visual
+const rowsInbody = [
+  [
+    { content: "Tipo de resultado:", rowSpan: 5 },
+    
+    { content: "Tipo Obeso Sarcopénico" },
+    { content: jspdf_tipo_obeso_sarcopenico }
+  ],
+  [
+    { content: "Tipo Obeso" },
+    { content: jspdf_tipo_obeso }
+  ],
+  [
+    { content: "Tipo Atlético" },
+    { content: jspdf_tipo_atletico }
+  ],
+  [
+    { content: "Tipo Equilibrado" },
+    { content: jspdf_tipo_equilibrado }
+  ],
+  [
+    { content: "Tipo Otro" },
+    { content: jspdf_tipo_otro }
+  ]
+];
+
+const tablaInbody = [...resumenInbody, ...rowsInbody];
+
 doc.autoTable({
-  body: resumenInbody,
-  startY: doc.lastAutoTable.finalY + 12,
+  body: tablaInbody,
+  startY: doc.lastAutoTable ? doc.lastAutoTable.finalY + 12 : 20,
   theme: 'grid',
   bodyStyles: {
     lineColor: 0,

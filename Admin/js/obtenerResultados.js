@@ -222,6 +222,14 @@ function inicializarNutricion() {
         'total_subs_estudiantes',
         'total_total_est',
         'total_nutricion_estudiantes_exito',
+        'total_total_sesiones', // Nuevo campo para total de sesiones
+
+        //Inbody
+        'total_tipo_obeso_sarcopenico',
+        'total_tipo_obeso',
+        'total_tipo_atletico',
+        'total_tipo_equilibrado',
+        'total_tipo_otro',
 
         // Atención grupal
         'total_reg_grupal',
@@ -563,12 +571,14 @@ const logoPreventiva = convertirImagenReducida(document.getElementById("miLogoPr
             ["Número de expedientes realizados de estudiantes de primera vez en el mes.", valoresCamposNutricion.total_expedientes],
             ["Número de estudiantes atendidos de manera subsecuente.", valoresCamposNutricion.total_subs_estudiantes],
             ["Total de estudiantes atendidos.", valoresCamposNutricion.total_total_est],
-            ["Número de estudiantes con éxito (cumplimiento de recomendaciones y mejoría de salud así como de objetivos)", valoresCamposNutricion.total_nutricion_estudiantes_exito]
+            ["Número de estudiantes con éxito (cumplimiento de recomendaciones y mejoría de salud así como de objetivos)", valoresCamposNutricion.total_nutricion_estudiantes_exito],
+            ["Número total de sesiones realizadas en el mes:", valoresCamposNutricion.total_total_sesiones]
         ];
         const tablaAtencionGrupal = [
             ["Número de estudiantes registrados a sesiones grupales:", valoresCamposNutricion.total_reg_grupal],
             ["Número de estudiantes asistentes a sesiones grupales:", valoresCamposNutricion.total_asist_grupal]
         ];
+
         doc.autoTable({
             body: tablaAtencionIndividual,
             startY: 57,
@@ -578,6 +588,54 @@ const logoPreventiva = convertirImagenReducida(document.getElementById("miLogoPr
                 lineWidth: 0.1,
             }
         });
+
+        // Tabla InBody
+
+        // Título centrado
+doc.text("Pruebas InBody realizadas a los estudiantes:", 105, doc.lastAutoTable.finalY + 10, { align: "center" });
+
+// Construcción de la tabla tipo COVID/INFLUENZA pero con datos de InBody
+const resumenInbody = [
+  [{ content: "Pruebas totales realizadas", colSpan: 2 }, { content: valoresCamposNutricion.total_total_sesiones }],
+];
+
+const rowsInbody = [
+  [
+    { content: "Tipo de resultado:", rowSpan: 5 },
+    
+    { content: "Tipo Obeso Sarcopénico" },
+    { content: valoresCamposNutricion.total_tipo_obeso_sarcopenico }
+  ],
+  [
+    { content: "Tipo Obeso" },
+    { content: valoresCamposNutricion.total_tipo_obeso }
+  ],
+  [
+    { content: "Tipo Atlético" },
+    { content: valoresCamposNutricion.total_tipo_atletico }
+  ],
+  [
+    { content: "Tipo Equilibrado" },
+    { content: valoresCamposNutricion.total_tipo_equilibrado }
+  ],
+  [
+    { content: "Tipo Otro" },
+    { content: valoresCamposNutricion.total_tipo_otro }
+  ]
+];
+
+const tablaInbody = [...resumenInbody, ...rowsInbody];
+
+doc.autoTable({
+  body: tablaInbody,
+  startY: doc.lastAutoTable ? doc.lastAutoTable.finalY + 12 : 20,
+  theme: 'grid',
+  bodyStyles: {
+    lineColor: 0,
+    lineWidth: 0.1
+  }
+});
+
         doc.text("Atención grupal", 105, doc.previousAutoTable.finalY + 5, { align: "center" });
         doc.autoTable({
             body: tablaAtencionGrupal,

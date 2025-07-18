@@ -38,6 +38,13 @@ $query = "
         SUM(subs_estudiantes) AS total_subs_estudiantes,
         SUM(total_est) AS total_total_est,
         SUM(nutricion_estudiantes_exito) AS total_nutricion_estudiantes_exito,
+        SUM(total_sesiones) AS total_total_sesiones,
+        SUM(inbody_pruebas_totales) AS total_inbody_pruebas_totales,
+        SUM(tipo_obeso_sarcopenico) AS total_tipo_obeso_sarcopenico,
+        SUM(tipo_obeso) AS total_tipo_obeso,
+        SUM(tipo_atletico) AS total_tipo_atletico,
+        SUM(tipo_equilibrado) AS total_tipo_equilibrado,
+        SUM(tipo_otro) AS total_tipo_otro,
         SUM(reg_grupal) AS total_reg_grupal,
         SUM(asist_grupal) AS total_asist_grupal,
         SUM(afi_calificados) AS total_afi_calificados
