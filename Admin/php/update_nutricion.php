@@ -20,11 +20,6 @@ if ($conexion->connect_error) {
 // Formatear fecha con día para comparación (por ejemplo, buscar todo el mes)
 try {
     $inicio = $_GET['fechain'] . "-01"; // Primer día del mes
-
-    $fechaFinStr = $_GET['fechafin'] . "-01";
-    $finDate = new DateTime($fechaFinStr);
-    $finDate->modify('last day of this month');
-    $fin = $finDate->format('Y-m-d');
 } catch (Exception $e) {
     echo json_encode(["existe" => false, "error" => "Fecha inválida"]);
     exit;
@@ -37,11 +32,11 @@ $query = "
            tipo_obeso_sarcopenico, tipo_obeso, tipo_atletico, tipo_equilibrado,
            tipo_otro, reg_grupal, asist_grupal
     FROM informes_nutricion
-    WHERE fecha BETWEEN ? AND ?
+    WHERE fecha = ?
 ";
 
 $stmt = $conexion->prepare($query);
-$stmt->bind_param("ss", $fecha_inicio, $fecha_fin);
+$stmt->bind_param("s", $inicio);
 $stmt->execute();
 $resultado = $stmt->get_result();
 
