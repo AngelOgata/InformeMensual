@@ -30,7 +30,7 @@
 <div class="header-container">
   <div class="contenido-central">
     <h3>Área: Salud Fisica</h3>
-    <h3>Fecha: <span id="fechaActual"></span></h3>
+    <h3> <span id="fechaActual"></span></h3>
 
   </div>
   
@@ -80,44 +80,16 @@
 <input type="number" name="subs_estudiantes" id="subs_estudiantes">
       </td>
     </tr>
-    <tr>
-        <td>
-             <label for="subs_pruebas">Número de estudiantes que realizaron Pruebas Fisicas este mes. </label>
-        </td>
-        <td>
-          <input type="number" name="subs_pruebas" id="subs_pruebas">
-        </td>
-    </tr>
-    <tr>
-        <td>
-        <label for="total_flex">Número de estudiantes que realizaron Prueba de Flexibilidad.</label>
-        </td>
-        <td>
-          <input type="number" name="total_flex" id="total_flex">
-        </td>
-    </tr>
-    <tr>
-        <td>
-          <label for="total_musc">Número de estudiantes que realizaron Prueba de Fuerza Muscular.</label>
-        </td>
-
-        <td>
-        <input type="number" name="total_musc" id="total_musc">
-        </td>
-
-    </tr>
         <tr>
         <td>
-          <label for="total_resis">Número de estudiantes que realizaron Prueba de Resistencia Fisica.</label>
+          <label for="total_cum">Estudiantes con éxito en cumplimiento de objetivos.</label>
         </td>
 
         <td>
-        <input type="number" name="total_resis" id="total_resis">
+        <input type="number" name="total_cum" id="total_cum">
         </td>
 
     </tr>
-
-        </tr>
         <tr>
         <td>
           <label for="total_atendidos">Total de estudiantes atendidos.</label>
@@ -129,17 +101,45 @@
 
     </tr>
         </tr>
-        <tr>
-        <td>
-          <label for="total_cum">Estudiantes con éxito en cumplimiento de objetivos.</label>
-        </td>
 
-        <td>
-        <input type="number" name="total_cum" id="total_cum">
-        </td>
-
-    </tr>
   </table>
+
+    <h2>Pruebas Fisicas</h2>
+
+<table>
+  <tr>
+    <td>
+      <label for="total_suma_pruebas_fisicas">Número de estudiantes que realizaron Pruebas Fisicas este mes. </label>
+    </td>
+    <td>
+      <input type="number" name="total_suma_pruebas_fisicas" id="total_suma_pruebas_fisicas">
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <label for="total_fisica_flexibilidad">Número de estudiantes que realizaron Prueba de Flexibilidad.</label>
+    </td>
+    <td>
+      <input type="number" name="total_fisica_flexibilidad" id="total_fisica_flexibilidad">
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <label for="total_fisica_fuerza_muscular">Número de estudiantes que realizaron Prueba de Fuerza Muscular.</label>
+    </td>
+    <td>
+      <input type="number" name="total_fisica_fuerza_muscular" id="total_fisica_fuerza_muscular">
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <label for="total_fisica_resistencia_fisica">Número de estudiantes que realizaron Prueba de Resistencia Fisica.</label>
+    </td>
+    <td>
+      <input type="number" name="total_fisica_resistencia_fisica" id="total_fisica_resistencia_fisica">
+    </td>
+  </tr>
+</table>
 
   <h2>Atención Grupal(Virtual o presencial)</h2>
   <table>

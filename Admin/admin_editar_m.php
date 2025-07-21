@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Consulta de Área Salud Fisica</title>
+<title>Consulta de Area Atención Médico-Preventiva</title>
 <link rel="stylesheet" type="text/css" href="../Admin/admin-css/buttons.css">
 <link rel="stylesheet" type="text/css" href="../Admin/admin-css/admin_editar_m.css">
 </head>
@@ -30,7 +30,7 @@
 <div class="header-container">
   <div class="contenido-central">
     <h3>Área: Salud Fisica</h3>
-    <h3>Fecha: <span id="fechaActual"></span></h3>
+    <h3><span id="fechaActual"></span></h3>
 
   </div>
   
