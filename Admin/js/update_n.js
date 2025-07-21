@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        fetch("./PHP/update_nutricion.php?fechain=" + encodeURIComponent(fechaMes))
+        fetch("./php/update_nutricion.php?fechain=" + encodeURIComponent(fechaMes))
             .then(response => response.json())
             .then(data => {
                 if (!data.success) {
@@ -65,4 +65,3 @@ document.addEventListener("DOMContentLoaded", () => {
             });
     });
 });
-

@@ -35,7 +35,6 @@
   </div>
   
 </div>
-<form action="php/update_nutricion.php" method="GET">
 <div class="elec-fechas">
     <div class="form-group">
       <label>Seleccionar mes a consultar:</label>
@@ -191,8 +190,7 @@
 </td>
 </table>
 </div>
-<button id="descargar" type="submit">Descargar reporte</button>
-</form>
+<button id="descargar" type="submit">Modificar</button>
 
 <script src="../Admin/"></script>
 </body>

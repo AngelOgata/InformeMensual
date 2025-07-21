@@ -106,35 +106,10 @@ function inicializarNutricion() {
     });
     return;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         await cargarInformeNutricion(fechain, fechafin);
     });
 
-
-
-
-
     // Generar PDFS
-
-
-
-
 
     const botonSiguiente = document.getElementById("descargar");
 
