@@ -76,7 +76,7 @@
        <label for="subs_estudiantes">Número de estudiantes atendidos de manera subsecuente. </label>
       </td>
       <td>
-<input type="number" name="total_subs_estudiantes" id="subs_estudiantes">
+<input type="number" name="subs_estudiantes" id="subs_estudiantes">
       </td>
     </tr>
     <tr>
@@ -192,6 +192,6 @@
 </div>
 <button id="descargar" type="submit">Modificar</button>
 
-<script src="../Admin/"></script>
+<script src="./js/update_n.js"></script>
 </body>
 </html>

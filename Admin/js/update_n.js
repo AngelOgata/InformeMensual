@@ -1,10 +1,10 @@
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 document.addEventListener("DOMContentLoaded", () => {
     const btnBuscar = document.getElementById("btnBuscar");
     const btnDescargar = document.getElementById("descargar");
 
     btnBuscar.addEventListener("click", () => {
+        console.log("Buscando datos de nutrición...");
         const fechaMes = document.getElementById("fechaMes").value;
 
         if (!fechaMes) {
@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
             return;
         }
+        
 
         fetch("./php/update_nutricion.php?fechain=" + encodeURIComponent(fechaMes))
             .then(response => response.json())
@@ -65,3 +66,33 @@ document.addEventListener("DOMContentLoaded", () => {
             });
     });
 });
+function inicializarNutricion() {
+     const { jsPDF } = window.jspdf; // Si no lo ponemos no nos lo detecta en el dom de la página de admin
+
+    console.log('Inicializando el js de nutri');
+    const editors = {};
+
+    class FormEditor {
+        constructor(containerSelector) {
+            this.container = document.querySelector(containerSelector);
+        }
+
+        getEditableElements() {
+            return this.container.querySelectorAll("input[name], select[name], textarea[name]");
+        }
+
+        loadData(data) {
+            if (!data) return;
+            for (const el of this.getEditableElements()) {
+                const value = data[el.name];
+                if (value === undefined) continue;
+
+                if (el.type === 'checkbox') {
+                    el.checked = ["1", "true", "sí"].includes(String(value).toLowerCase());
+                } else {
+                    el.value = value;
+                }
+            }
+        }
+    }
+}
