@@ -37,14 +37,17 @@ document.addEventListener("DOMContentLoaded", () => {
                 document.getElementById("medica_registro_grupales").value = info.medica_registro_grupales || 0;
                 document.getElementById("medica_reg_grupal").value = info.medica_reg_grupal || 0;
                 document.getElementById("medica_asistencia_grupales").value = info.medica_asistencia_grupales || 0;
-                /* 
-                SELECT id, fecha, primera_vez, medica_expedientes_pvez, medica_subsecuentes, medica_total_estudiantes,
-           medica_estudiantes_exito, rmedica_referidos_cantidad, medica_referidos_area, medica_referidos_contrarreferencia,
-           medica_registro_grupales, medica_asistencia_grupales, medica_estudiantes_atendidos, medica_covid_confirmados, 
-           medica_covid_sospechosos, medica_influenza_confirmados, medica_influenza_sospechosos, medica_estudiantes_descartados, 
-           medica_no_criterios, medica_ep_inscritos, medica_ep_inscritos_pvez, medica_ep_subsecuentes 
-        FROM informes_medica
-                */ 
+                document.getElementById("medica_estudiantes_atendidos").value = info.medica_estudiantes_atendidos || 0;
+                document.getElementById("medica_covid_confirmados").value = info.medica_covid_confirmados || 0;
+                document.getElementById("medica_covid_sospechosos").value = info.medica_covid_sospechosos || 0;
+                document.getElementById("medica_influenza_confirmados").value = info.medica_influenza_confirmados || 0;
+                document.getElementById("medica_influenza_sospechosos").value = info.medica_influenza_sospechosos || 0;
+                document.getElementById("medica_estudiantes_descartados").value = info.medica_estudiantes_descartados || 0;
+                document.getElementById("medica_no_criterios").value = info.medica_no_criterios || 0;
+                document.getElementById("medica_ep_inscritos").value = info.medica_ep_inscritos || 0;
+                document.getElementById("medica_ep_inscritos_pvez").value = info.medica_ep_inscritos_pvez || 0;
+                document.getElementById("medica_ep_subsecuentes").value = info.medica_ep_subsecuentes || 0;
+
                 Swal.fire({
                     icon: 'success',
                     title: 'Datos cargados',
