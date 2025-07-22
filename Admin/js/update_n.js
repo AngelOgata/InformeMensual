@@ -1,10 +1,7 @@
-
 document.addEventListener("DOMContentLoaded", () => {
     const btnBuscar = document.getElementById("btnBuscar");
-    const btnDescargar = document.getElementById("descargar");
 
     btnBuscar.addEventListener("click", () => {
-        console.log("Buscando datos de nutrición...");
         const fechaMes = document.getElementById("fechaMes").value;
 
         if (!fechaMes) {
@@ -16,7 +13,6 @@ document.addEventListener("DOMContentLoaded", () => {
             });
             return;
         }
-        
 
         fetch("./php/update_nutricion.php?fechain=" + encodeURIComponent(fechaMes))
             .then(response => response.json())
@@ -30,9 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     return;
                 }
 
-                // Asumiendo que solo hay un registro, si hay más puedes recorrer el array
                 const info = data.datos[0];
-
                 document.getElementById("primera_vez").value = info.primera_vez || 0;
                 document.getElementById("expedientes").value = info.expedientes || 0;
                 document.getElementById("subs_estudiantes").value = info.subs_estudiantes || 0;
@@ -47,13 +41,26 @@ document.addEventListener("DOMContentLoaded", () => {
                 document.getElementById("tipo_otro").value = info.tipo_otro || 0;
                 document.getElementById("reg_grupal").value = info.reg_grupal || 0;
                 document.getElementById("asist_grupal").value = info.asist_grupal || 0;
+                document.getElementById("afi_notas").value = info.afi_notas || "";
+
+                // Cargar datos AFIS
+                const afis = info.afis || [];
+                const fechas = document.getElementsByName("afi_fecha[]");
+                const nombres = document.getElementsByName("afi_nombre[]");
+                const registrados = document.getElementsByName("registrado[]");
+                const asistentes = document.getElementsByName("afi_asist[]");
+
+                for (let i = 0; i < fechas.length; i++) {
+                    fechas[i].value = afis[i]?.afi_fecha || "";
+                    nombres[i].value = afis[i]?.afi_nombre || "";
+                    registrados[i].value = afis[i]?.registrado || 0;
+                    asistentes[i].value = afis[i]?.afi_asist || 0;
+                }
 
                 Swal.fire({
                     icon: 'success',
                     title: 'Datos cargados',
-                    text: 'Los datos de nutrición se cargaron correctamente.',
-                    timer: 2000,
-                    showConfirmButton: false
+                    text: 'Los datos de nutrición se cargaron correctamente.'
                 });
             })
             .catch(error => {
@@ -61,38 +68,29 @@ document.addEventListener("DOMContentLoaded", () => {
                 Swal.fire({
                     icon: 'error',
                     title: 'Error',
-                    text: 'Ocurrió un error al buscar los datos.'
+                    text: 'Hubo un problema al obtener los datos.'
                 });
             });
     });
 });
-function inicializarNutricion() {
-     const { jsPDF } = window.jspdf; // Si no lo ponemos no nos lo detecta en el dom de la página de admin
 
-    console.log('Inicializando el js de nutri');
-    const editors = {};
-
-    class FormEditor {
-        constructor(containerSelector) {
-            this.container = document.querySelector(containerSelector);
-        }
-
-        getEditableElements() {
-            return this.container.querySelectorAll("input[name], select[name], textarea[name]");
-        }
-
-        loadData(data) {
-            if (!data) return;
-            for (const el of this.getEditableElements()) {
-                const value = data[el.name];
-                if (value === undefined) continue;
-
-                if (el.type === 'checkbox') {
-                    el.checked = ["1", "true", "sí"].includes(String(value).toLowerCase());
-                } else {
-                    el.value = value;
-                }
+// Botón de PDF
+const btnGenerarPDFNutricion = document.getElementById("btnGenerarPDFNutricion");
+if (btnGenerarPDFNutricion) {
+    btnGenerarPDFNutricion.addEventListener("click", (event) => {
+        event.preventDefault();
+        Swal.fire({
+            title: '¿Deseas descargar el reporte?',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'Sí, descargar',
+            cancelButtonText: 'Cancelar',
+            showClass: { popup: 'animate__animated animate__fadeIn' },
+            hideClass: { popup: 'animate__animated animate__fadeOut' }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                generarPDFNutricion(); // Asegúrate de tener esta función
             }
-        }
-    }
+        });
+    });
 }

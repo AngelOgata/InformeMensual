@@ -34,7 +34,6 @@ $query = "
     FROM informes_nutricion
     WHERE fecha = ?
 ";
-
 $stmt = $conexion->prepare($query);
 $stmt->bind_param("s", $inicio);
 $stmt->execute();
@@ -56,4 +55,5 @@ if ($resultado->num_rows === 0) {
 
 $stmt->close();
 $conexion->close();
+
 ?>
