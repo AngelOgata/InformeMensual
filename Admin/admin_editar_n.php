@@ -26,7 +26,7 @@
 
 <div class="container">
 <h1>Informe Mensual</h1>
-   <h2>Consultar informes anteriores</h2>
+   <h2>Consultar informe</h2>
 <div class="header-container">
   <div class="contenido-central">
     <h3>Área: Nutricional</h3>
@@ -169,7 +169,7 @@
 
 </table>
 
-<h2>Registra tus AFIS</h2>
+<h2>AFIS registradas</h2>
 <table>
   <tr>
     <td>

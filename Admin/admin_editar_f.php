@@ -26,7 +26,7 @@
 
 <div class="container">
 <h1>Informe Mensual</h1>
-   <h2>Consultar informes anteriores</h2>
+   <h2>Consultar informe</h2>
 <div class="header-container">
   <div class="contenido-central">
     <h3>Área: Salud Fisica</h3>
@@ -47,146 +47,206 @@
   </div>
 </div>
 
-<div class="btn-modificar">
-    <a href="#" class="modificar">Modificar</a>
-</div>
-
-
   <h2>Atención Individual (Virtual o presencial)</h2>
   <table>
     <tr>
       <td>
-        <label for="primera_vez">Numero de estudiantes atendidos por primera vez en el mes. </label>
+        <label for="fisica_primera_vez">Numero de estudiantes atendidos por primera vez en el mes. </label>
         
       </td>
       <td>
-       <input type="number" name="primera_vez" id="primera_vez">
+       <input type="number" name="fisica_primera_vez" id="fisica_primera_vez">
       </td>
     </tr>
     <tr>
       <td>
-        <label for="expedientes">Número de expedientes realizados de estudiantes de primera vez en el mes. </label>
+        <label for="fisica_expedientes_pvez">Número de expedientes realizados de estudiantes de primera vez en el mes. </label>
 
       </td>
       <td>
-         <input type="number" name="expedientes" id="expedientes">
+         <input type="number" name="fisica_expedientes_pvez" id="fisica_expedientes_pvez">
       </td>
     </tr>
     <tr>
       <td>
-       <label for="subs_estudiantes">Número de estudiantes atendidos de manera subsecuente. </label>
+       <label for="fisica_subsecuentes">Número de estudiantes atendidos de manera subsecuente. </label>
       </td>
       <td>
-<input type="number" name="subs_estudiantes" id="subs_estudiantes">
+<input type="number" name="fisica_subsecuentes" id="fisica_subsecuentes">
       </td>
     </tr>
-        <tr>
+            <tr>
         <td>
-          <label for="total_cum">Estudiantes con éxito en cumplimiento de objetivos.</label>
+          <label for="fisica_estudiantes_exito">Estudiantes con éxito en cumplimiento de objetivos.</label>
         </td>
 
         <td>
-        <input type="number" name="total_cum" id="total_cum">
+        <input type="number" name="fisica_estudiantes_exito" id="fisica_estudiantes_exito">
+        </td>
+
+    </tr>
+          <tr>
+        <td>
+          <label for="fisica_total_est">Total de estudiantes atendidos.</label>
+        </td>
+
+        <td>
+        <input type="number" name="fisica_total_est" id="fisica_total_est">
+        </td>
+
+    </tr>
+  </table>
+  <h2>Pruebas Fisicas</h2>
+<table>
+        <tr>
+        <td>
+        <label for="suma_pruebas_fisicas">Total de pruebas realizadas con exito.</label>
+        </td>
+        <td>
+          <input type="number" name="suma_pruebas_fisicas" id="suma_pruebas_fisicas">
+        </td>
+    </tr>
+    <tr>
+        <td>
+        <label for="fisica_flexibilidad">Número de estudiantes que realizaron Prueba de Flexibilidad.</label>
+        </td>
+        <td>
+          <input type="number" name="fisica_flexibilidad" id="fisica_flexibilidad">
+        </td>
+    </tr>
+    <tr>
+        <td>
+          <label for="fisica_fuerza_muscular">Número de estudiantes que realizaron Prueba de Fuerza Muscular.</label>
+        </td>
+
+        <td>
+        <input type="number" name="fisica_fuerza_muscular" id="fisica_fuerza_muscular">
         </td>
 
     </tr>
         <tr>
         <td>
-          <label for="total_atendidos">Total de estudiantes atendidos.</label>
+          <label for="fisica_resistencia_fisica">Número de estudiantes que realizaron Prueba de Resistencia Fisica.</label>
         </td>
 
         <td>
-        <input type="number" name="total_atendidos" id="total_atendidos">
+        <input type="number" name="fisica_resistencia_fisica" id="fisica_resistencia_fisica">
         </td>
 
     </tr>
+
         </tr>
 
-  </table>
-
-    <h2>Pruebas Fisicas</h2>
-
-<table>
-  <tr>
-    <td>
-      <label for="total_suma_pruebas_fisicas">Número de estudiantes que realizaron Pruebas Fisicas este mes. </label>
-    </td>
-    <td>
-      <input type="number" name="total_suma_pruebas_fisicas" id="total_suma_pruebas_fisicas">
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <label for="total_fisica_flexibilidad">Número de estudiantes que realizaron Prueba de Flexibilidad.</label>
-    </td>
-    <td>
-      <input type="number" name="total_fisica_flexibilidad" id="total_fisica_flexibilidad">
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <label for="total_fisica_fuerza_muscular">Número de estudiantes que realizaron Prueba de Fuerza Muscular.</label>
-    </td>
-    <td>
-      <input type="number" name="total_fisica_fuerza_muscular" id="total_fisica_fuerza_muscular">
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <label for="total_fisica_resistencia_fisica">Número de estudiantes que realizaron Prueba de Resistencia Fisica.</label>
-    </td>
-    <td>
-      <input type="number" name="total_fisica_resistencia_fisica" id="total_fisica_resistencia_fisica">
-    </td>
-  </tr>
+        </tr>
 </table>
 
   <h2>Atención Grupal(Virtual o presencial)</h2>
   <table>
   <tr>
     <td>
-      <label for="reg_grupal">Número de estudiantes registrados a sesiones grupales:</label>
+      <label for="fisica_registro_sg">Número de estudiantes registrados a sesiones grupales:</label>
     </td>
     <td>
-      <input type="number" name="reg_grupal" id="reg_grupal">
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <label for="asist_grupal">Número de estudiantes asistentes a sesiones grupales:</label>
-    </td>
-    <td>
-      <input type="number" name="asist_grupal" id="asist_grupal">
+      <input type="number" name="fisica_registro_sg" id="fisica_registro_sg">
     </td>
   </tr>
   <tr>
     <td>
-      <label for="afi_calificados">Número de estudiantes que calificaron para AFI:</label>
+      <label for="fisica_asistencia_sg">Número de estudiantes asistentes a sesiones grupales:</label>
     </td>
     <td>
-      <input type="number" name="afi_calificados" id="afi_calificados">
+      <input type="number" name="fisica_asistencia_sg" id="fisica_asistencia_sg">
     </td>
   </tr>
 </table>
 
-<h2>Recuento total de estudiantes (AFIS)</h2>
+<h2>AFIS registradas</h2>
 <table>
   <tr>
+    <td>
+      <label for="afi_fecha">Fecha:</label>
+    </td>
+    <td>
+      <input type="date" name="afi_fecha[]" id="afi_fecha">
+    </td>
+    <td>
+      <label for="afi_nombre">Nombre AFI:</label>
+    </td>
+    <td>
+      <input type="text" name="afi_nombre[]" id="afi_nombre">
+    </td>
       <td>
       <label for ="registrado">Cuantos se registraron</label>
     </td>
     <td>
-      <input type="number" name="total_registrados" id="registrado">
+      <input type="number" name="registrado[]" id="registrado">
     </td>
     <td>
       <label for="afi_asist">Asistentes:</label>
     </td>
     <td>
-      <input type="number" name="total_asistencia" id="afi_asist">
-</td>
+      <input type="number" name="afi_asist[]" id="afi_asist">
+    </td>
+  </tr>
+
+ <!-- AFIS 2 -->
+<tr>
+    <td>
+      <label for="afi_fecha">Fecha:</label>
+    </td>
+    <td>
+      <input type="date" name="afi_fecha[]" id="afi_fecha">
+    </td>
+    <td>
+      <label for="afi_nombre">Nombre AFI:</label>
+    </td>
+    <td>
+      <input type="text" name="afi_nombre[]" id="afi_nombre">
+    </td>
+      <td>
+      <label for ="registrado">Cuantos se registraron</label>
+    </td>
+    <td>
+      <input type="number" name="registrado[]" id="registrado">
+    </td>
+    <td>
+      <label for="afi_asist">Asistentes:</label>
+    </td>
+    <td>
+      <input type="number" name="afi_asist[]" id="afi_asist">
+    </td>
+  </tr>
+
+    <!-- AFIS 3 -->
+
+    <tr>
+    <td>
+      <label for="afi_fecha">Fecha:</label>
+    </td>
+    <td>
+      <input type="date" name="afi_fecha[]" id="afi_fecha">
+    </td>
+    <td>
+      <label for="afi_nombre">Nombre AFI:</label>
+    </td>
+    <td>
+      <input type="text" name="afi_nombre[]" id="afi_nombre">
+    </td>
+    <td>
+      <label for ="registrado">Cuantos se registraron</label>
+    </td>
+    <td>
+      <input type="number" name="registrado[]" id="registrado">
+    </td>
+    <td>
+      <label for="afi_asist">Asistentes:</label>
+    </td>
+    <td>
+      <input type="number" name="afi_asist[]" id="afi_asist">
+    </td>
 </table>
 </div>
-<button id="descargar">Descargar reporte</button>
+<button id="descargar">Modificar</button>
 
 
 <script src="../Admin/"></script>
