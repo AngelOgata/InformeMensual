@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Consulta de Area Atención Médico-Preventiva</title>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <link rel="stylesheet" type="text/css" href="../Admin/admin-css/buttons.css">
 <link rel="stylesheet" type="text/css" href="../Admin/admin-css/admin_editar_m.css">
 </head>
@@ -328,6 +329,6 @@
 <button id="descargar">Modificar</button>
 
 
-<script src="../Admin/"></script>
+<script src="./js/update_m.js"></script>
 </body>
 </html>

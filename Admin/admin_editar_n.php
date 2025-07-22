@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Consulta de Área Nutricion</title>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <link rel="stylesheet" type="text/css" href="../Admin/admin-css/buttons.css">
 <link rel="stylesheet" type="text/css" href="../Admin/admin-css/admin_editar_n.css">
 </head>

@@ -1,62 +1,77 @@
-// Asegúrate de tener SweetAlert2 cargado
-// <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+document.addEventListener("DOMContentLoaded", () => {
+    const btnBuscar = document.getElementById("btnBuscar");
 
-document.getElementById("btnBuscar").addEventListener("click", function () {
-    const fecha = document.getElementById("fechaMes").value;
+    btnBuscar.addEventListener("click", () => {
+        const fechaMes = document.getElementById("fechaMes").value;
 
-    if (!fecha) {
-        Swal.fire({
-            icon: 'warning',
-            title: 'Fecha requerida',
-            text: 'Por favor, selecciona un mes.',
-            confirmButtonText: 'Entendido'
-        });
-        return;
-    }
-
-    fetch(`../php/update_nutricion.php?fechain=${fecha}`)
-        .then(res => res.json())
-        .then(data => {
-            if (data.success) {
-                const d = data.datos[0];
-                document.getElementById("medica_primera_vez").value = d.primera_vez;
-                document.getElementById("medica_expedientes_pvez").value = d.expedientes;
-                document.getElementById("medica_subsecuentes").value = d.subs_estudiantes;
-                document.getElementById("medica_total_estudiantes").value = d.total_est;
-                document.getElementById("medica_estudiantes_exito").value = d.nutricion_estudiantes_exito;
-                document.getElementById("medica_registro_grupales").value = d.reg_grupal;
-                document.getElementById("medica_asistencia_grupales").value = d.asist_grupal;
-                // Aquí continúas con más campos si necesitas
-            } else {
-                Swal.fire({
-                    icon: 'info',
-                    title: 'Sin datos',
-                    text: data.error
-                });
-            }
-        })
-        .catch(err => {
-            console.error('Error al obtener los datos:', err);
+        if (!fechaMes) {
             Swal.fire({
-                icon: 'error',
-                title: 'Error',
-                text: 'Hubo un problema al cargar los datos.'
+                icon: 'warning',
+                title: 'Selecciona una fecha',
+                text: 'Debes seleccionar un mes antes de buscar.',
+                confirmButtonText: 'Ok'
             });
-        });
-});
-
-document.getElementById("descargar").addEventListener("click", function () {
-    Swal.fire({
-        title: '¿Estás seguro?',
-        text: "¿Deseas guardar los cambios realizados?",
-        icon: 'question',
-        showCancelButton: true,
-        confirmButtonText: 'Sí, guardar',
-        cancelButtonText: 'Cancelar'
-    }).then((result) => {
-        if (result.isConfirmed) {
-            // Aquí se puede hacer el fetch POST para guardar cambios
-            Swal.fire('¡Guardado!', 'Los datos fueron modificados.', 'success');
+            return;
         }
+
+        fetch("./php/update_medica.php?fechain=" + encodeURIComponent(fechaMes))
+            .then(response => response.json())
+            .then(data => {
+                if (!data.success) {
+                    Swal.fire({
+                        icon: 'info',
+                        title: 'Sin resultados',
+                        text: data.error || 'No hay datos para esa fecha.'
+                    });
+                    return;
+                }
+
+                const info = data.datos[0];
+                document.getElementById("medica_primera_vez").value = info.primera_vez || 0;
+                document.getElementById("medica_expedientes_pvez").value = info.expedientes || 0;
+                document.getElementById("medica_subsistemas").value = info.subs_estudiantes || 0;
+                document.getElementById("medica_total_estudiantes").value = info.total_est || 0;
+                document.getElementById("medica_estudiantes_exito").value = info.estudiantes_exito || 0;
+                document.getElementById("medica_canalizados").value = info.referidos_cantidad || 0;
+                document.getElementById("medica_canalizados_area").value = info.referidos_area || 0;
+                document.getElementById("medica_contrarreferencia").value = info.referidos_contrarreferencia || 0;
+                document.getElementById("medica_reg_grupal").value = info.reg_grupal || 0;
+                document.getElementById("medica_asist_grupal").value = info.asist_grupal || 0;
+
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Datos cargados',
+                    text: 'Los datos médicos se cargaron correctamente.'
+                });
+            })
+            .catch(error => {
+                console.error("Error al obtener los datos:", error);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: 'Hubo un problema al obtener los datos.'
+                });
+            });
     });
 });
+
+// Botón de PDF
+const btnGenerarPDFMedica = document.getElementById("btnGenerarPDFMedica");
+if (btnGenerarPDFMedica) {
+    btnGenerarPDFMedica.addEventListener("click", (event) => {
+        event.preventDefault();
+        Swal.fire({
+            title: '¿Deseas descargar el reporte?',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'Sí, descargar',
+            cancelButtonText: 'Cancelar',
+            showClass: { popup: 'animate__animated animate__fadeIn' },
+            hideClass: { popup: 'animate__animated animate__fadeOut' }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                generarPDFMedica(); // Debes tener esta función implementada
+            }
+        });
+    });
+}
