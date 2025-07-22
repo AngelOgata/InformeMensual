@@ -27,8 +27,8 @@ try {
 
 // Consulta para obtener registros de medicina en el mes
 $query = "
-    SELECT id, fecha, primera_vez, medica_expedientes_pvez, medica_subsecuentes, medica_total_estudiantes,
-           medica_estudiantes_exito, rmedica_referidos_cantidad, medica_referidos_area, medica_referidos_contrarreferencia,
+    SELECT id, fecha, medica_primera_vez, medica_expedientes_pvez, medica_subsecuentes, medica_total_estudiantes,
+           medica_estudiantes_exito, medica_referidos_cantidad, medica_referidos_area, medica_referidos_contrarreferencia,
            medica_registro_grupales, medica_asistencia_grupales, medica_estudiantes_atendidos, medica_covid_confirmados, 
            medica_covid_sospechosos, medica_influenza_confirmados, medica_influenza_sospechosos, medica_estudiantes_descartados, 
            medica_no_criterios, medica_ep_inscritos, medica_ep_inscritos_pvez, medica_ep_subsecuentes 

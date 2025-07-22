@@ -27,17 +27,24 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
 
                 const info = data.datos[0];
-                document.getElementById("medica_primera_vez").value = info.primera_vez || 0;
-                document.getElementById("medica_expedientes_pvez").value = info.expedientes || 0;
-                document.getElementById("medica_subsistemas").value = info.subs_estudiantes || 0;
-                document.getElementById("medica_total_estudiantes").value = info.total_est || 0;
-                document.getElementById("medica_estudiantes_exito").value = info.estudiantes_exito || 0;
-                document.getElementById("medica_canalizados").value = info.referidos_cantidad || 0;
-                document.getElementById("medica_canalizados_area").value = info.referidos_area || 0;
-                document.getElementById("medica_contrarreferencia").value = info.referidos_contrarreferencia || 0;
-                document.getElementById("medica_reg_grupal").value = info.reg_grupal || 0;
-                document.getElementById("medica_asist_grupal").value = info.asist_grupal || 0;
-
+                document.getElementById("medica_primera_vez").value = info.medica_primera_vez || 0;
+                document.getElementById("medica_expedientes_pvez").value = info.medica_expedientes_pvez || 0;
+                document.getElementById("medica_subsecuentes").value = info.medica_subsecuentes || 0;
+                document.getElementById("medica_total_estudiantes").value = info.medica_total_estudiantes || 0;
+                document.getElementById("medica_estudiantes_exito").value = info.medica_estudiantes_exito || 0;
+                document.getElementById("medica_referidos_cantidad").value = info.medica_referidos_cantidad || 0;
+                document.getElementById("medica_referidos_area").value = info.medica_referidos_area || 0;
+                document.getElementById("medica_registro_grupales").value = info.medica_registro_grupales || 0;
+                document.getElementById("medica_reg_grupal").value = info.medica_reg_grupal || 0;
+                document.getElementById("medica_asistencia_grupales").value = info.medica_asistencia_grupales || 0;
+                /* 
+                SELECT id, fecha, primera_vez, medica_expedientes_pvez, medica_subsecuentes, medica_total_estudiantes,
+           medica_estudiantes_exito, rmedica_referidos_cantidad, medica_referidos_area, medica_referidos_contrarreferencia,
+           medica_registro_grupales, medica_asistencia_grupales, medica_estudiantes_atendidos, medica_covid_confirmados, 
+           medica_covid_sospechosos, medica_influenza_confirmados, medica_influenza_sospechosos, medica_estudiantes_descartados, 
+           medica_no_criterios, medica_ep_inscritos, medica_ep_inscritos_pvez, medica_ep_subsecuentes 
+        FROM informes_medica
+                */ 
                 Swal.fire({
                     icon: 'success',
                     title: 'Datos cargados',
