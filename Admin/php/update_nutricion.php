@@ -55,5 +55,4 @@ if ($resultado->num_rows === 0) {
 
 $stmt->close();
 $conexion->close();
-
 ?>
