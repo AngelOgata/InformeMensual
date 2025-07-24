@@ -25,6 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     });
                     return;
                 }
+
                 console.log(data.datos);
 
                 const info = data.datos[0];
@@ -66,6 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
     });
 });
+
 
 // Botón de PDF
 const btnGenerarPDFNutricion = document.getElementById("btnGenerarPDFNutricion");
