@@ -27,12 +27,12 @@ try {
 
 // Consulta para obtener registros de nutrición en el mes
 $query = "
-    SELECT id, fecha, primera_vez, expedientes, subs_estudiantes, total_est,
-           nutricion_estudiantes_exito, total_sesiones, inbody_pruebas_totales,
-           tipo_obeso_sarcopenico, tipo_obeso, tipo_atletico, tipo_equilibrado,
-           tipo_otro, reg_grupal, asist_grupal
-    FROM informes_nutricion
-    WHERE fecha = ?
+    SELECT 
+* 
+FROM informes_nutricion infnut 
+LEFT JOIN afi_registros_nutricion arnut
+ON arnut.afi_nutri_id = infnut.id
+WHERE infnut.fecha = ?
 ";
 $stmt = $conexion->prepare($query);
 $stmt->bind_param("s", $inicio);

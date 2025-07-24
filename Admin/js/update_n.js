@@ -25,6 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     });
                     return;
                 }
+                console.log(data.datos);
 
                 const info = data.datos[0];
                 document.getElementById("primera_vez").value = info.primera_vez || 0;
@@ -41,27 +42,19 @@ document.addEventListener("DOMContentLoaded", () => {
                 document.getElementById("tipo_otro").value = info.tipo_otro || 0;
                 document.getElementById("reg_grupal").value = info.reg_grupal || 0;
                 document.getElementById("asist_grupal").value = info.asist_grupal || 0;
-                document.getElementById("afi_notas").value = info.afi_notas || "";
-
-                // Cargar datos AFIS
-                const afis = info.afis || [];
-                const fechas = document.getElementsByName("afi_fecha[]");
-                const nombres = document.getElementsByName("afi_nombre[]");
-                const registrados = document.getElementsByName("registrado[]");
-                const asistentes = document.getElementsByName("afi_asist[]");
-
-                for (let i = 0; i < fechas.length; i++) {
-                    fechas[i].value = afis[i]?.afi_fecha || "";
-                    nombres[i].value = afis[i]?.afi_nombre || "";
-                    registrados[i].value = afis[i]?.registrado || 0;
-                    asistentes[i].value = afis[i]?.afi_asist || 0;
-                }
-
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Datos cargados',
-                    text: 'Los datos de nutrición se cargaron correctamente.'
-                });
+                //AFIS
+                document.getElementById("afi_fecha0").value = data.datos[0].afi_fecha || 0;
+                document.getElementById("afi_fecha1").value = data.datos[1].afi_fecha || 0;
+                document.getElementById("afi_fecha2").value = data.datos[2].afi_fecha || 0;
+                document.getElementById("afi_nombre0").value = data.datos[0].afi_nombre || '';
+                document.getElementById("afi_nombre1").value = data.datos[1].afi_nombre || '';
+                document.getElementById("afi_nombre2").value = data.datos[2].afi_nombre || '';
+                document.getElementById("registrado0").value = data.datos[0].registrado || '';
+                document.getElementById("registrado1").value = data.datos[1].registrado || '';
+                document.getElementById("registrado2").value = data.datos[2].registrado || '';
+                document.getElementById("afi_asist0").value = data.datos[0].afi_asist || '';
+                document.getElementById("afi_asist1").value = data.datos[1].afi_asist || ''; 
+                document.getElementById("afi_asist2").value = data.datos[2].afi_asist || ''; 
             })
             .catch(error => {
                 console.error("Error al obtener los datos:", error);
@@ -80,7 +73,7 @@ if (btnGenerarPDFNutricion) {
     btnGenerarPDFNutricion.addEventListener("click", (event) => {
         event.preventDefault();
         Swal.fire({
-            title: '¿Deseas descargar el reporte?',
+            title: '¿Deseas actualizar el reporte?',
             icon: 'question',
             showCancelButton: true,
             confirmButtonText: 'Sí, descargar',

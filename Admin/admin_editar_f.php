@@ -56,7 +56,7 @@
         
       </td>
       <td>
-       <input type="number" name="fisica_primera_vez" id="fisica_primera_vez">
+       <input type="number" name="fisica_primera_vez" id="fisica_primera_vez">.  
       </td>
     </tr>
     <tr>
@@ -168,25 +168,25 @@
       <label for="afi_fecha">Fecha:</label>
     </td>
     <td>
-      <input type="date" name="afi_fecha[]" id="afi_fecha">
+      <input type="date" name="afi_fecha[]" id="afi_fecha0">
     </td>
     <td>
       <label for="afi_nombre">Nombre AFI:</label>
     </td>
     <td>
-      <input type="text" name="afi_nombre[]" id="afi_nombre">
+      <input type="text" name="afi_nombre[]" id="afi_nombre0">
     </td>
       <td>
       <label for ="registrado">Cuantos se registraron</label>
     </td>
     <td>
-      <input type="number" name="registrado[]" id="registrado">
+      <input type="number" name="registrado[]" id="registrado0">
     </td>
     <td>
       <label for="afi_asist">Asistentes:</label>
     </td>
     <td>
-      <input type="number" name="afi_asist[]" id="afi_asist">
+      <input type="number" name="afi_asist[]" id="afi_asist0">
     </td>
   </tr>
 
@@ -196,25 +196,25 @@
       <label for="afi_fecha">Fecha:</label>
     </td>
     <td>
-      <input type="date" name="afi_fecha[]" id="afi_fecha">
+      <input type="date" name="afi_fecha[]" id="afi_fecha1">
     </td>
     <td>
       <label for="afi_nombre">Nombre AFI:</label>
     </td>
     <td>
-      <input type="text" name="afi_nombre[]" id="afi_nombre">
+      <input type="text" name="afi_nombre[]" id="afi_nombre1">
     </td>
       <td>
       <label for ="registrado">Cuantos se registraron</label>
     </td>
     <td>
-      <input type="number" name="registrado[]" id="registrado">
+      <input type="number" name="registrado[]" id="registrado1">
     </td>
     <td>
       <label for="afi_asist">Asistentes:</label>
     </td>
     <td>
-      <input type="number" name="afi_asist[]" id="afi_asist">
+      <input type="number" name="afi_asist[]" id="afi_asist1">
     </td>
   </tr>
 
@@ -225,25 +225,25 @@
       <label for="afi_fecha">Fecha:</label>
     </td>
     <td>
-      <input type="date" name="afi_fecha[]" id="afi_fecha">
+      <input type="date" name="afi_fecha[]" id="afi_fecha2">
     </td>
     <td>
       <label for="afi_nombre">Nombre AFI:</label>
     </td>
     <td>
-      <input type="text" name="afi_nombre[]" id="afi_nombre">
+      <input type="text" name="afi_nombre[]" id="afi_nombre2">
     </td>
     <td>
       <label for ="registrado">Cuantos se registraron</label>
     </td>
     <td>
-      <input type="number" name="registrado[]" id="registrado">
+      <input type="number" name="registrado[]" id="registrado2">
     </td>
     <td>
       <label for="afi_asist">Asistentes:</label>
     </td>
     <td>
-      <input type="number" name="afi_asist[]" id="afi_asist">
+      <input type="number" name="afi_asist[]" id="afi_asist2">
     </td>
 </table>
 </div>

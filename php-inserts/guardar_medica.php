@@ -37,6 +37,7 @@ $campos = [
     'medica_registro_grupales',
     'medica_asistencia_grupales',
     'medica_estudiantes_atendidos',
+    'medica_covid_confirmados',
     'medica_covid_sospechosos',
     'medica_influenza_confirmados',
     'medica_influenza_sospechosos',

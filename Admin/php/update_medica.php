@@ -27,18 +27,18 @@ try {
 
 // Consulta para obtener registros de medicina en el mes
 $query = "
-    SELECT id, fecha, medica_primera_vez, medica_expedientes_pvez, medica_subsecuentes, medica_total_estudiantes,
-           medica_estudiantes_exito, medica_referidos_cantidad, medica_referidos_area, medica_referidos_contrarreferencia,
-           medica_registro_grupales, medica_asistencia_grupales, medica_estudiantes_atendidos, medica_covid_confirmados, 
-           medica_covid_sospechosos, medica_influenza_confirmados, medica_influenza_sospechosos, medica_estudiantes_descartados, 
-           medica_no_criterios, medica_ep_inscritos, medica_ep_inscritos_pvez, medica_ep_subsecuentes 
-        FROM informes_medica
-    WHERE fecha = ?
+    SELECT 
+* 
+FROM afi_registros_medica armed
+LEFT JOIN informes_medica infmed
+ON armed.id_informe_afi = infmed.id
+WHERE infmed.fecha = ?
 ";
 $stmt = $conexion->prepare($query);
 $stmt->bind_param("s", $inicio);
 $stmt->execute();
 $resultado = $stmt->get_result();
+
 
 if ($resultado->num_rows === 0) {
     echo json_encode(["success" => false, "error" => "No se encontraron registros para la fecha"]);
