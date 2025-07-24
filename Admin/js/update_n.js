@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-// Actulizacion de los datos de nutrición 
+// Actulizacion de los datos de nutrición esto es nuevo y lo hizo copilot
 document.addEventListener("DOMContentLoaded", () => {
     const btnModificar = document.getElementById("btnModificar");
 
