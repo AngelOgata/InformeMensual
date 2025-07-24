@@ -247,7 +247,7 @@
     </td>
 </table>
 </div>
-<button id="descargar">Modificar</button>
+<button id="btnGenerarPDFFisica">Modificar</button>
 
 
 <script src="./js/update_f.js"></script>

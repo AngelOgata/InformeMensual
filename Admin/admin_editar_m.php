@@ -326,7 +326,7 @@
         </tr>
 </table>
 </div>
-<button id="descargar">Modificar</button>
+<button id="btnGenerarPDFMedica">Modificar</button>
 
 
 <script src="./js/update_m.js"></script>
