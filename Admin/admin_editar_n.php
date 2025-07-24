@@ -21,6 +21,7 @@
           <img src="../fotos/Preventiva.png" alt="PREVENTIVA">
        </div>
 </div>
+<form id="form-nut"  >
 <div class="home-button-container">
     <a href="./menu.html" class="home-button">Menú Principal</a>
 </div>
@@ -259,8 +260,8 @@
 
 </table>
 </div>
-<button id="btnGenerarPDFNutricion" type="submit">Modificar</button>
-
+<button id="btnModificar" type="submit">Modificar</button>
+</form>
 <script src="./js/update_n.js"></script>
 </body>
 </html>

@@ -4,15 +4,6 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-// Leer datos JSON del body
-$data = json_decode(file_get_contents("php://input"), true);
-
-// Validación básica
-if (!$data || empty($data['fecha']) || empty($data['id'])) {
-    echo json_encode(["success" => false, "error" => "Datos incompletos"]);
-    exit;
-}
-
 $conexion = new mysqli("localhost", "root", "", "informe_mensual");
 if ($conexion->connect_error) {
     echo json_encode(["success" => false, "error" => "Error al conectar: " . $conexion->connect_error]);
@@ -37,30 +28,8 @@ $queryNutricion = "
         tipo_otro = ?,
         reg_grupal = ?,
         asist_grupal = ?
-    WHERE id = ?
+    WHERE fecha = ?
 ";
-
-$stmt = $conexion->prepare($queryNutricion);
-$stmt->bind_param(
-    "iiiiiiiiiiiiiii",
-    $data['primera_vez'],
-    $data['expedientes'],
-    $data['subs_estudiantes'],
-    $data['total_est'],
-    $data['nutricion_estudiantes_exito'],
-    $data['total_sesiones'],
-    $data['inbody_pruebas_totales'],
-    $data['tipo_obeso_sarcopenico'],
-    $data['tipo_obeso'],
-    $data['tipo_atletico'],
-    $data['tipo_equilibrado'],
-    $data['tipo_otro'],
-    $data['reg_grupal'],
-    $data['asist_grupal'],
-    $data['id']
-);
-$stmt->execute();
-$stmt->close();
 
 // Actualizar registros AFIS sin id: asumimos que el JSON manda arreglo afis con 3 elementos
 // Se actualizan filas en afi_registros_nutricion con orden ascendente de id para ese informe_nutricion_id = $data['id']
