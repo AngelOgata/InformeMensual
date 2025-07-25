@@ -21,6 +21,7 @@
           <img src="../fotos/Preventiva.png" alt="PREVENTIVA">
        </div>
 </div>
+<form id="form-fisica" >
 <div class="home-button-container">
     <a href="./menu.html" class="home-button">Menú Principal</a>
 </div>
@@ -44,7 +45,7 @@
     </div>
 
   <div class="fecha-col">
-    <button id="btnBuscar">Buscar</button>
+    <button type="button" id="btnBuscar">Buscar</button>
   </div>
 </div>
 
@@ -247,8 +248,8 @@
     </td>
 </table>
 </div>
-<button id="btnGenerarPDFFisica">Modificar</button>
-
+<button id="btnModificar" type="submit">Modificar</button>
+</form>
 
 <script src="./js/update_f.js"></script>
 </body>

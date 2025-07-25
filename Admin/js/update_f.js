@@ -63,23 +63,38 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
-// Botón de PDF
-const btnGenerarPDFMedica = document.getElementById("btnGenerarPDFFisica");
-if (btnGenerarPDFMedica) {
-    btnGenerarPDFMedica.addEventListener("click", (event) => {
-        event.preventDefault();
-        Swal.fire({
-            title: '¿Deseas actualizar el reporte?',
-            icon: 'question',
-            showCancelButton: true,
-            confirmButtonText: 'Sí, descargar',
-            cancelButtonText: 'Cancelar',
-            showClass: { popup: 'animate__animated animate__fadeIn' },
-            hideClass: { popup: 'animate__animated animate__fadeOut' }
-        }).then((result) => {
-            if (result.isConfirmed) {
-                generarPDFFisica(); // Debes tener esta función implementada
+// Actulizacion de los datos de nutrición
+document.addEventListener("DOMContentLoaded", () => {
+    const formulario = document.getElementById("form-fisica");
+
+    formulario.addEventListener("submit", async (e) => {
+        e.preventDefault(); // Previene el recargo de la página
+
+        const fecha = document.getElementById("fechaMes").value;
+        if (!fecha) {
+            Swal.fire("Falta la fecha", "Selecciona una fecha antes de modificar", "warning");
+            return;
+        }
+
+        const formData = new FormData(formulario);
+
+        try {
+            const respuesta = await fetch("./php/actualizacion_fisica.php", {
+                method: "POST",
+                body: formData
+            });
+
+            const resultado = await respuesta.json();
+
+            if (!resultado.success) {
+                Swal.fire("Error", resultado.error || "No se pudo actualizar la información", "error");
+            } else {
+                Swal.fire("Éxito", "Datos actualizados correctamente", "success");
             }
-        });
+
+        } catch (error) {
+            console.error("Error al actualizar los datos:", error);
+            Swal.fire("Error", "Hubo un problema al actualizar los datos", "error");
+        }
     });
-}
+});

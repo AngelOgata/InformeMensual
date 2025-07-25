@@ -28,6 +28,7 @@ $asist_grupal = $_POST['asist_grupal'];
 $fecha_mes = $_POST['fechain']; // ej. "2025-07"
 $fecha = $fecha_mes . "-01";    // "2025-07-01"
 
+// Actualizar informe general
 $query = "
     UPDATE informes_nutricion
     SET 
@@ -49,6 +50,11 @@ $query = "
 ";
 
 $stmt = $conexion->prepare($query);
+if (!$stmt) {
+    echo json_encode(["success" => false, "error" => "Error al preparar la actualización: " . $conexion->error]);
+    exit;
+}
+
 $stmt->bind_param(
     "sssssssssssssss",  // 15 parámetros
     $primera_vez, 
@@ -68,11 +74,55 @@ $stmt->bind_param(
     $fecha
 );
 
-if ($stmt->execute()) {
-    echo json_encode(["success" => true, "message" => "Datos actualizados correctamente"]);
-} else {
+if (!$stmt->execute()) {
     echo json_encode(["success" => false, "error" => $stmt->error]);
+    $stmt->close();
+    $conexion->close();
+    exit;
+}
+$stmt->close();
+
+// Obtener ID del informe
+$result = $conexion->query("SELECT id FROM informes_nutricion WHERE fecha = '$fecha' LIMIT 1");
+if (!$result || !$row = $result->fetch_assoc()) {
+    echo json_encode(["success" => false, "error" => "No se encontró el informe para la fecha especificada"]);
+    $conexion->close();
+    exit;
 }
 
+$idInforme = $row['id'];
+
+// Eliminar registros AFI existentes
+$conexion->query("DELETE FROM afi_registros_nutricion WHERE afi_nutri_id = $idInforme");
+
+// Insertar nuevos AFIs
+$afi_fechas = $_POST['afi_fecha'] ?? [];
+$afi_nombres = $_POST['afi_nombre'] ?? [];
+$registrados = $_POST['registrado'] ?? [];
+$afi_asists = $_POST['afi_asist'] ?? [];
+
+for ($i = 0; $i < count($afi_nombres); $i++) {
+    $afi_fecha = $afi_fechas[$i] ?? '';
+    $afi_nombre = $afi_nombres[$i] ?? '';
+    $registrado = $registrados[$i] ?? 0;
+    $afi_asist = $afi_asists[$i] ?? 0;
+
+    if (!empty($afi_nombre)) {
+        $afi_stmt = $conexion->prepare("
+            INSERT INTO afi_registros_nutricion 
+            (afi_nutri_id, afi_fecha, afi_nombre, registrado, afi_asist) 
+            VALUES (?, ?, ?, ?, ?)
+        ");
+        if ($afi_stmt) {
+            $afi_stmt->bind_param("issss", $idInforme, $afi_fecha, $afi_nombre, $registrado, $afi_asist);
+            $afi_stmt->execute();
+            $afi_stmt->close();
+        }
+    }
+}
+
+// Todo bien
+echo json_encode(["success" => true, "message" => "Datos actualizados correctamente"]);
 $conexion->close();
 ?>
+
