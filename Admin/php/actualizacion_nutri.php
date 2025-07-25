@@ -10,8 +10,25 @@ if ($conexion->connect_error) {
     exit;
 }
 
-// Actualizar tabla informes_nutricion con los campos que tienes en el formulario
-$queryNutricion = "
+// Recibir los datos del formulario
+$primera_vez = $_POST['primera_vez'];
+$expedientes = $_POST['expedientes'];
+$subs_estudiantes = $_POST['subs_estudiantes'];
+$total_est = $_POST['total_est'];
+$nutricion_estudiantes_exito = $_POST['nutricion_estudiantes_exito'];
+$total_sesiones = $_POST['total_sesiones'];
+$inbody_pruebas_totales = $_POST['inbody_pruebas_totales'];
+$tipo_obeso_sarcopenico = $_POST['tipo_obeso_sarcopenico'];
+$tipo_obeso = $_POST['tipo_obeso'];
+$tipo_atletico = $_POST['tipo_atletico'];
+$tipo_equilibrado = $_POST['tipo_equilibrado'];
+$tipo_otro = $_POST['tipo_otro'];
+$reg_grupal = $_POST['reg_grupal'];
+$asist_grupal = $_POST['asist_grupal'];
+$fecha_mes = $_POST['fechain']; // ej. "2025-07"
+$fecha = $fecha_mes . "-01";    // "2025-07-01"
+
+$query = "
     UPDATE informes_nutricion
     SET 
         primera_vez = ?,
@@ -31,46 +48,31 @@ $queryNutricion = "
     WHERE fecha = ?
 ";
 
-// Actualizar registros AFIS sin id: asumimos que el JSON manda arreglo afis con 3 elementos
-// Se actualizan filas en afi_registros_nutricion con orden ascendente de id para ese informe_nutricion_id = $data['id']
-// Para esto primero obtenemos los 3 IDs relacionados para hacer UPDATE uno a uno
+$stmt = $conexion->prepare($query);
+$stmt->bind_param(
+    "sssssssssssssss",  // 15 parámetros
+    $primera_vez, 
+    $expedientes, 
+    $subs_estudiantes, 
+    $total_est, 
+    $nutricion_estudiantes_exito, 
+    $total_sesiones,
+    $inbody_pruebas_totales,
+    $tipo_obeso_sarcopenico,
+    $tipo_obeso,
+    $tipo_atletico,
+    $tipo_equilibrado,
+    $tipo_otro,
+    $reg_grupal,
+    $asist_grupal,
+    $fecha
+);
 
-$queryAfiIds = "SELECT id FROM afi_registros_nutricion WHERE informe_nutricion_id = ? ORDER BY id ASC LIMIT 3";
-$stmtIds = $conexion->prepare($queryAfiIds);
-$stmtIds->bind_param("i", $data['id']);
-$stmtIds->execute();
-$resultIds = $stmtIds->get_result();
-
-$afiIds = [];
-while ($row = $resultIds->fetch_assoc()) {
-    $afiIds[] = $row['id'];
-}
-$stmtIds->close();
-
-if (!empty($data['afis']) && count($afiIds) === count($data['afis'])) {
-    for ($i = 0; $i < count($afiIds); $i++) {
-        $afi = $data['afis'][$i];
-
-        $queryAfi = "
-            UPDATE afi_registros_nutricion
-            SET fecha = ?, nombre = ?, registrados = ?, asistentes = ?
-            WHERE id = ?
-        ";
-        $stmtAfi = $conexion->prepare($queryAfi);
-        $stmtAfi->bind_param(
-            "ssiii",
-            $afi['fecha'],
-            $afi['nombre'],
-            $afi['registrados'],
-            $afi['asistentes'],
-            $afiIds[$i]
-        );
-        $stmtAfi->execute();
-        $stmtAfi->close();
-    }
+if ($stmt->execute()) {
+    echo json_encode(["success" => true, "message" => "Datos actualizados correctamente"]);
+} else {
+    echo json_encode(["success" => false, "error" => $stmt->error]);
 }
 
 $conexion->close();
-
-echo json_encode(["success" => true, "message" => "Datos actualizados correctamente"]);
 ?>

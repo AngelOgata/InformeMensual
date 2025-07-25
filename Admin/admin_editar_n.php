@@ -21,7 +21,7 @@
           <img src="../fotos/Preventiva.png" alt="PREVENTIVA">
        </div>
 </div>
-<form id="form-nut"  >
+<form id="form-nut" >
 <div class="home-button-container">
     <a href="./menu.html" class="home-button">Menú Principal</a>
 </div>
@@ -44,7 +44,7 @@
     </div>
 
   <div class="fecha-col">
-    <button id="btnBuscar">Buscar</button>
+    <button type="button" id="btnBuscar">Buscar</button>
   </div>
 </div>
 

@@ -69,65 +69,38 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-// Actulizacion de los datos de nutrición esto es nuevo y lo hizo copilot
+// Actulizacion de los datos de nutrición
 document.addEventListener("DOMContentLoaded", () => {
-    const btnModificar = document.getElementById("btnModificar");
+    const formulario = document.getElementById("form-nut");
 
-    btnModificar.addEventListener("click", async (e) => {
-        e.preventDefault();
+    formulario.addEventListener("submit", async (e) => {
+        e.preventDefault(); // Previene el recargo de la página
 
         const fecha = document.getElementById("fechaMes").value;
         if (!fecha) {
             Swal.fire("Falta la fecha", "Selecciona una fecha antes de modificar", "warning");
             return;
         }
-        fetch("./php/actualizacion_nutri.php", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                fecha: fecha,
-                primera_vez: document.getElementById("primera_vez").value,
-                expedientes: document.getElementById("expedientes").value,
-                subs_estudiantes: document.getElementById("subs_estudiantes").value,
-                total_est: document.getElementById("total_est").value,
-                nutricion_estudiantes_exito: document.getElementById("nutricion_estudiantes_exito").value,
-                total_sesiones: document.getElementById("total_sesiones").value,
-                inbody_pruebas_totales: document.getElementById("inbody_pruebas_totales").value,
-                tipo_obeso_sarcopenico: document.getElementById("tipo_obeso_sarcopenico").value,
-                tipo_obeso: document.getElementById("tipo_obeso").value,
-                tipo_atletico: document.getElementById("tipo_atletico").value,
-                tipo_equilibrado: document.getElementById("tipo_equilibrado").value,
-                tipo_otro: document.getElementById("tipo_otro").value,
-                reg_grupal: document.getElementById("reg_grupal").value,
-                asist_grupal: document.getElementById("asist_grupal").value,
-                afi_fecha0: document.getElementById("afi_fecha0").value,
-                afi_fecha1: document.getElementById("afi_fecha1").value,
-                afi_fecha2: document.getElementById("afi_fecha2").value,
-                afi_nombre0: document.getElementById("afi_nombre0").value,
-                afi_nombre1: document.getElementById("afi_nombre1").value,
-                afi_nombre2: document.getElementById("afi_nombre2").value,
-                registrado0: document.getElementById("registrado0").value,
-                registrado1: document.getElementById("registrado1").value,
-                registrado2: document.getElementById("registrado2").value,
-                afi_asist0: document.getElementById("afi_asist0").value,
-                afi_asist1: document.getElementById("afi_asist1").value,
-                afi_asist2: document.getElementById("afi_asist2").value
-            })
-        })
-            .then(response => response.json())
-            .then(data => {
-                if (!data.success) {
-                    Swal.fire("Error", data.error || "No se pudo actualizar la información", "error");
-                    return;
-                }
-                Swal.fire("Éxito", "Datos actualizados correctamente", "success");
-            })
-            .catch(error => {
-                console.error("Error al actualizar los datos:", error);
-                Swal.fire("Error", "Hubo un problema al actualizar los datos", "error");
+
+        const formData = new FormData(formulario);
+
+        try {
+            const respuesta = await fetch("./php/actualizacion_nutri.php", {
+                method: "POST",
+                body: formData
             });
 
+            const resultado = await respuesta.json();
+
+            if (!resultado.success) {
+                Swal.fire("Error", resultado.error || "No se pudo actualizar la información", "error");
+            } else {
+                Swal.fire("Éxito", "Datos actualizados correctamente", "success");
+            }
+
+        } catch (error) {
+            console.error("Error al actualizar los datos:", error);
+            Swal.fire("Error", "Hubo un problema al actualizar los datos", "error");
+        }
     });
 });
