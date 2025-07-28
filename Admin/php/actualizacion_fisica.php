@@ -4,7 +4,6 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-// Conexión a la base de datos
 $conexion = new mysqli("localhost", "root", "", "informe_mensual");
 if ($conexion->connect_error) {
     echo json_encode(["success" => false, "error" => "Error al conectar: " . $conexion->connect_error]);
@@ -12,28 +11,23 @@ if ($conexion->connect_error) {
 }
 
 // Recibir datos POST (usando los nombres exactos del formulario)
-$primera_vez = isset($_POST['fisica_primera_vez']) ? (int)$_POST['fisica_primera_vez'] : 0;
-$expedientes_pvez = isset($_POST['fisica_expedientes_pvez']) ? (int)$_POST['fisica_expedientes_pvez'] : 0;
-$subsecuentes = isset($_POST['fisica_subsecuentes']) ? (int)$_POST['fisica_subsecuentes'] : 0;
-$estudiantes_exito = isset($_POST['fisica_estudiantes_exito']) ? (int)$_POST['fisica_estudiantes_exito'] : 0;
-$total_estudiantes = isset($_POST['fisica_total_est']) ? (int)$_POST['fisica_total_est'] : 0;
+$fisica_primera_vez = $_POST['fisica_primera_vez'];
+$fisica_expedientes_pvez = $_POST['fisica_expedientes_pvez'];
+$fisica_subsecuentes = $_POST['fisica_subsecuentes'];
+$fisica_estudiantes_exito = $_POST['fisica_estudiantes_exito'];
+$fisica_total_est = $_POST['fisica_total_est'];
+$total_pruebas_exito = $_POST['suma_pruebas_fisicas'];
+$prueba_flexibilidad = $_POST['fisica_flexibilidad'];
+$prueba_fuerza = $_POST['fisica_fuerza_muscular'];
+$prueba_resistencia = $_POST['fisica_resistencia_fisica'];
+$registro_sg = $_POST['fisica_registro_sg'];
+$asistencia_sg = $_POST['fisica_asistencia_sg'];
+$fecha_mes = $_POST['fechain']; // ej. "2025-07"
+$fecha = $fecha_mes . "-01";    // "2025-07-01"
 
-$total_pruebas_exito = isset($_POST['suma_pruebas_fisicas']) ? (int)$_POST['suma_pruebas_fisicas'] : 0;
-$prueba_flexibilidad = isset($_POST['fisica_flexibilidad']) ? (int)$_POST['fisica_flexibilidad'] : 0;
-$prueba_fuerza = isset($_POST['fisica_fuerza_muscular']) ? (int)$_POST['fisica_fuerza_muscular'] : 0;
-$prueba_resistencia = isset($_POST['fisica_resistencia_fisica']) ? (int)$_POST['fisica_resistencia_fisica'] : 0;
 
-$registro_sg = isset($_POST['fisica_registro_sg']) ? (int)$_POST['fisica_registro_sg'] : 0;
-$asistencia_sg = isset($_POST['fisica_asistencia_sg']) ? (int)$_POST['fisica_asistencia_sg'] : 0;
 
-$fecha_mes = $_POST['fechain'] ?? null;  // Ejemplo: "2025-07"
-if (!$fecha_mes) {
-    echo json_encode(["success" => false, "error" => "No se proporcionó la fecha."]);
-    exit;
-}
-$fecha = $fecha_mes . "-01";
-
-// Preparar y ejecutar actualización del informe
+// Actualizar informe general
 $query = "
     UPDATE informes_fisica
     SET 
@@ -53,9 +47,10 @@ $query = "
 
 $stmt = $conexion->prepare($query);
 if (!$stmt) {
-    echo json_encode(["success" => false, "error" => "Error al preparar la consulta: " . $conexion->error]);
+    echo json_encode(["success" => false, "error" => "Error al preparar la actualización: " . $conexion->error]);
     exit;
 }
+
 
 // Bind params: 11 enteros + 1 string (fecha)
 $stmt->bind_param(
@@ -74,13 +69,13 @@ $stmt->bind_param(
     $fecha
 );
 
-
 if (!$stmt->execute()) {
     echo json_encode(["success" => false, "error" => $stmt->error]);
     $stmt->close();
     $conexion->close();
     exit;
 }
+
 $stmt->close();
 
 // Obtener ID del informe para manejar AFIs
@@ -124,3 +119,9 @@ for ($i = 0; $i < count($afi_nombres); $i++) {
 echo json_encode(["success" => true, "message" => "Datos actualizados correctamente"]);
 $conexion->close();
 ?>
+
+
+
+
+
+
