@@ -26,6 +26,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     return;
                 }
 
+                console.log(data.datos);
+
                 const info = data.datos[0];
                 document.getElementById("fisica_primera_vez").value = info.fisica_primera_vez || 0;
                 document.getElementById("fisica_expedientes_pvez").value = info.fisica_expedientes_pvez || 0;
@@ -62,6 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
     });
 });
+
 
 // Actulizacion de los datos de nutrición
 document.addEventListener("DOMContentLoaded", () => {
