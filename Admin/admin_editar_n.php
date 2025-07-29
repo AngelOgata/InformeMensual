@@ -34,7 +34,7 @@
    <h2>Consultar informe</h2>
 <div class="header-container">
   <div class="contenido-central">
-    <h3>Área: Nutricional</h3>
+    <h3>Área: Salud Nutricional</h3>
     <h3><span id="fechaActual"></span></h3>
 
   </div>
