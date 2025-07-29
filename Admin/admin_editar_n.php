@@ -4,21 +4,24 @@
 <meta charset="UTF-8">
 <title>Consulta de Área Nutricion</title>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<!-- Importamos jspdf -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
 <link rel="stylesheet" type="text/css" href="../Admin/admin-css/buttons.css">
 <link rel="stylesheet" type="text/css" href="../Admin/admin-css/admin_editar_n.css">
 </head>
 <body>
 <div class="header-images">
        <div class="logo-left">
-           <img src="../fotos/facultad_medicina.jpeg" alt="FACULTAD MEDICINA">
+           <img src="../fotos/logoFacmed.png" alt="FACULTAD MEDICINA" id="miLogoFacultad">
        </div>
         
        <div class="logo-center">
-          <img src="../fotos/password.jpeg" alt="PASSWORD">
+          <img src="../fotos/password.jpeg" alt="PASSWORD" id="miLogo">
       </div>
       
       <div class="logo-right">
-          <img src="../fotos/Preventiva.png" alt="PREVENTIVA">
+          <img src="../fotos/logoPreventiva.png" alt="PREVENTIVA" id="miLogoPreventiva">
        </div>
 </div>
 <form id="form-nut" >
