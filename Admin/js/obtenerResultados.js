@@ -85,12 +85,6 @@ function inicializarNutricion() {
         const fechain = document.getElementById("fechainicio").value;
         const fechafin = document.getElementById("fechafin").value;
 
-       /* if (!fechain || !fechafin) {
-            alert("Por favor, selecciona ambas fechas.");
-            return;
-        }
-*/
-
  if (!fechain || !fechafin) {
     Swal.fire({
         icon: 'warning',
@@ -288,11 +282,6 @@ const logoPreventiva = convertirImagenReducida(document.getElementById("miLogoPr
 
         const fechain = document.getElementById("fechainicio").value;
         const fechafin = document.getElementById("fechafin").value;
-
-    //    if (!fechain || !fechafin) {
-      //      alert("Por favor, selecciona ambas fechas.");
-        //    return;
-        //}
 
 
   if (!fechain || !fechafin) {
@@ -496,10 +485,6 @@ const logoPreventiva = convertirImagenReducida(document.getElementById("miLogoPr
         const fechain = document.getElementById("fechainicio").value;
         const fechafin = document.getElementById("fechafin").value;
         
-   //     if (!fechain || !fechafin) {
-     //       alert("Por favor, selecciona ambas fechas.");
-      //      return;
-       // }
 
   if (!fechain || !fechafin) {
     Swal.fire({
@@ -677,10 +662,6 @@ doc.autoTable({
         const fechain = document.getElementById("fechainicio").value;
         const fechafin = document.getElementById("fechafin").value;
 
-      // if (!fechain || !fechafin) {
-    //       alert("Por favor, selecciona ambas fechas.");
-  //         return;
-//       }
 
   if (!fechain || !fechafin) {
     Swal.fire({
