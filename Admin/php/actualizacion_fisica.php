@@ -11,20 +11,6 @@ if ($conexion->connect_error) {
     exit;
 }
 
-// Validar que todos los campos requeridos estén presentes
-$requeridos = [
-    'fisica_primera_vez', 'fisica_expedientes_pvez', 'fisica_subsecuentes',
-    'fisica_estudiantes_exito', 'fisica_total_est', 'suma_pruebas_fisicas',
-    'fisica_flexibilidad', 'fisica_fuerza_muscular', 'fisica_resistencia_fisica',
-    'fisica_registro_sg', 'fisica_asistencia_sg', 'fecha'
-];
-
-foreach ($requeridos as $campo) {
-    if (!isset($_POST[$campo])) {
-        echo json_encode(["success" => false, "error" => "Falta el campo: $campo"]);
-        exit;
-    }
-}
 
 // Recibir los datos
 $fisica_primera_vez = intval($_POST['fisica_primera_vez']);
@@ -38,8 +24,8 @@ $fisica_fuerza_muscular = intval($_POST['fisica_fuerza_muscular']);
 $fisica_resistencia_fisica = intval($_POST['fisica_resistencia_fisica']);
 $fisica_registro_sg = intval($_POST['fisica_registro_sg']);
 $fisica_asistencia_sg = intval($_POST['fisica_asistencia_sg']);
-$fecha_mes = $_POST['fechain'];
-$fecha = $fecha_mes . "-01";
+$fecha_mes = $_POST['fechain']; // ej. "2025-07"
+$fecha = $fecha_mes . "-01";    // "2025-07-01"
 
 // Actualizar tabla principal
 $query = "
@@ -88,19 +74,14 @@ if (!$stmt->execute()) {
 }
 $stmt->close();
 
-// Obtener ID del informe actualizado
-$select_stmt = $conexion->prepare("SELECT id FROM informes_fisica WHERE fecha = ? LIMIT 1");
-$select_stmt->bind_param("s", $fecha);
-$select_stmt->execute();
-$result = $select_stmt->get_result();
-$row = $result->fetch_assoc();
-$select_stmt->close();
-
-if (!$row) {
+// Obtener ID del informe
+$result = $conexion->query("SELECT id FROM informes_fisica WHERE fecha = '$fecha' LIMIT 1");
+if (!$result || !$row = $result->fetch_assoc()) {
     echo json_encode(["success" => false, "error" => "No se encontró el informe para la fecha especificada"]);
     $conexion->close();
     exit;
 }
+
 
 $idInforme = $row['id'];
 

@@ -17,7 +17,6 @@ document.addEventListener("DOMContentLoaded", () => {
         fetch("./php/update_medica.php?fechain=" + encodeURIComponent(fechaMes))
             .then(response => response.json())
             .then(data => {
-                console.log(data);
                 if (!data.success) {
                     Swal.fire({
                         icon: 'info',
@@ -26,6 +25,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     });
                     return;
                 }
+
+                console.log(data.datos);
 
                 const info = data.datos[0];
                 document.getElementById("medica_primera_vez").value = info.medica_primera_vez || 0;
@@ -73,7 +74,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
-// Actulizacion de los datos de nutrición
+
+// Actulizacion de los datos de medica
 document.addEventListener("DOMContentLoaded", () => {
     const formulario = document.getElementById("form-med");
 

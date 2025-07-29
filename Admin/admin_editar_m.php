@@ -35,13 +35,12 @@
     <h3><span id="fechaActual"></span></h3>
 
   </div>
-  
-</div>
 
+</div>
 <div class="elec-fechas">
     <div class="form-group">
       <label>Seleccionar mes a consultar:</label>
-      <input type="month" id="fechaMes">
+      <input type="month" id="fechaMes" name="fechain" required>
     </div>
 
   <div class="fecha-col">

@@ -21,7 +21,9 @@
           <img src="../fotos/Preventiva.png" alt="PREVENTIVA">
        </div>
 </div>
+
 <form id="form-fisica" >
+
 <div class="home-button-container">
     <a href="./menu.html" class="home-button">Menú Principal</a>
 </div>
@@ -33,15 +35,13 @@
   <div class="contenido-central">
     <h3>Área: Salud Fisica</h3>
     <h3> <span id="fechaActual"></span></h3>
-
   </div>
   
 </div>
-
 <div class="elec-fechas">
     <div class="form-group">
       <label>Seleccionar mes a consultar:</label>
-      <input type="month" id="fechaMes">
+      <input type="month" id="fechaMes" name="fechain" required>
     </div>
 
   <div class="fecha-col">
