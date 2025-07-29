@@ -4,13 +4,14 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
+// Conexión
 $conexion = new mysqli("localhost", "root", "", "informe_mensual");
 if ($conexion->connect_error) {
     echo json_encode(["success" => false, "error" => "Error al conectar: " . $conexion->connect_error]);
     exit;
 }
 
-// Recibir los datos del formulario
+// Obtener datos del formulario
 $medica_primera_vez = $_POST['medica_primera_vez'];
 $medica_expedientes_pvez = $_POST['medica_expedientes_pvez'];
 $medica_subsecuentes = $_POST['medica_subsecuentes'];
@@ -32,11 +33,12 @@ $medica_ep_inscritos = $_POST['medica_ep_inscritos'];
 $medica_ep_inscritos_pvez = $_POST['medica_ep_inscritos_pvez'];
 $medica_ep_subsecuentes = $_POST['medica_ep_subsecuentes'];
 $fecha_mes = $_POST['fechain']; // ej. "2025-07"
-$fecha = $fecha_mes . "-01";    // "2025-07-01"
+$fecha = $fecha_mes . "-01";
 
-// Actualizar informe general
+// Actualizar el informe médico
 $query = "
-    UPDATE informes_medica SET 
+    UPDATE informes_medica
+    SET 
         medica_primera_vez = ?,
         medica_expedientes_pvez = ?,
         medica_subsecuentes = ?,
@@ -67,7 +69,7 @@ if (!$stmt) {
 }
 
 $stmt->bind_param(
-    "iiiiiiiiiiiiiiiiiiis",
+    "iiiiiisiiiiiiiiiiiiis",
     $medica_primera_vez,
     $medica_expedientes_pvez,
     $medica_subsecuentes,
@@ -106,10 +108,9 @@ if (!$result || !$row = $result->fetch_assoc()) {
     $conexion->close();
     exit;
 }
-
 $idInforme = $row['id'];
 
-// Eliminar registros AFI existentes
+// Eliminar AFIs anteriores
 $conexion->query("DELETE FROM afi_registros_medica WHERE id_informe_afi = $idInforme");
 
 // Insertar nuevos AFIs
@@ -138,7 +139,6 @@ for ($i = 0; $i < count($afi_nombres); $i++) {
     }
 }
 
-// Todo bien
 echo json_encode(["success" => true, "message" => "Datos actualizados correctamente"]);
 $conexion->close();
 ?>

@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     return;
                 }
 
-                console.log(data.datos);
+                console.log("datos ", data.datos);
 
                 const info = data.datos[0];
                 document.getElementById("medica_primera_vez").value = info.medica_primera_vez || 0;
