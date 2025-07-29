@@ -66,7 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-// Actulizacion de los datos de nutrición
+// Actulizacion de los datos de fisica
 document.addEventListener("DOMContentLoaded", () => {
     const formulario = document.getElementById("form-fisica");
 
