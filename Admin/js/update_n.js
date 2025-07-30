@@ -173,6 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 total_total_est: document.getElementById("total_est").value,
                 total_nutricion_estudiantes_exito: document.getElementById("nutricion_estudiantes_exito").value,
                 total_total_sesiones: document.getElementById("total_sesiones").value,
+                inbody_pruebas_totales: document.getElementById("inbody_pruebas_totales").value,
                 total_reg_grupal: document.getElementById("reg_grupal").value,
                 total_asist_grupal: document.getElementById("asist_grupal").value,
                 total_tipo_obeso_sarcopenico: document.getElementById("tipo_obeso_sarcopenico").value,
@@ -209,7 +210,7 @@ document.addEventListener("DOMContentLoaded", () => {
             doc.text("Pruebas InBody realizadas a los estudiantes:", pageWidth / 2, doc.lastAutoTable.finalY + 10, { align: "center" });
 
             const resumenInbody = [
-                [{ content: "Pruebas totales realizadas", colSpan: 2 }, { content: valoresCamposNutricion.total_total_sesiones }],
+                [{ content: "Pruebas totales realizadas", colSpan: 2 }, { content: valoresCamposNutricion.inbody_pruebas_totales }],
             ];
 
             const rowsInbody = [

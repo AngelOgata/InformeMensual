@@ -193,8 +193,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 ["Número de expedientes realizados de estudiantes de primera vez en el mes.", valoresCamposMedica.total_medica_expedientes_pvez],
                 ["Número de estudiantes atendidos de manera subsecuente.", valoresCamposMedica.total_medica_subsecuentes],
                 ["Total de estudiantes atendidos.", valoresCamposMedica.total_medica_total_estudiantes],
-                ["Número de estudiantes con éxito (cumplimiento de recomendaciones y mejoría de salud así como de objetivos)", valoresCamposMedica.total_medica_estudiantes_exito],
-                ["Número de estudiantes y servicios a los que fueron referidos", valoresCamposMedica.total_medica_referidos_area],
+                ["Número de estudiantes con éxito (cumplimiento de recomendaciones y mejoria de salud asi como de objetivos)", valoresCamposMedica.total_medica_estudiantes_exito],
+                [{ content: "Número de estudiantes y servicios a los que fueron referidos", rowSpan: 2 }, valoresCamposMedica.total_medica_referidos_cantidad],
+                [valoresCamposMedica.total_medica_referidos_area],
                 ["Número de estudiantes referidos con contrarreferencia de diagnóstico.", valoresCamposMedica.total_medica_referidos_contrarreferencia]
             ];
 

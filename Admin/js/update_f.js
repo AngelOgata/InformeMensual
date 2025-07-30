@@ -196,8 +196,7 @@ document.addEventListener("DOMContentLoaded", () => {
             currentY += 10;
 
             const tablaPruebasFisicas = [
-                ["Estudiantes registrados a sesiones grupales", document.getElementById("fisica_registro_sg").value || 0],
-                ["Estudiantes asistentes a sesiones grupales", document.getElementById("fisica_asistencia_sg").value || 0],
+                ["Total de pruebas realizadas con éxito", document.getElementById("suma_pruebas_fisicas").value || 0],
                 ["Pruebas de flexibilidad realizadas", document.getElementById("fisica_flexibilidad").value || 0],
                 ["Pruebas de fuerza muscular realizadas", document.getElementById("fisica_fuerza_muscular").value || 0],
                 ["Pruebas de resistencia física realizadas", document.getElementById("fisica_resistencia_fisica").value || 0]
@@ -224,8 +223,8 @@ document.addEventListener("DOMContentLoaded", () => {
             currentY += 10;
 
             const tablaAtencionGrupal = [
-                ["Número de sesiones grupales realizadas", document.getElementById("fisica_total_est").value || 0],
-                ["Número de estudiantes atendidos en sesiones grupales", document.getElementById("suma_pruebas_fisicas").value || 0]
+                ["Estudiantes registrados a sesiones grupales", document.getElementById("fisica_registro_sg").value || 0],
+                ["Estudiantes asistentes a sesiones grupales", document.getElementById("fisica_asistencia_sg").value || 0]
             ];
 
             doc.autoTable({
