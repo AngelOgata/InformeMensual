@@ -20,7 +20,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const btnBuscar = document.getElementById("btnBuscar");
 
+    function borrarCampos() {
+        const campos = [
+            "medica_primera_vez", "medica_expedientes_pvez", "medica_subsecuentes",
+            "medica_total_estudiantes", "medica_estudiantes_exito", "medica_referidos_cantidad",
+            "medica_referidos_contrarreferencia", "medica_referidos_area", "medica_registro_grupales",
+            "medica_asistencia_grupales", "medica_estudiantes_atendidos", "medica_covid_confirmados",
+            "medica_covid_sospechosos", "medica_influenza_confirmados", "medica_influenza_sospechosos",
+            "medica_estudiantes_descartados", "medica_no_criterios", "medica_ep_inscritos",
+            "medica_ep_inscritos_pvez", "medica_ep_subsecuentes", "afi_fecha0", "afi_fecha1", "afi_fecha2",
+            "afi_nombre0", "afi_nombre1", "afi_nombre2", "registrado0", "registrado1", "registrado2",
+            "afi_asist0", "afi_asist1", "afi_asist2"
+        ];
+        campos.forEach(campo => document.getElementById(campo).value = '');
+    }
+
     btnBuscar.addEventListener("click", () => {
+        borrarCampos(); // Limpiar campos antes de buscar
         const fechaMes = document.getElementById("fechaMes").value;
 
         if (!fechaMes) {

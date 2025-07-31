@@ -2,6 +2,21 @@ document.addEventListener("DOMContentLoaded", () => {
     const { jsPDF } = window.jspdf;
     const btnBuscar = document.getElementById("btnBuscar");
 
+        function borrarCampos() {
+        const campos = [
+            "fisica_primera_vez", "fisica_expedientes_pvez", "fisica_subsecuentes",
+            "fisica_estudiantes_exito", "fisica_total_est", "suma_pruebas_fisicas",
+            "fisica_flexibilidad", "fisica_fuerza_muscular", "fisica_resistencia_fisica",
+            "fisica_registro_sg", "fisica_asistencia_sg",
+            "afi_fecha0", "afi_fecha1", "afi_fecha2",
+            "afi_nombre0", "afi_nombre1", "afi_nombre2",
+            "registrado0", "registrado1", "registrado2",
+            "afi_asist0", "afi_asist1", "afi_asist2"
+        ];
+        campos.forEach(campo => document.getElementById(campo).value = '');
+
+    }
+
     // Función para imágenes de alta calidad
     function convertirImagenReducida(imgElement, maxWidth = 500) {
         if (!imgElement || !imgElement.complete || !imgElement.naturalWidth) {
@@ -37,6 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     btnBuscar.addEventListener("click", () => {
+        borrarCampos(); // Limpiar campos antes de buscar
         const fechaMes = document.getElementById("fechaMes").value;
 
         if (!fechaMes) {

@@ -26,12 +26,14 @@ try {
 }
 
 // Consulta para obtener registros de fisica en el mes
+
+
 $query = "
     SELECT 
 * 
-FROM afi_registros_fisica arfis
-LEFT JOIN informes_fisica inffis
-ON arfis.id_informe_afi = inffis.id
+FROM informes_fisica inffis
+LEFT JOIN afi_registros_fisica arfis
+ON inffis.id = arfis.id_informe_afi 
 WHERE inffis.fecha = ?
 ";
 

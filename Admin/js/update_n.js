@@ -19,8 +19,23 @@ document.addEventListener("DOMContentLoaded", () => {
     const logoPreventiva = convertirImagenReducida(document.getElementById("miLogoPreventiva"));
 
     const btnBuscar = document.getElementById("btnBuscar");
+            function borrarCampos() {
+        const campos = [
+            "primera_vez", "expedientes", "subs_estudiantes", "total_est",
+            "nutricion_estudiantes_exito", "total_sesiones", "inbody_pruebas_totales",
+            "tipo_obeso_sarcopenico", "tipo_obeso", "tipo_atletico",
+            "tipo_equilibrado", "tipo_otro", "reg_grupal", "asist_grupal",
+            "afi_fecha0", "afi_fecha1", "afi_fecha2",
+            "afi_nombre0", "afi_nombre1", "afi_nombre2",
+            "registrado0", "registrado1", "registrado2",
+            "afi_asist0", "afi_asist1", "afi_asist2"
+        ];
+        campos.forEach(campo => document.getElementById(campo).value = '');
+
+    }
 
     btnBuscar.addEventListener("click", () => {
+        borrarCampos();// Limpiar campos antes de buscar
         const fechaMes = document.getElementById("fechaMes").value;
 
         if (!fechaMes) {
