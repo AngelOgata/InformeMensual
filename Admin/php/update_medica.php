@@ -10,12 +10,8 @@ if (empty($_GET['fechain'])) {
     exit;
 }
 
-// Conexión a la base de datos
-$conexion = new mysqli("localhost", "root", "", "informe_mensual");
-if ($conexion->connect_error) {
-    echo json_encode(["existe" => false, "error" => "Error en conexión: " . $conexion->connect_error]);
-    exit;
-}
+// Conexión con PDO
+require_once __DIR__ . '/../../conexion.php';
 
 // Formatear fecha con día para comparación (por ejemplo, buscar todo el mes)
 try {

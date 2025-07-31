@@ -1,12 +1,6 @@
 <?php
 // Conexión con PDO
-try {
-    $pdo = new PDO("mysql:host=localhost;dbname=informe_mensual;charset=utf8mb4", "root", "");
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-} catch (PDOException $e) {
-    echo json_encode(["success" => false, "message" => "Error de conexión: " . $e->getMessage()]);
-    exit;
-}
+require_once __DIR__ . '/../conexion.php';
 
 // Validaciones
 if (empty($_POST['fecha'])) {

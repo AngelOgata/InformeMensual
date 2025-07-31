@@ -4,12 +4,9 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-// Conexión
-$conexion = new mysqli("localhost", "root", "", "informe_mensual");
-if ($conexion->connect_error) {
-    echo json_encode(["success" => false, "error" => "Error al conectar: " . $conexion->connect_error]);
-    exit;
-}
+// Conexión con PDO
+require_once __DIR__ . '/../../conexion.php';
+
 
 
 // Recibir los datos
