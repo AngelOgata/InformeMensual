@@ -8,7 +8,6 @@ error_reporting(E_ALL);
 require_once __DIR__ . '/../../conexion.php';
 
 
-
 // Recibir los datos
 $fisica_primera_vez = intval($_POST['fisica_primera_vez']);
 $fisica_expedientes_pvez = intval($_POST['fisica_expedientes_pvez']);

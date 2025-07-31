@@ -5,7 +5,7 @@ ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
 // Conexión con PDO
-require_once __DIR__ . '/../../../conexion.php';
+require_once __DIR__ . '/../../conexion.php';
 
 // Obtener datos del formulario
 $medica_primera_vez = $_POST['medica_primera_vez'];
