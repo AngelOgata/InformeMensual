@@ -23,11 +23,11 @@ try {
 
 // Consulta para obtener registros de medicina en el mes
 $query = "
-    SELECT 
+SELECT 
 * 
-FROM afi_registros_medica armed
-LEFT JOIN informes_medica infmed
-ON armed.id_informe_afi = infmed.id
+FROM informes_medica  infmed
+LEFT JOIN afi_registros_medica armed
+ON infmed.id = armed.id_informe_afi 
 WHERE infmed.fecha = ?
 ";
 $stmt = $conexion->prepare($query);
