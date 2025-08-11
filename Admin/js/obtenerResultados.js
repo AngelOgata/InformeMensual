@@ -66,7 +66,7 @@ function inicializarNutricion() {
                 alert("No se encontró información.");
                 return;
             }
-
+            
             for (const clave in secciones) {
                 if (data[clave]) {
                     console.log(`${clave} recibida:`, data[clave]);
@@ -100,6 +100,22 @@ function inicializarNutricion() {
     });
     return;
 }
+if (fechain > fechafin) {
+    Swal.fire({
+        icon: 'error',
+        title: 'Error de fechas',
+        text: 'La fecha de inicio no puede ser posterior a la fecha de fin.',
+        confirmButtonText: 'Ok',
+        showClass: {
+            popup: 'animate__animated animate__fadeInDown'
+        },
+        hideClass: {
+            popup: 'animate__animated animate__fadeOutUp'
+        }
+    });
+    return;
+}
+
         await cargarInformeNutricion(fechain, fechafin);
     });
 
