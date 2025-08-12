@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 function inicializarNutricion() {
-     const { jsPDF } = window.jspdf; // Si no lo ponemos no nos lo detecta en el dom de la página de admin
+    const { jsPDF } = window.jspdf; // Si no lo ponemos no nos lo detecta en el dom de la página de admin
 
     console.log('Inicializando el js de nutri');
     const editors = {};
@@ -62,29 +62,55 @@ function inicializarNutricion() {
             console.log("Texto crudo recibido:", texto);
 
             const data = JSON.parse(texto);
-       
-            
-for (const clave in secciones) {
-    const seccion = data[clave];
 
-    // Verificar si existe un input o elemento relacionado en el HTML
-    // Por ejemplo, un input con id="total_primera_vez" para cada sección
-    const elementoHTML = document.querySelector(`[data-seccion="${clave}"]`);
-    if (!elementoHTML) {
-        console.log(`Sección ${clave} no está activa en la pantalla. Se omite.`);
-        continue;
-    }
 
-    // Ahora verificamos si en la data hay datos
-    if (!seccion || !seccion.existe) {
-        alert(`No hay datos para la sección: ${clave}`);
-        continue;
-    }
-     console.log(`Procesando sección: ${clave}`, seccion.datos);
-    editors[clave].loadData(seccion.datos);
-    editors[clave].setupForExistingRecord();
-   
-}
+            // Lista de secciones donde NO quieres mostrar el alert
+            const seccionesSinAlerta = ['afis_nutricion', 'afis_medica', 'afis_fisica', 'afis_totales'];
+
+            // Función para manejar secciones sin datos
+            function manejarSeccionSinDatos(clave, elementoHTML) {
+                // Mostrar alerta solo si no está en la lista de exclusión
+                if (!seccionesSinAlerta.includes(clave)) {
+                    Swal.fire({
+                        icon: 'info',
+                        title: 'Sin resultados',
+                        text: 'No se encontraron registros para las fechas seleccionadas.',
+                        confirmButtonText: 'Ok',
+                        showClass: { popup: 'animate_animated animate_fadeInDown' },
+                        hideClass: { popup: 'animate_animated animate_fadeOutUp' }
+                    });
+                }
+
+                // Limpiar inputs dentro de esa sección
+                elementoHTML.querySelectorAll('input, textarea, select').forEach(el => {
+                    if (el.tagName === 'SELECT') {
+                        el.selectedIndex = 0;
+                    } else if (el.type !== 'hidden') {
+                        el.value = '';
+                    }
+                });
+            }
+
+            // Bucle principal
+            for (const clave in secciones) {
+                const seccion = data[clave];
+                const elementoHTML = document.querySelector(`[data-seccion="${clave}"]`);
+
+                if (!elementoHTML) {
+                    console.log(`Sección ${clave} no está activa en la pantalla. Se omite.`);
+                    continue;
+                }
+
+                if (!seccion || !seccion.existe) {
+                    manejarSeccionSinDatos(clave, elementoHTML);
+                    continue; // Saltar el resto del código para esta sección
+                }
+
+                console.log(`Procesando sección: ${clave}`, seccion.datos);
+                editors[clave].loadData(seccion.datos);
+                editors[clave].setupForExistingRecord();
+            }
+
 
         } catch (error) {
             console.error("Error al parsear JSON:", error);
@@ -97,36 +123,36 @@ for (const clave in secciones) {
         const fechain = document.getElementById("fechainicio").value;
         const fechafin = document.getElementById("fechafin").value;
 
- if (!fechain || !fechafin) {
-    Swal.fire({
-        icon: 'warning',
-        title: 'Faltan fechas',
-        text: 'Por favor, selecciona ambas fechas antes de generar el reporte.',
-        confirmButtonText: 'Ok',
-        showClass: {
-            popup: 'animate__animated animate__fadeInDown'
-        },
-        hideClass: {
-            popup: 'animate__animated animate__fadeOutUp'
+        if (!fechain || !fechafin) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Faltan fechas',
+                text: 'Por favor, selecciona ambas fechas antes de generar el reporte.',
+                confirmButtonText: 'Ok',
+                showClass: {
+                    popup: 'animate__animated animate__fadeInDown'
+                },
+                hideClass: {
+                    popup: 'animate__animated animate__fadeOutUp'
+                }
+            });
+            return;
         }
-    });
-    return;
-}
-if (fechain > fechafin) {
-    Swal.fire({
-        icon: 'error',
-        title: 'Error de fechas',
-        text: 'La fecha de inicio no puede ser posterior a la fecha de fin.',
-        confirmButtonText: 'Ok',
-        showClass: {
-            popup: 'animate__animated animate__fadeInDown'
-        },
-        hideClass: {
-            popup: 'animate__animated animate__fadeOutUp'
+        if (fechain > fechafin) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error de fechas',
+                text: 'La fecha de inicio no puede ser posterior a la fecha de fin.',
+                confirmButtonText: 'Ok',
+                showClass: {
+                    popup: 'animate__animated animate__fadeInDown'
+                },
+                hideClass: {
+                    popup: 'animate__animated animate__fadeOutUp'
+                }
+            });
+            return;
         }
-    });
-    return;
-}
 
         await cargarInformeNutricion(fechain, fechafin);
     });
@@ -256,20 +282,20 @@ if (fechain > fechafin) {
     //Imagenes 
 
     // Función para reducir tamaño de imagen antes de convertirla
-function convertirImagenReducida(imgElement, maxWidth = 500) {
-  const canvas = document.createElement("canvas");
-  const scale = maxWidth / imgElement.naturalWidth;
-  canvas.width = maxWidth;
-  canvas.height = imgElement.naturalHeight * scale;
-  const ctx = canvas.getContext("2d");
-  ctx.drawImage(imgElement, 0, 0, canvas.width, canvas.height);
-  return canvas.toDataURL("image/png", 0.7); // 70% calidad
-}
+    function convertirImagenReducida(imgElement, maxWidth = 500) {
+        const canvas = document.createElement("canvas");
+        const scale = maxWidth / imgElement.naturalWidth;
+        canvas.width = maxWidth;
+        canvas.height = imgElement.naturalHeight * scale;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(imgElement, 0, 0, canvas.width, canvas.height);
+        return canvas.toDataURL("image/png", 0.7); // 70% calidad
+    }
 
-// Convertir logos a base64 reducido
-const logoPassword = convertirImagenReducida(document.getElementById("miLogo"));
-const logoFacultad = convertirImagenReducida(document.getElementById("miLogoFacultad"));
-const logoPreventiva = convertirImagenReducida(document.getElementById("miLogoPreventiva"));
+    // Convertir logos a base64 reducido
+    const logoPassword = convertirImagenReducida(document.getElementById("miLogo"));
+    const logoFacultad = convertirImagenReducida(document.getElementById("miLogoFacultad"));
+    const logoPreventiva = convertirImagenReducida(document.getElementById("miLogoPreventiva"));
 
 
 
@@ -280,24 +306,24 @@ const logoPreventiva = convertirImagenReducida(document.getElementById("miLogoPr
         btnGenerarPDFMedica.addEventListener("click", (event) => {
             event.preventDefault();
 
-        Swal.fire({
-    title: '¿Deseas descargar el reporte?',
-    icon: 'question',
-    showCancelButton: true,
-    confirmButtonText: 'Sí, descargar',
-    cancelButtonText: 'Cancelar',
-    showClass: {
-        popup: 'animate__animated animate__fadeIn'
-    },
-    hideClass: {
-        popup: 'animate__animated animate__fadeOut'
-    }
-}).then((result) => {
-    if (result.isConfirmed) {
-        // Aquí llamas a la función de generación de PDF
-            generarPDFMedica(); // <- sustituye por la función real: generarPDFMedica(), generarPDFNutricion(), etc.
-    }
-});
+            Swal.fire({
+                title: '¿Deseas descargar el reporte?',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Sí, descargar',
+                cancelButtonText: 'Cancelar',
+                showClass: {
+                    popup: 'animate__animated animate__fadeIn'
+                },
+                hideClass: {
+                    popup: 'animate__animated animate__fadeOut'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Aquí llamas a la función de generación de PDF
+                    generarPDFMedica(); // <- sustituye por la función real: generarPDFMedica(), generarPDFNutricion(), etc.
+                }
+            });
 
 
         });
@@ -312,21 +338,21 @@ const logoPreventiva = convertirImagenReducida(document.getElementById("miLogoPr
         const fechafin = document.getElementById("fechafin").value;
 
 
-  if (!fechain || !fechafin) {
-    Swal.fire({
-        icon: 'warning',
-        title: 'Faltan fechas',
-        text: 'Por favor, selecciona ambas fechas antes de generar el reporte.',
-        confirmButtonText: 'Ok',
-        showClass: {
-            popup: 'animate__animated animate__fadeInDown'
-        },
-        hideClass: {
-            popup: 'animate__animated animate__fadeOutUp'
+        if (!fechain || !fechafin) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Faltan fechas',
+                text: 'Por favor, selecciona ambas fechas antes de generar el reporte.',
+                confirmButtonText: 'Ok',
+                showClass: {
+                    popup: 'animate__animated animate__fadeInDown'
+                },
+                hideClass: {
+                    popup: 'animate__animated animate__fadeOutUp'
+                }
+            });
+            return;
         }
-    });
-    return;
-}
 
         console.log("Fechas seleccionadas:", fechain, fechafin);
 
@@ -418,7 +444,7 @@ const logoPreventiva = convertirImagenReducida(document.getElementById("miLogoPr
 
         doc.autoTable({
             body: tablaAtencionGrupal,
-            startY: doc.previousAutoTable.finalY + 7, 
+            startY: doc.previousAutoTable.finalY + 7,
             theme: 'grid',
             bodyStyles: {
                 lineColor: 0,
@@ -481,24 +507,24 @@ const logoPreventiva = convertirImagenReducida(document.getElementById("miLogoPr
         btnGenerarPDFNutricion.addEventListener("click", (event) => {
             event.preventDefault();
 
-        Swal.fire({
-    title: '¿Deseas descargar el reporte?',
-    icon: 'question',
-    showCancelButton: true,
-    confirmButtonText: 'Sí, descargar',
-    cancelButtonText: 'Cancelar',
-    showClass: {
-        popup: 'animate__animated animate__fadeIn'
-    },
-    hideClass: {
-        popup: 'animate__animated animate__fadeOut'
-    }
-}).then((result) => {
-    if (result.isConfirmed) {
-        // Aquí llamas a la función de generación de PDF
-            generarPDFNutricion(); // <- sustituye por la función real: generarPDFMedica(), generarPDFNutricion(), etc.
-    }
-});
+            Swal.fire({
+                title: '¿Deseas descargar el reporte?',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Sí, descargar',
+                cancelButtonText: 'Cancelar',
+                showClass: {
+                    popup: 'animate__animated animate__fadeIn'
+                },
+                hideClass: {
+                    popup: 'animate__animated animate__fadeOut'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Aquí llamas a la función de generación de PDF
+                    generarPDFNutricion(); // <- sustituye por la función real: generarPDFMedica(), generarPDFNutricion(), etc.
+                }
+            });
 
 
         });
@@ -512,23 +538,23 @@ const logoPreventiva = convertirImagenReducida(document.getElementById("miLogoPr
         const doc = new jsPDF();
         const fechain = document.getElementById("fechainicio").value;
         const fechafin = document.getElementById("fechafin").value;
-        
 
-  if (!fechain || !fechafin) {
-    Swal.fire({
-        icon: 'warning',
-        title: 'Faltan fechas',
-        text: 'Por favor, selecciona ambas fechas antes de generar el reporte.',
-        confirmButtonText: 'Ok',
-        showClass: {
-            popup: 'animate__animated animate__fadeInDown'
-        },
-        hideClass: {
-            popup: 'animate__animated animate__fadeOutUp'
+
+        if (!fechain || !fechafin) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Faltan fechas',
+                text: 'Por favor, selecciona ambas fechas antes de generar el reporte.',
+                confirmButtonText: 'Ok',
+                showClass: {
+                    popup: 'animate__animated animate__fadeInDown'
+                },
+                hideClass: {
+                    popup: 'animate__animated animate__fadeOutUp'
+                }
+            });
+            return;
         }
-    });
-    return;
-}
 
         console.log("Fechas seleccionadas:", fechain, fechafin);
         //Imagenes
@@ -580,49 +606,49 @@ const logoPreventiva = convertirImagenReducida(document.getElementById("miLogoPr
         // Tabla InBody
 
         // Título centrado
-doc.text("Pruebas InBody realizadas a los estudiantes:", 105, doc.lastAutoTable.finalY + 10, { align: "center" });
+        doc.text("Pruebas InBody realizadas a los estudiantes:", 105, doc.lastAutoTable.finalY + 10, { align: "center" });
 
-// Construcción de la tabla tipo COVID/INFLUENZA pero con datos de InBody
-const resumenInbody = [
-  [{ content: "Pruebas totales realizadas", colSpan: 2 }, { content: valoresCamposNutricion.total_total_sesiones }],
-];
+        // Construcción de la tabla tipo COVID/INFLUENZA pero con datos de InBody
+        const resumenInbody = [
+            [{ content: "Pruebas totales realizadas", colSpan: 2 }, { content: valoresCamposNutricion.total_total_sesiones }],
+        ];
 
-const rowsInbody = [
-  [
-    { content: "Tipo de resultado:", rowSpan: 5 },
-    
-    { content: "Tipo Obeso Sarcopénico" },
-    { content: valoresCamposNutricion.total_tipo_obeso_sarcopenico }
-  ],
-  [
-    { content: "Tipo Obeso" },
-    { content: valoresCamposNutricion.total_tipo_obeso }
-  ],
-  [
-    { content: "Tipo Atlético" },
-    { content: valoresCamposNutricion.total_tipo_atletico }
-  ],
-  [
-    { content: "Tipo Equilibrado" },
-    { content: valoresCamposNutricion.total_tipo_equilibrado }
-  ],
-  [
-    { content: "Tipo Otro" },
-    { content: valoresCamposNutricion.total_tipo_otro }
-  ]
-];
+        const rowsInbody = [
+            [
+                { content: "Tipo de resultado:", rowSpan: 5 },
 
-const tablaInbody = [...resumenInbody, ...rowsInbody];
+                { content: "Tipo Obeso Sarcopénico" },
+                { content: valoresCamposNutricion.total_tipo_obeso_sarcopenico }
+            ],
+            [
+                { content: "Tipo Obeso" },
+                { content: valoresCamposNutricion.total_tipo_obeso }
+            ],
+            [
+                { content: "Tipo Atlético" },
+                { content: valoresCamposNutricion.total_tipo_atletico }
+            ],
+            [
+                { content: "Tipo Equilibrado" },
+                { content: valoresCamposNutricion.total_tipo_equilibrado }
+            ],
+            [
+                { content: "Tipo Otro" },
+                { content: valoresCamposNutricion.total_tipo_otro }
+            ]
+        ];
 
-doc.autoTable({
-  body: tablaInbody,
-  startY: doc.lastAutoTable ? doc.lastAutoTable.finalY + 12 : 20,
-  theme: 'grid',
-  bodyStyles: {
-    lineColor: 0,
-    lineWidth: 0.1
-  }
-});
+        const tablaInbody = [...resumenInbody, ...rowsInbody];
+
+        doc.autoTable({
+            body: tablaInbody,
+            startY: doc.lastAutoTable ? doc.lastAutoTable.finalY + 12 : 20,
+            theme: 'grid',
+            bodyStyles: {
+                lineColor: 0,
+                lineWidth: 0.1
+            }
+        });
 
         doc.text("Atención grupal", 105, doc.previousAutoTable.finalY + 5, { align: "center" });
         doc.autoTable({
@@ -641,7 +667,7 @@ doc.autoTable({
         ];
         doc.autoTable({
             body: tablaAfis,
-            startY: doc.previousAutoTable.finalY + 7, 
+            startY: doc.previousAutoTable.finalY + 7,
             theme: 'grid',
             bodyStyles: {
                 lineColor: 0,
@@ -658,24 +684,24 @@ doc.autoTable({
     if (btnGenerarPDFFisica) {
         btnGenerarPDFFisica.addEventListener("click", (event) => {
             event.preventDefault();
-                    Swal.fire({
-    title: '¿Deseas descargar el reporte?',
-    icon: 'question',
-    showCancelButton: true,
-    confirmButtonText: 'Sí, descargar',
-    cancelButtonText: 'Cancelar',
-    showClass: {
-        popup: 'animate__animated animate__fadeIn'
-    },
-    hideClass: {
-        popup: 'animate__animated animate__fadeOut'
-    }
-}).then((result) => {
-    if (result.isConfirmed) {
-        // Aquí llamas a la función de generación de PDF
-            generarPDFFisica(); // <- sustituye por la función real: generarPDFMedica(), generarPDFNutricion(), etc.
-    }
-});
+            Swal.fire({
+                title: '¿Deseas descargar el reporte?',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Sí, descargar',
+                cancelButtonText: 'Cancelar',
+                showClass: {
+                    popup: 'animate__animated animate__fadeIn'
+                },
+                hideClass: {
+                    popup: 'animate__animated animate__fadeOut'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Aquí llamas a la función de generación de PDF
+                    generarPDFFisica(); // <- sustituye por la función real: generarPDFMedica(), generarPDFNutricion(), etc.
+                }
+            });
 
 
         });
@@ -691,21 +717,21 @@ doc.autoTable({
         const fechafin = document.getElementById("fechafin").value;
 
 
-  if (!fechain || !fechafin) {
-    Swal.fire({
-        icon: 'warning',
-        title: 'Faltan fechas',
-        text: 'Por favor, selecciona ambas fechas antes de generar el reporte.',
-        confirmButtonText: 'Ok',
-        showClass: {
-            popup: 'animate__animated animate__fadeInDown'
-        },
-        hideClass: {
-            popup: 'animate__animated animate__fadeOutUp'
+        if (!fechain || !fechafin) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Faltan fechas',
+                text: 'Por favor, selecciona ambas fechas antes de generar el reporte.',
+                confirmButtonText: 'Ok',
+                showClass: {
+                    popup: 'animate__animated animate__fadeInDown'
+                },
+                hideClass: {
+                    popup: 'animate__animated animate__fadeOutUp'
+                }
+            });
+            return;
         }
-    });
-    return;
-}
         console.log("Fechas seleccionadas:", fechain, fechafin);
         //Imagenes
         const pageWidth = doc.internal.pageSize.getWidth(); // usualmente 210 para A4
@@ -719,7 +745,7 @@ doc.autoTable({
         doc.addImage(logoFacultad, 'PNG', xLeft, y, imageWidth, imageHeight);
         doc.addImage(logoPreventiva, 'PNG', xRight + 25, y, imageWidth - 25, imageHeight);
 
-        
+
         //Array de IDs de campos de física
         const valoresCamposFisica = obtenerValoresCampos(camposFisica);
 
@@ -742,7 +768,7 @@ doc.autoTable({
             ["Número de estudiantes que realizaron la prueba de flexibilidad.", valoresCamposFisica.total_fisica_flexibilidad],
             ["Número de estudiantes que realizaron la prueba de fuerza muscular.", valoresCamposFisica.total_fisica_fuerza_muscular],
             ["Número de estudiantes que realizaron la prueba de resistencia física.", valoresCamposFisica.total_fisica_resistencia_fisica]
-        ];  
+        ];
         const tablaAtencionGrupal = [
             ["Número de estudiantes registrados a sesiones grupales:", valoresCamposFisica.total_fisica_registro_sg],
             ["Número de estudiantes asistentes a sesiones grupales:", valoresCamposFisica.total_fisica_asistencia_sg]
@@ -774,7 +800,7 @@ doc.autoTable({
 
         doc.autoTable({
             body: tablaAfis,
-            startY: doc.previousAutoTable.finalY + 7, 
+            startY: doc.previousAutoTable.finalY + 7,
             theme: 'grid',
             bodyStyles: {
                 lineColor: 0,
@@ -785,31 +811,31 @@ doc.autoTable({
 
     } //Fin de generarPDFFisica
 
-// Generar PDF TOTALES
-const btnGenerarPDFTotales = document.getElementById("btnGenerarPDFTotales");
-if (btnGenerarPDFTotales) {
-    btnGenerarPDFTotales.addEventListener("click", (event) => {
-        event.preventDefault();
-        Swal.fire({
-            title: '¿Deseas descargar el reporte?',
-            icon: 'question',
-            showCancelButton: true,
-            confirmButtonText: 'Sí, descargar',
-            cancelButtonText: 'Cancelar',
-            showClass: {
-                popup: 'animate__animated animate__fadeIn'
-            },
-            hideClass: {
-                popup: 'animate__animated animate__fadeOut'
-            }
-        }).then((result) => {
-            if (result.isConfirmed) {
-                // Aquí llamas a la función de generación de PDF
-                generarPDFTotales(); // <- sustituye por la función real si es diferente
-            }
+    // Generar PDF TOTALES
+    const btnGenerarPDFTotales = document.getElementById("btnGenerarPDFTotales");
+    if (btnGenerarPDFTotales) {
+        btnGenerarPDFTotales.addEventListener("click", (event) => {
+            event.preventDefault();
+            Swal.fire({
+                title: '¿Deseas descargar el reporte?',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Sí, descargar',
+                cancelButtonText: 'Cancelar',
+                showClass: {
+                    popup: 'animate__animated animate__fadeIn'
+                },
+                hideClass: {
+                    popup: 'animate__animated animate__fadeOut'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Aquí llamas a la función de generación de PDF
+                    generarPDFTotales(); // <- sustituye por la función real si es diferente
+                }
+            });
         });
-    });
-}
+    }
 
 
 
@@ -852,9 +878,9 @@ if (btnGenerarPDFTotales) {
             ["Número total de estudiantes con éxito (cumplimiento de recomendaciones y mejoría de salud así como de objetivos)", valoresCamposTotales.suma_total_estudiantes_exito]
         ];
 
-            //Atención grupal
+        //Atención grupal
 
-        const tablaAsistenciaGrupal =  [
+        const tablaAsistenciaGrupal = [
             ["Número total de estudiantes registrados a sesiones grupales:", valoresCamposTotales.suma_total_registros_grupales],
             ["Número total de estudiantes que asistieron a sesiones grupales:", valoresCamposTotales.suma_total_asistencias_grupales]
         ];
@@ -890,7 +916,7 @@ if (btnGenerarPDFTotales) {
         doc.text("Suma Recuento total de AFIS", 105, doc.previousAutoTable.finalY + 5, { align: "center" });
         doc.autoTable({
             body: tablaAfis,
-            startY: doc.previousAutoTable.finalY + 7, 
+            startY: doc.previousAutoTable.finalY + 7,
             theme: 'grid',
             bodyStyles: {
                 lineColor: 0,
