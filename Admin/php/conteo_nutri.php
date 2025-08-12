@@ -327,13 +327,36 @@ $conexion->close();
 
 
 echo json_encode([
-    "existe" => true,
-    "nutricion" => $totales,
-    "afis_nutricion" => $total_afis,
-    "medica" => $totales_medica,
-    "afis_medica" => $afis_medica,
-    "fisica" => $totales_fisica,
-    "afis_fisica" => $afis_fisica,
-    "suma_informes" => $suma_informes,
-    "afis_totales" => $afis_totales
+    "nutricion" => [
+        "existe" => !empty(array_filter($totales, fn($v) => $v !== null && $v > 0)),
+        "datos"  => $totales
+    ],
+    "afis_nutricion" => [
+        "existe" => !empty(array_filter($total_afis, fn($v) => $v !== null && $v > 0)),
+        "datos"  => $total_afis
+    ],
+    "medica" => [
+        "existe" => !empty(array_filter($totales_medica, fn($v) => $v !== null && $v > 0)),
+        "datos"  => $totales_medica
+    ],
+    "afis_medica" => [
+        "existe" => !empty(array_filter($afis_medica, fn($v) => $v !== null && $v > 0)),
+        "datos"  => $afis_medica
+    ],
+    "fisica" => [
+        "existe" => !empty(array_filter($totales_fisica, fn($v) => $v !== null && $v > 0)),
+        "datos"  => $totales_fisica
+    ],
+    "afis_fisica" => [
+        "existe" => !empty(array_filter($afis_fisica, fn($v) => $v !== null && $v > 0)),
+        "datos"  => $afis_fisica
+    ],
+    "suma_informes" => [
+        "existe" => !empty(array_filter($suma_informes, fn($v) => $v !== null && $v > 0)),
+        "datos"  => $suma_informes
+    ],
+    "afis_totales" => [
+        "existe" => !empty(array_filter($afis_totales, fn($v) => $v !== null && $v > 0)),
+        "datos"  => $afis_totales
+    ]
 ]);

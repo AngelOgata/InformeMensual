@@ -62,18 +62,30 @@ function inicializarNutricion() {
             console.log("Texto crudo recibido:", texto);
 
             const data = JSON.parse(texto);
-            if (!data || !data.existe) {
-                alert("No se encontró información.");
-                return;
-            }
+       
             
-            for (const clave in secciones) {
-                if (data[clave]) {
-                    console.log(`${clave} recibida:`, data[clave]);
-                    editors[clave].loadData(data[clave]);
-                    editors[clave].setupForExistingRecord();
-                }
-            }
+for (const clave in secciones) {
+    const seccion = data[clave];
+
+    // Verificar si existe un input o elemento relacionado en el HTML
+    // Por ejemplo, un input con id="total_primera_vez" para cada sección
+    const elementoHTML = document.querySelector(`[data-seccion="${clave}"]`);
+    if (!elementoHTML) {
+        console.log(`Sección ${clave} no está activa en la pantalla. Se omite.`);
+        continue;
+    }
+
+    // Ahora verificamos si en la data hay datos
+    if (!seccion || !seccion.existe) {
+        alert(`No hay datos para la sección: ${clave}`);
+        continue;
+    }
+     console.log(`Procesando sección: ${clave}`, seccion.datos);
+    editors[clave].loadData(seccion.datos);
+    editors[clave].setupForExistingRecord();
+   
+}
+
         } catch (error) {
             console.error("Error al parsear JSON:", error);
             alert("Respuesta inválida del servidor.");
