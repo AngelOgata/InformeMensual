@@ -765,9 +765,6 @@ function inicializarNutricion() {
             ["Número de estudiantes atendidos de manera subsecuente.", valoresCamposFisica.total_fisica_subsecuentes],
             ["Total de estudiantes atendidos.", valoresCamposFisica.total_fisica_total_est],
             ["Número de estudiantes con éxito (cumplimiento de recomendaciones y mejoría de salud así como de objetivos)", valoresCamposFisica.total_fisica_estudiantes_exito],
-            ["Número de estudiantes que realizaron la prueba de flexibilidad.", valoresCamposFisica.total_fisica_flexibilidad],
-            ["Número de estudiantes que realizaron la prueba de fuerza muscular.", valoresCamposFisica.total_fisica_fuerza_muscular],
-            ["Número de estudiantes que realizaron la prueba de resistencia física.", valoresCamposFisica.total_fisica_resistencia_fisica]
         ];
         const tablaAtencionGrupal = [
             ["Número de estudiantes registrados a sesiones grupales:", valoresCamposFisica.total_fisica_registro_sg],
@@ -782,6 +779,13 @@ function inicializarNutricion() {
                 lineWidth: 0.1,
             }
         });
+        doc.text("Pruebas fisicas", 105, 55, { align: "center" });
+        // Tablas de pruebas fisicas
+        const tablaPruebasFisicas = [
+            ["Número de estudiantes que realizaron la prueba de flexibilidad.", valoresCamposFisica.total_fisica_flexibilidad],
+            ["Número de estudiantes que realizaron la prueba de fuerza muscular.", valoresCamposFisica.total_fisica_fuerza_muscular],
+            ["Número de estudiantes que realizaron la prueba de resistencia física.", valoresCamposFisica.total_fisica_resistencia_fisica]
+        ];
         doc.text("Atención grupal", 105, doc.previousAutoTable.finalY + 5, { align: "center" });
         doc.autoTable({
             body: tablaAtencionGrupal,
