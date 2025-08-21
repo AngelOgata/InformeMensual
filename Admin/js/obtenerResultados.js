@@ -758,62 +758,81 @@ function inicializarNutricion() {
         doc.setFontSize(12);
         doc.text(`Desde: ${fechain}                                      Hasta: ${fechafin}`, 105, 47, { align: "center" });
         doc.text("Atención individual", 105, 55, { align: "center" });
-        // Tablas de física
-        const tablaAtencionIndividual = [
-            ["Número de estudiantes atendidos por primera vez en el mes.", valoresCamposFisica.total_fisica_primera_vez],
-            ["Número de expedientes realizados de estudiantes de primera vez en el mes.", valoresCamposFisica.total_fisica_expedientes_pvez],
-            ["Número de estudiantes atendidos de manera subsecuente.", valoresCamposFisica.total_fisica_subsecuentes],
-            ["Total de estudiantes atendidos.", valoresCamposFisica.total_fisica_total_est],
-            ["Número de estudiantes con éxito (cumplimiento de recomendaciones y mejoría de salud así como de objetivos)", valoresCamposFisica.total_fisica_estudiantes_exito],
-        ];
-        const tablaAtencionGrupal = [
-            ["Número de estudiantes registrados a sesiones grupales:", valoresCamposFisica.total_fisica_registro_sg],
-            ["Número de estudiantes asistentes a sesiones grupales:", valoresCamposFisica.total_fisica_asistencia_sg]
-        ];
-        doc.autoTable({
-            body: tablaAtencionIndividual,
-            startY: 57,
-            theme: 'grid',
-            bodyStyles: {
-                lineColor: 0,
-                lineWidth: 0.1,
-            }
-        });
-        doc.text("Pruebas fisicas", 105, 55, { align: "center" });
-        // Tablas de pruebas fisicas
-        const tablaPruebasFisicas = [
-            ["Número de estudiantes que realizaron la prueba de flexibilidad.", valoresCamposFisica.total_fisica_flexibilidad],
-            ["Número de estudiantes que realizaron la prueba de fuerza muscular.", valoresCamposFisica.total_fisica_fuerza_muscular],
-            ["Número de estudiantes que realizaron la prueba de resistencia física.", valoresCamposFisica.total_fisica_resistencia_fisica]
-        ];
-        doc.text("Atención grupal", 105, doc.previousAutoTable.finalY + 5, { align: "center" });
-        doc.autoTable({
-            body: tablaAtencionGrupal,
-            startY: doc.previousAutoTable.finalY + 7, // Continuar después de la tabla anterior
-            theme: 'grid',
-            bodyStyles: {
-                lineColor: 0,
-                lineWidth: 0.1,
-            }
-        });
-        doc.text("Recuento total de AFIS", 105, doc.previousAutoTable.finalY + 5, { align: "center" });
-        const tablaAfis = [
-            ["Número total de estudiantes registrados en AFIS:", valoresCamposFisica.fisica_total_registrados],
-            ["Número total de estudiantes que asistieron a AFIS:", valoresCamposFisica.fisica_total_asistencia]
-        ];
+// Tablas de física
+const tablaAtencionIndividual = [
+    ["Número de estudiantes atendidos por primera vez en el mes.", valoresCamposFisica.total_fisica_primera_vez],
+    ["Número de expedientes realizados de estudiantes de primera vez en el mes.", valoresCamposFisica.total_fisica_expedientes_pvez],
+    ["Número de estudiantes atendidos de manera subsecuente.", valoresCamposFisica.total_fisica_subsecuentes],
+    ["Total de estudiantes atendidos.", valoresCamposFisica.total_fisica_total_est],
+    ["Número de estudiantes con éxito (cumplimiento de recomendaciones y mejoría de salud así como de objetivos)", valoresCamposFisica.total_fisica_estudiantes_exito],
+];
 
-        doc.autoTable({
-            body: tablaAfis,
-            startY: doc.previousAutoTable.finalY + 7,
-            theme: 'grid',
-            bodyStyles: {
-                lineColor: 0,
-                lineWidth: 0.1,
-            }
-        });
-        doc.save("informe_fisica.pdf");
+const tablaAtencionGrupal = [
+    ["Número de estudiantes registrados a sesiones grupales:", valoresCamposFisica.total_fisica_registro_sg],
+    ["Número de estudiantes asistentes a sesiones grupales:", valoresCamposFisica.total_fisica_asistencia_sg]
+];
 
-    } //Fin de generarPDFFisica
+const tablaPruebasFisicas = [
+    ["Número de estudiantes que realizaron Pruebas Fisicas este mes.", valoresCamposFisica.total_suma_pruebas_fisicas],
+    ["Número de estudiantes que realizaron la prueba de flexibilidad.", valoresCamposFisica.total_fisica_flexibilidad],
+    ["Número de estudiantes que realizaron la prueba de fuerza muscular.", valoresCamposFisica.total_fisica_fuerza_muscular],
+    ["Número de estudiantes que realizaron la prueba de resistencia física.", valoresCamposFisica.total_fisica_resistencia_fisica]
+];
+
+// --- Atencion individual ---
+doc.autoTable({
+    body: tablaAtencionIndividual,
+    startY: 57,
+    theme: 'grid',
+    bodyStyles: {
+        lineColor: 0,
+        lineWidth: 0.1,
+    }
+});
+doc.text("Atención individual", 105, 55, { align: "center" });
+
+// --- Pruebas físicas ---
+doc.text("Pruebas físicas", 105, doc.previousAutoTable.finalY + 5, { align: "center" });
+doc.autoTable({
+    body: tablaPruebasFisicas,
+    startY: doc.previousAutoTable.finalY + 7,
+    theme: 'grid',
+    bodyStyles: {
+        lineColor: 0,
+        lineWidth: 0.1,
+    }
+});
+
+// --- Atención grupal ---
+doc.text("Atención grupal", 105, doc.previousAutoTable.finalY + 5, { align: "center" });
+doc.autoTable({
+    body: tablaAtencionGrupal,
+    startY: doc.previousAutoTable.finalY + 7, // Continuar después de la tabla anterior
+    theme: 'grid',
+    bodyStyles: {
+        lineColor: 0,
+        lineWidth: 0.1,
+    }
+});
+
+// --- AFIS ---
+doc.text("Recuento total de AFIS", 105, doc.previousAutoTable.finalY + 5, { align: "center" });
+const tablaAfis = [
+    ["Número total de estudiantes registrados en AFIS:", valoresCamposFisica.fisica_total_registrados],
+    ["Número total de estudiantes que asistieron a AFIS:", valoresCamposFisica.fisica_total_asistencia]
+];
+doc.autoTable({
+    body: tablaAfis,
+    startY: doc.previousAutoTable.finalY + 7,
+    theme: 'grid',
+    bodyStyles: {
+        lineColor: 0,
+        lineWidth: 0.1,
+    }
+});
+
+doc.save("informe_fisica.pdf");
+    }
 
     // Generar PDF TOTALES
     const btnGenerarPDFTotales = document.getElementById("btnGenerarPDFTotales");
