@@ -248,6 +248,7 @@ function inicializarNutricion() {
         'total_total_sesiones', // Nuevo campo para total de sesiones
 
         //Inbody
+        'total_inbody_pruebas_totales',
         'total_tipo_obeso_sarcopenico',
         'total_tipo_obeso',
         'total_tipo_atletico',
@@ -610,7 +611,7 @@ function inicializarNutricion() {
 
         // Construcción de la tabla tipo COVID/INFLUENZA pero con datos de InBody
         const resumenInbody = [
-            [{ content: "Pruebas totales realizadas", colSpan: 2 }, { content: valoresCamposNutricion.total_total_sesiones }],
+            [{ content: "Pruebas totales realizadas", colSpan: 2 }, { content: valoresCamposNutricion.total_inbody_pruebas_totales}],
         ];
 
         const rowsInbody = [
