@@ -1,34 +1,3 @@
-// scripts/nutricion.js
-
-function mostrarExito(texto) {
-  return Swal.fire({
-    title: 'Éxito',
-    text: texto,
-    icon: 'success',
-    confirmButtonText: 'OK',
-  });
-}
-
-function mostrarError(texto) {
-  return Swal.fire({
-    title: 'Campos incompletos',
-    text: texto,
-    icon: 'warning',
-    confirmButtonText: 'Entendido',
-  });
-}
-
-function mostrarConfirmacion(texto) {
-  return Swal.fire({
-    title: '¿Los datos enviados son correctos?',
-    text: texto,
-    icon: 'question',
-    showCancelButton: true,
-    confirmButtonText: 'Sí, continuar',
-    cancelButtonText: 'Cancelar',
-  });
-}
-
 // Validar campos obligatorios de Atención Individual y Grupal
 function validarCamposNutricion() {
   const camposObligatorios = [
@@ -67,7 +36,7 @@ botonConfirmar.addEventListener("click", async (event) => {
   const formData = new FormData(form);
 
   try {
-    const respuesta = await fetch('./php-inserts/guardar_nutricion.php', {
+    const respuesta = await fetch('./php/area-inserts/guardar_nutricion.php', {
       method: 'POST',
       body: formData,
     });

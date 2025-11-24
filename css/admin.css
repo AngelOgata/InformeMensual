@@ -205,7 +205,7 @@ body {
   width: 15%;
   height: 25vh;
   z-index: -1;
-  background-image: url('../fotos/Vector.png');
+  background-image: url('../src/images/Vector.png');
   background-repeat: no-repeat;
   background-size: contain;
 }

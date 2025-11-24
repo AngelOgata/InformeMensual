@@ -11,7 +11,7 @@ if (empty($_GET['fechain'])) {
 }
 
 // Conexión con PDO
-require_once __DIR__ . '/../../conexion.php';
+require_once __DIR__ . '/../../php/conexion.php';
 
 // Formatear fecha con día para comparación (por ejemplo, buscar todo el mes)
 try {

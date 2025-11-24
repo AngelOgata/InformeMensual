@@ -3,7 +3,7 @@ body {
     margin: 0;
     background: 
         linear-gradient(135deg, rgba(250, 250, 249, 0.1) 100%, rgba(186, 211, 187, 0.2) 100%),
-        url('../fotos/fondonutri.jpeg');
+        url('../src/images/fondonutri.jpeg');
     background-size: cover; /* Mejor opción si quieres que se adapte a la pantalla */
     background-blend-mode: overlay;
     position: relative;

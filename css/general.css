@@ -9,19 +9,19 @@ body {
 body.fondo_fisica {
   background-image: 
     linear-gradient(135deg, rgba(250, 250, 249, 0.1) 100%, rgba(186, 211, 187, 0.2) 100%),
-    url('../fotos/fondo_fisica.webp');
+    url('../src/images/fondo_fisica.webp');
     background-repeat: repeat;
 }
 
 body.fondo_nutricion {
   background-image: 
     linear-gradient(135deg, rgba(250, 250, 249, 0.1) 100%, rgba(186, 211, 187, 0.2) 100%),
-    url('../fotos/fondonutri.jpeg');
+    url('../src/images/fondonutri.jpeg');
 }
 
 body.fondo_medica {
   background-image: 
-    url('../fotos/fondomedico.jpg');
+    url('../src/images/fondomedico.jpg');
 }
 
 body.fondo_medica::before {

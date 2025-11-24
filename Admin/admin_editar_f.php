@@ -13,15 +13,15 @@
 <body>
 <div class="header-images">
        <div class="logo-left">
-           <img src="../fotos/logoFacmed.png" alt="FACULTAD MEDICINA" id="miLogoFacultad">
+           <img src="../src/images/logoFacmed.png" alt="FACULTAD MEDICINA" id="miLogoFacultad">
        </div>
         
        <div class="logo-center">
-          <img src="../fotos/password.jpeg" alt="PASSWORD" id="miLogo">
+          <img src="../src/images/password.jpeg" alt="PASSWORD" id="miLogo">
       </div>
       
       <div class="logo-right">
-          <img src="../fotos/logoPreventiva.png" alt="PREVENTIVA" id="miLogoPreventiva">
+          <img src="../src/images/logoPreventiva.png" alt="PREVENTIVA" id="miLogoPreventiva">
        </div>
 </div>
 
